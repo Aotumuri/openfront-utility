@@ -2,7 +2,7 @@ name: Deploy GitHub Pages
 
 on:
   push:
-    branches: [main, dev]
+    branches: [main, dev, dev-offline]
 
 concurrency:
   group: pages-${{ github.workflow }}-${{ github.ref }}
@@ -45,4 +45,14 @@ jobs:
           publish_branch: gh-pages
           publish_dir: ./dist
           destination_dir: dev
+          keep_files: true
+
+      - name: Deploy dev-offline to gh-pages/dev-offline
+        if: github.ref == 'refs/heads/dev-offline'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./dist
+          destination_dir: dev-offline
           keep_files: true
