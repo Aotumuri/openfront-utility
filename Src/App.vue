@@ -19,6 +19,7 @@
         </div>
         <div class="side-body">
           <DrawPanel v-show="editor.sideTab === 'draw'" />
+          <PartsPanel v-show="editor.sideTab === 'parts'" />
           <PreviewPanel v-show="editor.sideTab === 'preview'" />
           <GalleryPanel v-show="editor.sideTab === 'gallery'" />
           <OutputPanel v-show="editor.sideTab === 'output'" />
@@ -44,6 +45,7 @@ import { Info, Keyboard } from "lucide-vue-next";
 import ToolPanel from "./Components/ToolPanel.vue";
 import CanvasStage from "./Components/CanvasStage.vue";
 import DrawPanel from "./Components/DrawPanel.vue";
+import PartsPanel from "./Components/PartsPanel.vue";
 import PreviewPanel from "./Components/PreviewPanel.vue";
 import GalleryPanel from "./Components/GalleryPanel.vue";
 import OutputPanel from "./Components/OutputPanel.vue";
@@ -57,7 +59,7 @@ import { toastMessage } from "./Composables/UseToast";
 import { useGlobalShortcuts } from "./Composables/UseActions";
 
 const { t, locale } = useI18n();
-const TABS = ["draw", "preview", "gallery", "output"] as const;
+const TABS = ["draw", "parts", "preview", "gallery", "output"] as const;
 
 useGlobalShortcuts();
 watch(

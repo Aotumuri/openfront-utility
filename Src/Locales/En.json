@@ -5,6 +5,7 @@
   },
   "tabs": {
     "draw": "Draw",
+    "parts": "Parts",
     "preview": "Preview",
     "gallery": "Gallery",
     "output": "Output"
@@ -75,6 +76,22 @@
     "clear": "Clear",
     "fit": "Fit view",
     "shiftHint": "Arrow keys shift the whole pattern (wrapping) or the selection."
+  },
+  "parts": {
+    "title": "Parts shelf",
+    "register": "Register selection as part",
+    "empty": "No parts yet. Select an area with the Select tool, then register it here.",
+    "use": "Use as stamp",
+    "rename": "Rename",
+    "delete": "Delete",
+    "brush": "Stamp brush",
+    "rotate": "Rotate",
+    "mirror": "Mirror",
+    "random": "Random rotation / mirror",
+    "spacing": "Spacing",
+    "nothing": "Select an area first.",
+    "registered": "Part registered.",
+    "hint": "Stamps follow the symmetry mode, so a part can be mirrored into a large symmetric design."
   },
   "selection": {
     "title": "Selection / clipboard",

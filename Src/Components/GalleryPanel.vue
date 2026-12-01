@@ -27,8 +27,7 @@
             <PatternThumb :code="p.pattern" :primary="firstPalette(p)?.primaryColor ?? '#ffffff'" :secondary="firstPalette(p)?.secondaryColor ?? '#000000'" :size="96" />
           </button>
           <div class="meta">
-            <strong>{{ p.name }}</strong
-            ><span>{{ p.artist }}</span>
+            <strong>{{ p.name }}</strong><span>{{ p.artist }}</span>
           </div>
           <div class="pal">
             <button v-for="pal in getPatternPalettes(p, catalog).slice(0, 5)" :key="pal.name" class="swatch" :title="pal.name" :style="{ background: `linear-gradient(135deg, ${pal.primaryColor} 50%, ${pal.secondaryColor} 50%)` }" @click="open(p, pal)" />
