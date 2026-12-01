@@ -8,7 +8,7 @@ A browser-based pattern editor for [OpenFront.io](https://openfront.io) cosmetic
 
 - **Symmetry drawing** — left-right, up-down, 4-way, rotational (×2 / ×4), diagonal and 8-way; guides are drawn on the canvas and every tool respects them.
 - **Tile mode** — shows neighbouring tiles and wraps strokes across the edges for seamless patterns.
-- **Tools** — pen (pixel-perfect), eraser, line (Shift = 45° snap), rectangle, ellipse, circle, star, fill, shade, stamp, selection (copy / cut / paste / mirror brush), move view. Right-click or Alt erases.
+- **Tools** — pen (pixel-perfect), eraser, line (Shift = 45° snap), rectangle, ellipse, circle, star, fill, shade, stamp, parts shelf (save selections as reusable parts; rotate / mirror / random orientation / spacing; follows symmetry), selection (copy / cut / paste / mirror brush), move view. Right-click or Alt erases.
 - **Transforms** — rotate, flip, invert, wrap-around shift (arrow keys), resize, scale.
 - **Preview** — repeating tiles, simulated territory map (with team-colour simulation) and 3×3 seam check.
 - **Gallery** — load `cosmetics.json` and open any pattern with its palettes.

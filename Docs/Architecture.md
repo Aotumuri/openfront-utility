@@ -12,6 +12,7 @@ flowchart TD
     App --> ToolPanel
     App --> CanvasStage
     App --> DrawPanel
+    App --> PartsPanel
     App --> PreviewPanel
     App --> GalleryPanel
     App --> OutputPanel
@@ -21,6 +22,7 @@ flowchart TD
     UseEditor["UseEditor (store, history, URL hash)"]
     UseSettings["UseSettings (locale, keymap)"]
     UseActions["UseActions (shortcut → action)"]
+    UseParts["UseParts (parts shelf, localStorage)"]
     UseCatalog["UseCatalog (cosmetics.json)"]
   end
   subgraph Core["Src/Core (pure TS)"]
@@ -31,6 +33,7 @@ flowchart TD
     Symmetry
     Shapes
     Transforms
+    PartLibrary
     History
     Keymap
     Cosmetics
@@ -39,11 +42,16 @@ flowchart TD
   UI --> State --> Core
   Stroke --> Painter --> Symmetry
   Stroke --> Shapes
+  Stroke --> PartLibrary
 ```
 
 ## Drawing pipeline
 
 Every tool writes cells through `Painter`, which applies tile-wrap and symmetry in one place. A gesture is a `StrokeSession`: it snapshots the grid on pointer-down, re-renders the tool's result on every move (live preview, no separate overlay) and records one undo step on pointer-up.
+
+### Parts shelf and stamping
+
+`UseParts` keeps named `Part`s (a `Clip` serialized as a 0/1 string by `PartLibrary`) in `localStorage` (`parts-shelf`). Using a part sets it as the clipboard brush and activates the stamp tool. The stamp honours symmetry and tile mode through `Painter`, and `StrokeSession` adds drag spacing (`stampSpacing`) and per-placement random rotation/mirror (`randomOrient`, via `orientClip`).
 
 ```mermaid
 sequenceDiagram

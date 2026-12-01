@@ -12,6 +12,7 @@ flowchart TD
     App --> ToolPanel
     App --> CanvasStage
     App --> DrawPanel
+    App --> PartsPanel
     App --> PreviewPanel
     App --> GalleryPanel
     App --> OutputPanel
@@ -21,6 +22,7 @@ flowchart TD
     UseEditor["UseEditor (ストア・履歴・URLハッシュ)"]
     UseSettings["UseSettings (言語・キー配置)"]
     UseActions["UseActions (ショートカット→アクション)"]
+    UseParts["UseParts (parts shelf, localStorage)"]
     UseCatalog["UseCatalog (cosmetics.json)"]
   end
   subgraph Core["Src/Core (純TS)"]
@@ -31,6 +33,7 @@ flowchart TD
     Symmetry
     Shapes
     Transforms
+    PartLibrary
     History
     Keymap
     Cosmetics
@@ -39,11 +42,16 @@ flowchart TD
   UI --> State --> Core
   Stroke --> Painter --> Symmetry
   Stroke --> Shapes
+  Stroke --> PartLibrary
 ```
 
 ## 描画パイプライン
 
 すべてのツールは `Painter` 経由でセルを書き込み、タイル折返しと対称展開を一箇所で適用します。1回の操作は `StrokeSession` で、押下時にグリッドをスナップショットし、移動のたびにツール結果を再描画（別オーバーレイ不要のライブプレビュー）、離した時に1回分のUndoを記録します。
+
+### パーツ棚とスタンプ
+
+`UseParts` は名前付きの `Part`（`PartLibrary` が `Clip` を 0/1 文字列にシリアライズ）を `localStorage`（`parts-shelf`）に保存します。パーツを使うとクリップボードブラシに設定されスタンプツールが有効になります。スタンプは `Painter` 経由で対称モード・タイルモードに従い、`StrokeSession` がドラッグ間隔（`stampSpacing`）と貼付ごとのランダム回転/反転（`randomOrient`、`orientClip`）を担当します。
 
 ```mermaid
 sequenceDiagram
