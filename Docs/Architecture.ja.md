@@ -88,7 +88,11 @@ URL ハッシュ（旧バージョンと互換）: `#<code>?primary=#rrggbb&seco
 
 ## プレビュー
 
-`PreviewPanel` は 1セル `2^scale × ズーム` px でタイルを描画します（繰り返しタイル・Canvas パターン塗りによる疑似領土マップ・3×3 継ぎ目チェック）。参考元 <https://brayflex.github.io/openfront-utility/> は About ダイアログ・プレビューパネル・README に明記しています。
+`PreviewPanel` は 1セル `2^scale × ズーム` px でタイルを描画します（繰り返しタイル・OpenFront の実マップ上の領土表示(自陣を Canvas パターンで塗りつぶし)・3×3 継ぎ目チェック）。参考元 <https://brayflex.github.io/openfront-utility/> は About ダイアログ・プレビューパネル・README に明記しています。
+
+### マップ・プレビューのデータ
+
+`Scripts/FetchMaps.mjs` が、<https://github.com/openfrontio/OpenFrontIO/tree/main/resources/maps> から選んだマップの `map16x.bin`(縦横 1/4・1タイル1バイト: bit7=陸, bit6=海岸, bit0-4=標高)と国のスポーン位置を `Src/Data/Maps/` に取得します。データの著作権は OpenFront Inc. とコントリビューターに帰属し、CC BY-SA 4.0 で提供されています(帰属表示:「OpenFront」)。プレビューパネル・About ダイアログ・README に出典を明記しています。`Core/MapTerritory.ts` が OpenFront のサムネイルと同じ配色で地形を塗り、スポーン地点から幅優先探索で領土を広げます。`Composables/UseGameMaps.ts` がマップごとの Canvas レイヤーをキャッシュします。
 
 ## デプロイ
 

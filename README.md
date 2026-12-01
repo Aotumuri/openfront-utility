@@ -10,7 +10,7 @@ A browser-based pattern editor for [OpenFront.io](https://openfront.io) cosmetic
 - **Tile mode** — shows neighbouring tiles and wraps strokes across the edges for seamless patterns.
 - **Tools** — pen (pixel-perfect), eraser, line (Shift = 45° snap), rectangle, ellipse, circle, star, fill, shade, stamp, parts shelf (save selections as reusable parts; rotate / mirror / random orientation / spacing; follows symmetry; tile-fill the canvas with repeat / mirror / A-B layouts), selection (copy / cut / paste / mirror brush), move view. Right-click or Alt erases.
 - **Transforms** — rotate, flip, invert, wrap-around shift (arrow keys), resize, scale.
-- **Preview** — repeating tiles, simulated territory map (with team-colour simulation) and 3×3 seam check.
+- **Preview** — repeating tiles, territory map on real OpenFront terrain (with team-colour simulation) and 3×3 seam check.
 - **Gallery** — load `cosmetics.json` and open any pattern with its palettes.
 - **Import / export** — Base64 code, share link, Discord text, dev-console snippet, PNG, image → pattern conversion.
 - **Mobile friendly** — pointer-event drawing, two-finger pan, pinch zoom.
@@ -18,6 +18,8 @@ A browser-based pattern editor for [OpenFront.io](https://openfront.io) cosmetic
 - **English / 日本語** UI.
 
 The preview feature was inspired by <https://brayflex.github.io/openfront-utility/>.
+
+Map terrain in the preview comes from [OpenFront](https://github.com/openfrontio/OpenFrontIO/tree/main/resources/maps) (© OpenFront Inc. and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)); refresh it with `node Scripts/FetchMaps.mjs`.
 
 ## Setup (from `git clone`)
 

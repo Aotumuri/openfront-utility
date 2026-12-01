@@ -88,7 +88,11 @@ URL hash format (compatible with the previous version): `#<code>?primary=#rrggbb
 
 ## Preview
 
-`PreviewPanel` renders the tile at `2^scale × zoom` pixels per cell on a canvas: repeated tiles, a simulated territory map using a canvas pattern fill, or a 3×3 seam check. The preview idea is credited to <https://brayflex.github.io/openfront-utility/> in the About dialog, the preview panel and the READMEs.
+`PreviewPanel` renders the tile at `2^scale × zoom` pixels per cell on a canvas: repeated tiles, a territory map on real OpenFront terrain (the player's territory filled with a canvas pattern), or a 3×3 seam check. The preview idea is credited to <https://brayflex.github.io/openfront-utility/> in the About dialog, the preview panel and the READMEs.
+
+### Map preview data
+
+`Scripts/FetchMaps.mjs` downloads `map16x.bin` (1/4 width and height, one byte per tile: bit7 land, bit6 shoreline, bits0-4 magnitude) and nation spawn points of selected maps from <https://github.com/openfrontio/OpenFrontIO/tree/main/resources/maps> into `Src/Data/Maps/`. The data is © OpenFront Inc. and contributors, licensed CC BY-SA 4.0 (attribution: "OpenFront"); the preview panel, About dialog and READMEs credit it. `Core/MapTerritory.ts` colours terrain like OpenFront thumbnails and grows territories by round-robin BFS from spawn points; `Composables/UseGameMaps.ts` caches the resulting canvas layers per map.
 
 ## Deployment
 
