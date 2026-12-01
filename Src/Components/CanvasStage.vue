@@ -198,6 +198,8 @@ function buildOptions(e: PointerEvent): StrokeOptions {
     snap: e.shiftKey,
     clip: clipboard.value,
     clipOverwrite: editor.clipOverwrite,
+    stampSpacing: editor.stampSpacing,
+    randomOrient: editor.randomOrient,
     symmetry: editor.symmetry,
     wrap: editor.tileMode,
   };

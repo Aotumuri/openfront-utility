@@ -1,7 +1,7 @@
 // Responsibility: maps shortcut actions to editor operations and installs the global keyboard handler.
 import { onBeforeUnmount, onMounted } from "vue";
 import { eventToCombo, findAction, type ActionId } from "@/Core/Keymap";
-import { clipboard, copySelection, cutSelection, cycleSymmetry, deleteSelection, editor, flip, invert, pasteClipboard, redo, rotateSelectionOrAll, shift, undo, type ToolId } from "./UseEditor";
+import { clipboard, copySelection, cutSelection, cycleSymmetry, deleteSelection, editor, flip, invert, flipClipboard, pasteClipboard, redo, rotateClipboard, rotateSelectionOrAll, shift, undo, type ToolId } from "./UseEditor";
 import { getKeymap, settings } from "./UseSettings";
 
 const TOOL_ACTIONS: Record<string, ToolId> = {
@@ -45,8 +45,10 @@ export function runAction(action: ActionId): void {
       if (editor.tool === "stamp" && !clipboard.value) editor.tool = "pen";
       return;
     case "transform.rotateCw":
+      if (editor.tool === "stamp" && clipboard.value) return rotateClipboard();
       return rotateSelectionOrAll(true);
     case "transform.flipH":
+      if (editor.tool === "stamp" && clipboard.value) return flipClipboard(true);
       return flip(true);
     case "transform.flipV":
       return flip(false);

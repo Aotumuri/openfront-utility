@@ -32,11 +32,13 @@ export const editor = reactive({
   zoom: 16,
   panX: 0,
   panY: 0,
-  sideTab: "draw" as "draw" | "preview" | "gallery" | "output",
+  sideTab: "draw" as "draw" | "parts" | "preview" | "gallery" | "output",
   /** Increments to ask the canvas to re-fit the view. */
   fitTick: 0,
   selection: null as Rect | null,
   clipOverwrite: false,
+  stampSpacing: 1,
+  randomOrient: false,
   /** Increments whenever grid content changes so watchers/computed re-run. */
   revision: 0,
   canUndo: false,
@@ -189,6 +191,17 @@ export function pasteClipboard(): void {
 /** Flips the clipboard brush (mirror paste). */
 export function flipClipboard(horizontal: boolean): void {
   if (clipboard.value) clipboard.value = flipClip(clipboard.value, horizontal);
+}
+
+/** Rotates the clipboard brush by 90 degrees clockwise. */
+export function rotateClipboard(): void {
+  if (clipboard.value) clipboard.value = rotateClip(clipboard.value, true);
+}
+
+/** Uses `clip` as the stamp brush and activates the stamp tool. */
+export function useClipAsBrush(clip: Clip): void {
+  clipboard.value = clip;
+  editor.tool = "stamp";
 }
 
 /** Cycles through the symmetry modes available for the current grid. */
