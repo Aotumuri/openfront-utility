@@ -269,7 +269,7 @@
     "rename": "Rename",
     "name": "Name",
     "namePlaceholder": "Name",
-    "versionCount": "{n} versions",
+    "versionCount": "{n} version | {n} versions",
     "versionsOf": "Versions of {name}",
     "restore": "Restore this version",
     "restoreTitle": "Restore version",

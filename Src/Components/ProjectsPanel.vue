@@ -14,7 +14,7 @@
           <PatternThumb :code="latest(p).code" :primary="latest(p).primary" :secondary="latest(p).secondary" :size="96" />
         </button>
         <input class="name" :value="p.name" :aria-label="t('projects.rename')" @change="renameProjectById(p.id, ($event.target as HTMLInputElement).value)" />
-        <span class="dim">{{ t("projects.versionCount", { n: p.versions.length }) }}</span>
+        <span class="dim">{{ t("projects.versionCount", { n: p.versions.length }, p.versions.length) }}</span>
       </article>
     </div>
 
