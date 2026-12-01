@@ -15,6 +15,7 @@ flowchart TD
     App --> PartsPanel
     App --> PreviewPanel
     App --> GalleryPanel
+    App --> ProjectsPanel
     App --> OutputPanel
     App --> Dialogs["Shortcut / Migration / About / ImageImport"]
   end
@@ -23,6 +24,7 @@ flowchart TD
     UseSettings["UseSettings (言語・キー配置)"]
     UseActions["UseActions (ショートカット→アクション)"]
     UseParts["UseParts (parts shelf, localStorage)"]
+    UseProjects["UseProjects (プロジェクトとバージョン, localStorage)"]
     UseCatalog["UseCatalog (cosmetics.json)"]
   end
   subgraph Core["Src/Core (純TS)"]
@@ -34,6 +36,7 @@ flowchart TD
     Shapes
     Transforms
     PartLibrary
+    ProjectLibrary
     TileFill
     History
     Keymap
@@ -45,6 +48,7 @@ flowchart TD
   Stroke --> Shapes
   Stroke --> PartLibrary
   UseParts --> TileFill
+  UseProjects --> ProjectLibrary
 ```
 
 ## 描画パイプライン
@@ -75,6 +79,10 @@ sequenceDiagram
   U->>C: pointerup
   C->>E: recordStroke(before)
 ```
+
+### プロジェクトとバージョン
+
+`UseProjects` は `Project` を `localStorage`（`projects`）に保存します。プロジェクトは名前と、古い順で空にならない `Version` スナップショットの一覧 `{ id, name, code, primary, secondary, createdAt }` で構成されます。`code` は URL ハッシュと同じ Base64 パターン文字列なので、サムネイルは `PatternThumb` を再利用でき、画像は保存しません。`ProjectLibrary` が純粋な操作（作成・バージョンの追加/名前変更/削除・検証・パース・マージ）を担い、コードや色が不正なエントリは破棄します。プロジェクトの最後の1バージョンは削除できません。復元は `loadCode` を呼ぶため Undo 履歴がリセットされます。そのため `ProjectsPanel` は、現在のパターンがどの保存済みバージョンとも一致しない場合（`hasUnsavedChanges`）に先に警告します。対称モード・タイルモード・表示状態は保存しません。プロジェクトは JSON ファイルで書き出し/読み込みでき、読み込みでは既存の id をスキップします。
 
 ## データ形式
 

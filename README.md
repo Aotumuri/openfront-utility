@@ -12,6 +12,7 @@ A browser-based pattern editor for [OpenFront.io](https://openfront.io) cosmetic
 - **Transforms** — rotate, flip, invert, wrap-around shift (arrow keys), resize, scale.
 - **Preview** — repeating tiles, territory map on real OpenFront terrain (with team-colour simulation) and 3×3 seam check.
 - **Gallery** — load `cosmetics.json` and open any pattern with its palettes.
+- **Projects** — save the current pattern as a named project, add versions as you go, and restore any earlier version with a thumbnail preview; back up or move projects as a JSON file.
 - **Import / export** — Base64 code, share link, Discord text, dev-console snippet, PNG, image → pattern conversion.
 - **Mobile friendly** — pointer-event drawing, two-finger pan, pinch zoom.
 - **Shortcuts** — new layout plus the classic layout (P L F H S C T …); returning users get a one-time prompt; every key can be rebound.

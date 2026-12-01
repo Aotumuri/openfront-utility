@@ -15,6 +15,7 @@ flowchart TD
     App --> PartsPanel
     App --> PreviewPanel
     App --> GalleryPanel
+    App --> ProjectsPanel
     App --> OutputPanel
     App --> Dialogs["Shortcut / Migration / About / ImageImport"]
   end
@@ -23,6 +24,7 @@ flowchart TD
     UseSettings["UseSettings (locale, keymap)"]
     UseActions["UseActions (shortcut → action)"]
     UseParts["UseParts (parts shelf, localStorage)"]
+    UseProjects["UseProjects (projects & versions, localStorage)"]
     UseCatalog["UseCatalog (cosmetics.json)"]
   end
   subgraph Core["Src/Core (pure TS)"]
@@ -34,6 +36,7 @@ flowchart TD
     Shapes
     Transforms
     PartLibrary
+    ProjectLibrary
     TileFill
     History
     Keymap
@@ -45,6 +48,7 @@ flowchart TD
   Stroke --> Shapes
   Stroke --> PartLibrary
   UseParts --> TileFill
+  UseProjects --> ProjectLibrary
 ```
 
 ## Drawing pipeline
@@ -75,6 +79,10 @@ sequenceDiagram
   U->>C: pointerup
   C->>E: recordStroke(before)
 ```
+
+### Projects and versions
+
+`UseProjects` keeps `Project`s in `localStorage` (`projects`). A project is a name plus a non-empty, oldest-first list of `Version` snapshots `{ id, name, code, primary, secondary, createdAt }`; `code` is the same Base64 pattern string as the URL hash, so thumbnails reuse `PatternThumb` and no image is stored. `ProjectLibrary` holds the pure operations (create, add / rename / delete version, validate, parse, merge) and drops entries whose code or colours are invalid. The last remaining version of a project cannot be deleted. Restoring calls `loadCode`, which resets undo history, so `ProjectsPanel` first warns when the current pattern matches no saved version (`hasUnsavedChanges`). Symmetry, tile mode and view state are not saved. Projects can be exported to / imported from a JSON file (imports skip ids that already exist).
 
 ## Data format
 
