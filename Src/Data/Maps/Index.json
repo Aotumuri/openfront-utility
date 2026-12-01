@@ -1,0 +1,478 @@
+[
+  {
+    "id": "achiran",
+    "name": "Achiran",
+    "file": "Achiran.bin",
+    "width": 500,
+    "height": 425,
+    "spawns": [
+      {
+        "name": "Inishmore",
+        "x": 196,
+        "y": 246
+      },
+      {
+        "name": "Inishmann",
+        "x": 340,
+        "y": 340
+      },
+      {
+        "name": "Inisheer",
+        "x": 408,
+        "y": 379
+      },
+      {
+        "name": "Achill",
+        "x": 350,
+        "y": 120
+      }
+    ]
+  },
+  {
+    "id": "europe",
+    "name": "Europe",
+    "file": "Europe.bin",
+    "width": 726,
+    "height": 418,
+    "spawns": [
+      {
+        "name": "Ireland",
+        "x": 159,
+        "y": 195
+      },
+      {
+        "name": "England",
+        "x": 241,
+        "y": 195
+      },
+      {
+        "name": "Spain",
+        "x": 219,
+        "y": 322
+      },
+      {
+        "name": "France",
+        "x": 272,
+        "y": 246
+      },
+      {
+        "name": "Italy",
+        "x": 385,
+        "y": 295
+      },
+      {
+        "name": "Switzerland",
+        "x": 335,
+        "y": 249
+      },
+      {
+        "name": "Norway",
+        "x": 340,
+        "y": 107
+      },
+      {
+        "name": "Sweden",
+        "x": 402,
+        "y": 119
+      },
+      {
+        "name": "Finland",
+        "x": 508,
+        "y": 87
+      },
+      {
+        "name": "Belgium",
+        "x": 296,
+        "y": 209
+      },
+      {
+        "name": "Netherlands",
+        "x": 317,
+        "y": 191
+      },
+      {
+        "name": "Germany",
+        "x": 361,
+        "y": 205
+      },
+      {
+        "name": "Austria",
+        "x": 377,
+        "y": 240
+      },
+      {
+        "name": "Poland",
+        "x": 438,
+        "y": 193
+      },
+      {
+        "name": "Czechia",
+        "x": 405,
+        "y": 219
+      },
+      {
+        "name": "Ukraine",
+        "x": 558,
+        "y": 221
+      },
+      {
+        "name": "Belarus",
+        "x": 552,
+        "y": 169
+      },
+      {
+        "name": "Romania",
+        "x": 512,
+        "y": 248
+      },
+      {
+        "name": "Türkiye",
+        "x": 584,
+        "y": 328
+      },
+      {
+        "name": "Morocco",
+        "x": 192,
+        "y": 384
+      },
+      {
+        "name": "Russia",
+        "x": 648,
+        "y": 153
+      },
+      {
+        "name": "Syria",
+        "x": 635,
+        "y": 355
+      },
+      {
+        "name": "Iraq",
+        "x": 672,
+        "y": 360
+      },
+      {
+        "name": "Georgia",
+        "x": 687,
+        "y": 285
+      },
+      {
+        "name": "Tunisia",
+        "x": 340,
+        "y": 368
+      },
+      {
+        "name": "Algeria",
+        "x": 267,
+        "y": 377
+      },
+      {
+        "name": "Portugal",
+        "x": 170,
+        "y": 314
+      },
+      {
+        "name": "Greece",
+        "x": 473,
+        "y": 325
+      },
+      {
+        "name": "Serbia",
+        "x": 477,
+        "y": 278
+      },
+      {
+        "name": "Hungary",
+        "x": 438,
+        "y": 246
+      },
+      {
+        "name": "Slovakia",
+        "x": 457,
+        "y": 226
+      },
+      {
+        "name": "Croatia",
+        "x": 406,
+        "y": 260
+      },
+      {
+        "name": "Bosnia and Herzegovina",
+        "x": 435,
+        "y": 277
+      },
+      {
+        "name": "Albania",
+        "x": 454,
+        "y": 303
+      },
+      {
+        "name": "Bulgaria",
+        "x": 523,
+        "y": 290
+      },
+      {
+        "name": "Lithuania",
+        "x": 490,
+        "y": 176
+      },
+      {
+        "name": "Latvia",
+        "x": 508,
+        "y": 154
+      },
+      {
+        "name": "Estonia",
+        "x": 513,
+        "y": 129
+      },
+      {
+        "name": "Wales",
+        "x": 216,
+        "y": 194
+      },
+      {
+        "name": "Scotland",
+        "x": 210,
+        "y": 151
+      },
+      {
+        "name": "Kazakhstan",
+        "x": 723,
+        "y": 214
+      },
+      {
+        "name": "Northern Ireland",
+        "x": 180,
+        "y": 171
+      },
+      {
+        "name": "Sápmi",
+        "x": 475,
+        "y": 33
+      },
+      {
+        "name": "Denmark",
+        "x": 344,
+        "y": 156
+      },
+      {
+        "name": "Israel",
+        "x": 602,
+        "y": 410
+      },
+      {
+        "name": "Egypt",
+        "x": 557,
+        "y": 415
+      },
+      {
+        "name": "Libya",
+        "x": 462,
+        "y": 413
+      },
+      {
+        "name": "Jordan",
+        "x": 634,
+        "y": 402
+      },
+      {
+        "name": "Lebanon",
+        "x": 618,
+        "y": 382
+      },
+      {
+        "name": "Iceland",
+        "x": 67,
+        "y": 66
+      },
+      {
+        "name": "Andorra",
+        "x": 261,
+        "y": 297
+      },
+      {
+        "name": "Monaco",
+        "x": 323,
+        "y": 280
+      }
+    ]
+  },
+  {
+    "id": "britannia",
+    "name": "Britannia",
+    "file": "Britannia.bin",
+    "width": 400,
+    "height": 522,
+    "spawns": [
+      {
+        "name": "Pas-de-Calais",
+        "x": 385,
+        "y": 479
+      },
+      {
+        "name": "Mayo",
+        "x": 54,
+        "y": 311
+      },
+      {
+        "name": "Kerry",
+        "x": 47,
+        "y": 401
+      },
+      {
+        "name": "Clare",
+        "x": 64,
+        "y": 365
+      },
+      {
+        "name": "Meath",
+        "x": 132,
+        "y": 324
+      },
+      {
+        "name": "Highland",
+        "x": 176,
+        "y": 108
+      },
+      {
+        "name": "Argyll and Bute",
+        "x": 153,
+        "y": 173
+      },
+      {
+        "name": "North Yorkshire",
+        "x": 280,
+        "y": 301
+      },
+      {
+        "name": "Aberdeenshire",
+        "x": 243,
+        "y": 129
+      },
+      {
+        "name": "Cumbria",
+        "x": 238,
+        "y": 272
+      },
+      {
+        "name": "Dumfries and Galloway",
+        "x": 212,
+        "y": 250
+      },
+      {
+        "name": "Perthshire and Kinross",
+        "x": 214,
+        "y": 168
+      },
+      {
+        "name": "Lincolnshire",
+        "x": 318,
+        "y": 351
+      },
+      {
+        "name": "Devon",
+        "x": 217,
+        "y": 471
+      },
+      {
+        "name": "Northumberland",
+        "x": 263,
+        "y": 237
+      },
+      {
+        "name": "Norfolk",
+        "x": 350,
+        "y": 374
+      },
+      {
+        "name": "Powys",
+        "x": 226,
+        "y": 392
+      },
+      {
+        "name": "Suffolk",
+        "x": 352,
+        "y": 396
+      },
+      {
+        "name": "Hampshire",
+        "x": 287,
+        "y": 455
+      },
+      {
+        "name": "Fermanagh",
+        "x": 101,
+        "y": 287
+      }
+    ]
+  },
+  {
+    "id": "japan",
+    "name": "Japan",
+    "file": "Japan.bin",
+    "width": 625,
+    "height": 625,
+    "spawns": [
+      {
+        "name": "Hokkaido",
+        "x": 474,
+        "y": 72
+      },
+      {
+        "name": "Tohoku",
+        "x": 412,
+        "y": 224
+      },
+      {
+        "name": "Kanto",
+        "x": 403,
+        "y": 283
+      },
+      {
+        "name": "Chubu",
+        "x": 348,
+        "y": 299
+      },
+      {
+        "name": "Kansai",
+        "x": 298,
+        "y": 343
+      },
+      {
+        "name": "Chugoku",
+        "x": 233,
+        "y": 327
+      },
+      {
+        "name": "Shikoku",
+        "x": 237,
+        "y": 364
+      },
+      {
+        "name": "Kyushu",
+        "x": 177,
+        "y": 393
+      },
+      {
+        "name": "Okinawa",
+        "x": 99,
+        "y": 571
+      },
+      {
+        "name": "Mount Fuji",
+        "x": 373,
+        "y": 312
+      },
+      {
+        "name": "Tokyo",
+        "x": 391,
+        "y": 295
+      },
+      {
+        "name": "Kyoto",
+        "x": 290,
+        "y": 323
+      }
+    ]
+  }
+]
