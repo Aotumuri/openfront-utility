@@ -93,7 +93,11 @@
     "registered": "Part registered.",
     "setB": "Use as tile B (checker layout)",
     "tileTitle": "Fill canvas with tiles",
-    "layout": { "repeat": "Repeat", "mirror": "Mirror", "checker": "A / B" },
+    "layout": {
+      "repeat": "Repeat",
+      "mirror": "Mirror",
+      "checker": "A / B"
+    },
     "fill": "Fill canvas with active part",
     "tileHint": "Tile A is the part used as stamp. Mirror flips every other tile; A / B alternates with the part marked B (or A mirrored). Undo restores the canvas.",
     "hint": "Stamps follow the symmetry mode, so a part can be mirrored into a large symmetric design."
@@ -122,7 +126,9 @@
     "teamSim": "Simulate team colour",
     "teamWarn": "In team games the primary colour is replaced by the team colour.",
     "palettes": "Palettes from the loaded gallery",
-    "credit": "Preview inspired by"
+    "credit": "Preview inspired by",
+    "mapName": "Map",
+    "mapCredit": "Map terrain from"
   },
   "gallery": {
     "load": "Load cosmetics.json",
@@ -204,7 +210,8 @@
     "body": "A pattern editor for OpenFront.io with symmetry drawing, tile-wrap mode and a live preview.",
     "previewCredit": "The preview feature is based on / inspired by",
     "source": "Source code:",
-    "data": "Pattern gallery data:"
+    "data": "Pattern gallery data:",
+    "mapCredit": "Preview map terrain from"
   },
   "actions": {
     "tool.pen": "Pen",

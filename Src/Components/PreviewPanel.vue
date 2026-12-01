@@ -3,6 +3,12 @@
     <div class="modes">
       <button v-for="m in MODES" :key="m" class="chip" :class="{ active: mode === m }" @click="mode = m">{{ t("preview." + m) }}</button>
     </div>
+    <label v-if="mode === 'map'" class="maps"
+      >{{ t("preview.mapName") }}
+      <select v-model="mapId">
+        <option v-for="m in GAME_MAPS" :key="m.id" :value="m.id">{{ m.name }}</option>
+      </select></label
+    >
     <canvas ref="el" class="surface" />
     <label class="slider"
       >{{ t("preview.zoom") }} <input v-model.number="mult" type="range" min="1" max="6" /><output>{{ cell }}px</output></label
@@ -16,6 +22,7 @@
     <div class="palettes" v-if="palettes.length">
       <button v-for="p in palettes" :key="p.name" class="swatch" :title="p.name" :style="{ background: `linear-gradient(135deg, ${p.primaryColor} 50%, ${p.secondaryColor} 50%)` }" @click="usePalette(p)" />
     </div>
+    <p v-if="mode === 'map'" class="credit">{{ t("preview.mapCredit") }} <a href="https://github.com/openfrontio/OpenFrontIO/tree/main/resources/maps" target="_blank" rel="noopener">OpenFront</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>)</p>
     <p class="credit">{{ t("preview.credit") }} <a href="https://brayflex.github.io/openfront-utility/" target="_blank" rel="noopener">brayflex.github.io/openfront-utility</a></p>
   </div>
 </template>
@@ -26,11 +33,12 @@ export default { name: "PreviewPanel" };
 
 <script setup lang="ts">
 // Responsibility: live preview of the pattern as repeated tiles, a simulated territory map, or a 3x3 seam check.
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, onMounted, ref, shallowRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { code, editor, grid } from "@/Composables/UseEditor";
 import { catalog } from "@/Composables/UseCatalog";
 import type { PaletteEntry } from "@/Core/Cosmetics";
+import { GAME_MAPS, loadGameMap, type GameMapLayers } from "@/Composables/UseGameMaps";
 
 const { t } = useI18n();
 const MODES = ["tile", "map", "seams"] as const;
@@ -40,6 +48,10 @@ const mult = ref(3);
 const teamSim = ref(false);
 const team = ref(TEAM_COLORS[0]);
 const el = ref<HTMLCanvasElement>();
+const mapId = ref(GAME_MAPS[0].id);
+const mapLayers = shallowRef<GameMapLayers>();
+/** Screen pixels per map tile in the map preview. */
+const MAP_ZOOM = 3;
 const cell = computed(() => 2 ** editor.scale * mult.value);
 const palettes = computed<PaletteEntry[]>(() => (catalog.value ? Object.values(catalog.value.palettes).slice(0, 60) : []));
 
@@ -61,14 +73,6 @@ function makeTile(primary: string, cellPx: number): HTMLCanvasElement {
   return tile;
 }
 
-function blob(ctx: CanvasRenderingContext2D, circles: [number, number, number][]): void {
-  ctx.beginPath();
-  for (const [x, y, r] of circles) {
-    ctx.moveTo(x + r, y);
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-  }
-}
-
 function render(): void {
   const canvas = el.value;
   if (!canvas) return;
@@ -82,9 +86,8 @@ function render(): void {
   ctx.imageSmoothingEnabled = false;
   const primary = teamSim.value ? team.value : editor.primary;
   const tile = makeTile(primary, cell.value);
-  const pattern = ctx.createPattern(tile, "repeat")!;
   if (mode.value === "tile") {
-    ctx.fillStyle = pattern;
+    ctx.fillStyle = ctx.createPattern(tile, "repeat")!;
     ctx.fillRect(0, 0, cssW, cssH);
     return;
   }
@@ -101,46 +104,43 @@ function render(): void {
     ctx.strokeRect(ox + w, oy + h, w, h);
     return;
   }
-  // Simulated map: ocean, two flat rival territories and the player's patterned territory.
-  ctx.fillStyle = "#0d2a47";
-  ctx.fillRect(0, 0, cssW, cssH);
-  const sx = cssW / 340;
-  const scaleCircles = (c: [number, number, number][]) => c.map(([x, y, r]) => [x * sx, y, r * sx] as [number, number, number]);
-  const rivals: [string, [number, number, number][]][] = [
-    [
-      "#9c3a3a",
-      [
-        [270, 70, 40],
-        [300, 110, 34],
-      ],
-    ],
-    [
-      "#35609c",
-      [
-        [250, 200, 42],
-        [205, 225, 30],
-      ],
-    ],
-  ];
-  for (const [color, circles] of rivals) {
-    blob(ctx, scaleCircles(circles));
-    ctx.fillStyle = color;
-    ctx.fill();
+  // Real OpenFront terrain with rival territories and the player's patterned territory.
+  const layers = mapLayers.value;
+  if (!layers) {
+    ctx.fillStyle = "#0d2a47";
+    ctx.fillRect(0, 0, cssW, cssH);
+    return;
   }
-  const mine = scaleCircles([
-    [120, 120, 70],
-    [70, 165, 50],
-    [170, 175, 55],
-    [150, 70, 40],
-  ]);
-  blob(ctx, mine);
-  ctx.fillStyle = pattern;
-  ctx.fill();
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = "rgba(255,255,255,0.85)";
-  ctx.stroke();
+  const viewW = Math.min(layers.info.width, cssW / MAP_ZOOM);
+  const viewH = Math.min(layers.info.height, cssH / MAP_ZOOM);
+  const viewX = Math.max(0, Math.min(layers.info.width - viewW, layers.focus.x - viewW / 2));
+  const viewY = Math.max(0, Math.min(layers.info.height - viewH, layers.focus.y - viewH / 2));
+  const drawLayer = (target: CanvasRenderingContext2D, layer: HTMLCanvasElement): void => target.drawImage(layer, viewX, viewY, viewW, viewH, 0, 0, viewW * MAP_ZOOM, viewH * MAP_ZOOM);
+  drawLayer(ctx, layers.terrain);
+  drawLayer(ctx, layers.rivals);
+  // Pattern clipped to the player's territory on a scratch canvas.
+  const scratch = document.createElement("canvas");
+  scratch.width = canvas.width;
+  scratch.height = canvas.height;
+  const scratchCtx = scratch.getContext("2d")!;
+  scratchCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  scratchCtx.imageSmoothingEnabled = false;
+  scratchCtx.fillStyle = scratchCtx.createPattern(tile, "repeat")!;
+  scratchCtx.fillRect(0, 0, cssW, cssH);
+  scratchCtx.globalCompositeOperation = "destination-in";
+  drawLayer(scratchCtx, layers.playerMask);
+  ctx.drawImage(scratch, 0, 0, cssW, cssH);
+  drawLayer(ctx, layers.borders);
 }
 
+watch(
+  mapId,
+  async (id) => {
+    mapLayers.value = await loadGameMap(id);
+    render();
+  },
+  { immediate: true },
+);
 watch([code, () => editor.primary, () => editor.secondary, mode, mult, teamSim, team, () => editor.scale], render);
 onMounted(render);
 </script>
@@ -176,6 +176,15 @@ onMounted(render);
   border-radius: 10px;
   background: #000;
   image-rendering: pixelated;
+}
+.maps {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+}
+.maps select {
+  flex: 1;
 }
 .slider {
   display: grid;
