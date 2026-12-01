@@ -92,7 +92,7 @@ URL ハッシュ（旧バージョンと互換）: `#<code>?primary=#rrggbb&seco
 
 ### マップ・プレビューのデータ
 
-`Scripts/FetchMaps.mjs` が、<https://github.com/openfrontio/OpenFrontIO/tree/main/resources/maps> から選んだマップの `map16x.bin`(縦横 1/4・1タイル1バイト: bit7=陸, bit6=海岸, bit0-4=標高)と国のスポーン位置を `Src/Data/Maps/` に取得します。データの著作権は OpenFront Inc. とコントリビューターに帰属し、CC BY-SA 4.0 で提供されています(帰属表示:「OpenFront」)。プレビューパネル・About ダイアログ・README に出典を明記しています。`Core/MapTerritory.ts` が OpenFront のサムネイルと同じ配色で地形を塗り、スポーン地点から幅優先探索で領土を広げます。`Composables/UseGameMaps.ts` がマップごとの Canvas レイヤーをキャッシュします。
+`Scripts/FetchMaps.mjs` が、<https://github.com/openfrontio/OpenFrontIO/tree/main/resources/maps> から選んだマップの `map16x.bin`(縦横 1/4・1タイル1バイト: bit7=陸, bit6=海岸, bit0-4=標高)と国のスポーン位置を `Src/Data/Maps/` に取得します。データの著作権は OpenFront Inc. とコントリビューターに帰属し、CC BY-SA 4.0 で提供されています(帰属表示:「OpenFront」)。プレビューパネル・About ダイアログ・README に出典を明記しています。`Core/MapTerritory.ts` が OpenFront のサムネイルと同じ配色で地形を塗り、スポーン地点から幅優先探索で領土を広げます。`Composables/UseGameMaps.ts` がマップ×領土サイズごとの Canvas レイヤーをキャッシュします。領土サイズは選択式で、「小さい」「大きい」は上限付きの領土(隣国あり)を自陣周辺のウィンドウで表示し、「マップ全体」は全陸地を自陣にしてマップ全体をキャンバスに収めます。
 
 ## デプロイ
 

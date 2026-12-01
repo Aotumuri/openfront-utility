@@ -92,7 +92,7 @@ URL hash format (compatible with the previous version): `#<code>?primary=#rrggbb
 
 ### Map preview data
 
-`Scripts/FetchMaps.mjs` downloads `map16x.bin` (1/4 width and height, one byte per tile: bit7 land, bit6 shoreline, bits0-4 magnitude) and nation spawn points of selected maps from <https://github.com/openfrontio/OpenFrontIO/tree/main/resources/maps> into `Src/Data/Maps/`. The data is © OpenFront Inc. and contributors, licensed CC BY-SA 4.0 (attribution: "OpenFront"); the preview panel, About dialog and READMEs credit it. `Core/MapTerritory.ts` colours terrain like OpenFront thumbnails and grows territories by round-robin BFS from spawn points; `Composables/UseGameMaps.ts` caches the resulting canvas layers per map.
+`Scripts/FetchMaps.mjs` downloads `map16x.bin` (1/4 width and height, one byte per tile: bit7 land, bit6 shoreline, bits0-4 magnitude) and nation spawn points of selected maps from <https://github.com/openfrontio/OpenFrontIO/tree/main/resources/maps> into `Src/Data/Maps/`. The data is © OpenFront Inc. and contributors, licensed CC BY-SA 4.0 (attribution: "OpenFront"); the preview panel, About dialog and READMEs credit it. `Core/MapTerritory.ts` colours terrain like OpenFront thumbnails and grows territories by round-robin BFS from spawn points; `Composables/UseGameMaps.ts` caches the resulting canvas layers per map and territory size. The territory size is selectable: small and large grow limited territories (with rivals) shown in a window around the player; "whole map" owns every land tile and fits the entire map to the canvas.
 
 ## Deployment
 
