@@ -34,6 +34,7 @@ flowchart TD
     Shapes
     Transforms
     PartLibrary
+    TileFill
     History
     Keymap
     Cosmetics
@@ -43,6 +44,7 @@ flowchart TD
   Stroke --> Painter --> Symmetry
   Stroke --> Shapes
   Stroke --> PartLibrary
+  UseParts --> TileFill
 ```
 
 ## 描画パイプライン
@@ -53,7 +55,7 @@ flowchart TD
 
 `UseParts` は名前付きの `Part`（`PartLibrary` が `Clip` を 0/1 文字列にシリアライズ）を `localStorage`（`parts-shelf`）に保存します。パーツを使うとクリップボードブラシに設定されスタンプツールが有効になります。スタンプは `Painter` 経由で対称モード・タイルモードに従い、`StrokeSession` がドラッグ間隔（`stampSpacing`）と貼付ごとのランダム回転/反転（`randomOrient`、`orientClip`）を担当します。
 
-```mermaid
+````mermaid
 sequenceDiagram
   participant U as ユーザー
   participant C as CanvasStage
@@ -72,7 +74,7 @@ sequenceDiagram
   end
   U->>C: pointerup
   C->>E: recordStroke(before)
-```
+``` `fillCanvasWithParts` は `TileFill` でキャンバス全体を敷き詰め（`repeat`・1つおきの `mirror`・Bに指定したパーツとの A/B `checker`）、Undo 1回分として記録します。
 
 ## データ形式
 
@@ -91,3 +93,4 @@ URL ハッシュ（旧バージョンと互換）: `#<code>?primary=#rrggbb&seco
 ## デプロイ
 
 `pnpm build` は `dist/` に静的サイトを出力します（相対 `base`）。`.github/workflows/pages-deploy.yml` が pnpm でビルドし `gh-pages` ブランチへ公開します（`main` → ルート、`dev` → `/dev`）。
+````
