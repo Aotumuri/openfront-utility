@@ -16,6 +16,12 @@
     "copied": "Copied!",
     "copyFailed": "Copy failed"
   },
+  "pwa": {
+    "offlineReady": "Ready to use offline",
+    "updateAvailable": "A new version is available",
+    "update": "Update",
+    "later": "Later"
+  },
   "tools": {
     "title": "Tools",
     "pen": "Pen",

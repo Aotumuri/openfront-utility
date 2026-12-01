@@ -27,6 +27,7 @@
       </aside>
     </main>
     <div v-if="toastMessage" class="toast" role="status">{{ toastMessage }}</div>
+    <UpdateBanner />
     <ShortcutDialog />
     <MigrationDialog />
     <AboutDialog />
@@ -52,6 +53,7 @@ import OutputPanel from "./Components/OutputPanel.vue";
 import ShortcutDialog from "./Components/ShortcutDialog.vue";
 import MigrationDialog from "./Components/MigrationDialog.vue";
 import AboutDialog from "./Components/AboutDialog.vue";
+import UpdateBanner from "./Components/UpdateBanner.vue";
 import { editor, loadFromHash, startHashSync } from "./Composables/UseEditor";
 import { readRememberedTool, rememberTool, settings } from "./Composables/UseSettings";
 import { restoreCatalog } from "./Composables/UseCatalog";

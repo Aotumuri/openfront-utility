@@ -16,6 +16,12 @@
     "copied": "コピーしました",
     "copyFailed": "コピーに失敗しました"
   },
+  "pwa": {
+    "offlineReady": "オフラインで使えます",
+    "updateAvailable": "新しいバージョンがあります",
+    "update": "更新",
+    "later": "あとで"
+  },
   "tools": {
     "title": "ツール",
     "pen": "ペン",
