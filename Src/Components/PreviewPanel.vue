@@ -9,6 +9,9 @@
         <option v-for="m in GAME_MAPS" :key="m.id" :value="m.id">{{ m.name }}</option>
       </select></label
     >
+    <div v-if="mode === 'map'" class="modes">
+      <button v-for="s in SIZES" :key="s" class="chip" :class="{ active: territorySize === s }" @click="territorySize = s">{{ t("preview.size." + s) }}</button>
+    </div>
     <canvas ref="el" class="surface" />
     <label class="slider"
       >{{ t("preview.zoom") }} <input v-model.number="mult" type="range" min="1" max="6" /><output>{{ cell }}px</output></label
@@ -38,7 +41,7 @@ import { useI18n } from "vue-i18n";
 import { code, editor, grid } from "@/Composables/UseEditor";
 import { catalog } from "@/Composables/UseCatalog";
 import type { PaletteEntry } from "@/Core/Cosmetics";
-import { GAME_MAPS, loadGameMap, type GameMapLayers } from "@/Composables/UseGameMaps";
+import { GAME_MAPS, loadGameMap, type GameMapLayers, type TerritorySize } from "@/Composables/UseGameMaps";
 
 const { t } = useI18n();
 const MODES = ["tile", "map", "seams"] as const;
@@ -49,6 +52,8 @@ const teamSim = ref(false);
 const team = ref(TEAM_COLORS[0]);
 const el = ref<HTMLCanvasElement>();
 const mapId = ref(GAME_MAPS[0].id);
+const SIZES = ["small", "medium", "all"] as const;
+const territorySize = ref<TerritorySize>("medium");
 const mapLayers = shallowRef<GameMapLayers>();
 /** Screen pixels per map tile in the map preview. */
 const MAP_ZOOM = 3;
@@ -111,11 +116,18 @@ function render(): void {
     ctx.fillRect(0, 0, cssW, cssH);
     return;
   }
-  const viewW = Math.min(layers.info.width, cssW / MAP_ZOOM);
-  const viewH = Math.min(layers.info.height, cssH / MAP_ZOOM);
-  const viewX = Math.max(0, Math.min(layers.info.width - viewW, layers.focus.x - viewW / 2));
-  const viewY = Math.max(0, Math.min(layers.info.height - viewH, layers.focus.y - viewH / 2));
-  const drawLayer = (target: CanvasRenderingContext2D, layer: HTMLCanvasElement): void => target.drawImage(layer, viewX, viewY, viewW, viewH, 0, 0, viewW * MAP_ZOOM, viewH * MAP_ZOOM);
+  // The whole map is fitted to the canvas; smaller territories show a window around the player at a fixed zoom.
+  const { width: mapW, height: mapH } = layers.info;
+  const zoom = layers.size === "all" ? Math.min(cssW / mapW, cssH / mapH) : MAP_ZOOM;
+  const viewW = Math.min(mapW, cssW / zoom);
+  const viewH = Math.min(mapH, cssH / zoom);
+  const viewX = Math.max(0, Math.min(mapW - viewW, layers.focus.x - viewW / 2));
+  const viewY = Math.max(0, Math.min(mapH - viewH, layers.focus.y - viewH / 2));
+  const offX = (cssW - viewW * zoom) / 2;
+  const offY = (cssH - viewH * zoom) / 2;
+  const drawLayer = (target: CanvasRenderingContext2D, layer: HTMLCanvasElement): void => target.drawImage(layer, viewX, viewY, viewW, viewH, offX, offY, viewW * zoom, viewH * zoom);
+  ctx.fillStyle = "#0d2a47";
+  ctx.fillRect(0, 0, cssW, cssH);
   drawLayer(ctx, layers.terrain);
   drawLayer(ctx, layers.rivals);
   // Pattern clipped to the player's territory on a scratch canvas.
@@ -134,9 +146,9 @@ function render(): void {
 }
 
 watch(
-  mapId,
-  async (id) => {
-    mapLayers.value = await loadGameMap(id);
+  [mapId, territorySize],
+  async ([id, size]) => {
+    mapLayers.value = await loadGameMap(id, size);
     render();
   },
   { immediate: true },

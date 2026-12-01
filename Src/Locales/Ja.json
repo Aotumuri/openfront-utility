@@ -128,7 +128,12 @@
     "palettes": "読み込んだギャラリーのパレット",
     "credit": "プレビューの参考:",
     "mapName": "マップ",
-    "mapCredit": "マップ地形の出典:"
+    "mapCredit": "マップ地形の出典:",
+    "size": {
+      "small": "小さい",
+      "medium": "大きい",
+      "all": "マップ全体"
+    }
   },
   "gallery": {
     "load": "cosmetics.json を読み込む",

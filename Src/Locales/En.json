@@ -128,7 +128,12 @@
     "palettes": "Palettes from the loaded gallery",
     "credit": "Preview inspired by",
     "mapName": "Map",
-    "mapCredit": "Map terrain from"
+    "mapCredit": "Map terrain from",
+    "size": {
+      "small": "Small",
+      "medium": "Large",
+      "all": "Whole map"
+    }
   },
   "gallery": {
     "load": "Load cosmetics.json",

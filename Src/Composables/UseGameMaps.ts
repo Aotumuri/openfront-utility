@@ -1,6 +1,6 @@
 // Responsibility: loads bundled OpenFront map terrain and prepares cached preview layers (terrain, rival fill, player mask, borders).
 import index from "@/Data/Maps/Index.json";
-import { colorTerrain, findBorder, growTerritories } from "@/Core/MapTerritory";
+import { colorTerrain, findBorder, growTerritories, isLand } from "@/Core/MapTerritory";
 
 /** A spawn point of a nation on a bundled map. */
 interface MapSpawn {
@@ -19,9 +19,13 @@ export interface GameMapInfo {
   spawns: MapSpawn[];
 }
 
+/** How much land the player owns in the map preview. */
+export type TerritorySize = "small" | "medium" | "all";
+
 /** Canvas layers of one map, all at map resolution (one pixel per tile). */
 export interface GameMapLayers {
   info: GameMapInfo;
+  size: TerritorySize;
   terrain: HTMLCanvasElement;
   rivals: HTMLCanvasElement;
   playerMask: HTMLCanvasElement;
@@ -36,11 +40,13 @@ export const GAME_MAPS: GameMapInfo[] = index as GameMapInfo[];
 /** Spawn the player starts on, per map id; the first spawn is used when absent. */
 const HOME_SPAWN: Record<string, string> = { achiran: "Inishmann", europe: "Germany", britannia: "Norfolk", japan: "Kanto" };
 const RIVAL_COUNT = 5;
-const TERRITORY_BUDGET = 3500;
+/** Tiles per territory for the sizes that leave room for rivals. */
+const TERRITORY_BUDGETS = { small: 500, medium: 3500 };
 const RIVAL_COLORS = ["#b3413f", "#3f6fb3", "#3fa38a", "#9a55b3", "#c98a2e"];
 
 const urls = import.meta.glob("../Data/Maps/*.bin", { query: "?url", import: "default", eager: true }) as Record<string, string>;
-const cache = new Map<string, Promise<GameMapLayers>>();
+const terrainCache = new Map<string, Promise<Uint8Array>>();
+const layerCache = new Map<string, Promise<GameMapLayers>>();
 
 function makeCanvas(width: number, height: number): HTMLCanvasElement {
   const canvas = document.createElement("canvas");
@@ -56,15 +62,15 @@ function paintMask(layer: HTMLCanvasElement, mask: (i: number) => boolean, rgba:
   ctx.putImageData(image, 0, 0);
 }
 
-function buildLayers(info: GameMapInfo, terrain: Uint8Array): GameMapLayers {
+function buildLayers(info: GameMapInfo, terrain: Uint8Array, size: TerritorySize): GameMapLayers {
   const { width, height } = info;
   const home = info.spawns.find((s) => s.name === HOME_SPAWN[info.id]) ?? info.spawns[0];
-  const rivals = info.spawns
+  const rivals = (size === "all" ? [] : info.spawns)
     .filter((s) => s !== home)
     .sort((a, b) => Math.hypot(a.x - home.x, a.y - home.y) - Math.hypot(b.x - home.x, b.y - home.y))
     .slice(0, RIVAL_COUNT);
   // Owner 1 is the player, 2.. are rivals; one shared budget keeps their sizes comparable.
-  const owner = growTerritories(terrain, width, height, [home, ...rivals], TERRITORY_BUDGET);
+  const owner = size === "all" ? Uint8Array.from(terrain, (b) => (isLand(b) ? 1 : 0)) : growTerritories(terrain, width, height, [home, ...rivals], TERRITORY_BUDGETS[size]);
 
   const terrainLayer = makeCanvas(width, height);
   terrainLayer.getContext("2d")!.putImageData(new ImageData(colorTerrain(terrain), width, height), 0, 0);
@@ -105,23 +111,29 @@ function buildLayers(info: GameMapInfo, terrain: Uint8Array): GameMapLayers {
     count++;
   }
   const focus = count > 0 ? { x: sumX / count, y: sumY / count } : { x: home.x, y: home.y };
-  return { info, terrain: terrainLayer, rivals: rivalLayer, playerMask, borders, focus };
+  return { info, size, terrain: terrainLayer, rivals: rivalLayer, playerMask, borders, focus };
 }
 
 /**
- * Loads a bundled map and builds its preview layers; results are cached per map.
+ * Loads a bundled map and builds its preview layers; results are cached per map and size.
  * @param id Map id from GAME_MAPS.
+ * @param size How much land the player owns.
  * @returns The prepared layers.
  */
-export function loadGameMap(id: string): Promise<GameMapLayers> {
-  let layers = cache.get(id);
+export function loadGameMap(id: string, size: TerritorySize): Promise<GameMapLayers> {
+  const info = GAME_MAPS.find((m) => m.id === id) ?? GAME_MAPS[0];
+  const key = `${info.id}:${size}`;
+  let layers = layerCache.get(key);
   if (!layers) {
-    const info = GAME_MAPS.find((m) => m.id === id) ?? GAME_MAPS[0];
-    const url = urls[`../Data/Maps/${info.file}`];
-    layers = fetch(url)
-      .then((r) => r.arrayBuffer())
-      .then((buf) => buildLayers(info, new Uint8Array(buf)));
-    cache.set(id, layers);
+    let terrain = terrainCache.get(info.id);
+    if (!terrain) {
+      terrain = fetch(urls[`../Data/Maps/${info.file}`])
+        .then((r) => r.arrayBuffer())
+        .then((buf) => new Uint8Array(buf));
+      terrainCache.set(info.id, terrain);
+    }
+    layers = terrain.then((bytes) => buildLayers(info, bytes, size));
+    layerCache.set(key, layers);
   }
   return layers;
 }
