@@ -1,8 +1,9 @@
 // Responsibility: reactive parts shelf (named reusable clips) persisted to localStorage.
 import { ref, watch } from "vue";
 import { createPart, parseParts, partToClip, type Part } from "@/Core/PartLibrary";
-import { clipboard, editor, grid, useClipAsBrush } from "./UseEditor";
+import { applyChange, clipboard, editor, grid, useClipAsBrush } from "./UseEditor";
 import { extractClip } from "@/Core/Transforms";
+import { fillWithTiles, type TileLayout } from "@/Core/TileFill";
 
 const STORAGE_KEY = "parts-shelf";
 
@@ -18,6 +19,11 @@ function load(): Part[] {
 export const parts = ref<Part[]>(load());
 /** Id of the part currently used as the stamp brush, if any. */
 export const activePartId = ref<string | null>(null);
+
+/** Id of the part used as tile B in checker layouts, if any. */
+export const secondPartId = ref<string | null>(null);
+/** Layout used by the tile fill. */
+export const tileLayout = ref<TileLayout>("repeat");
 
 watch(
   parts,
@@ -64,4 +70,22 @@ export function renamePart(id: string, name: string): void {
 export function removePart(id: string): void {
   parts.value = parts.value.filter((p) => p.id !== id);
   if (activePartId.value === id) activePartId.value = null;
+  if (secondPartId.value === id) secondPartId.value = null;
+}
+
+/** Toggles a part as tile B for the checker layout. */
+export function toggleSecondPart(id: string): void {
+  secondPartId.value = secondPartId.value === id ? null : id;
+}
+
+/**
+ * Fills the whole canvas with the active part (tile A) using the chosen layout.
+ * @returns False when no part is active.
+ */
+export function fillCanvasWithParts(): boolean {
+  const a = parts.value.find((p) => p.id === activePartId.value);
+  if (!a) return false;
+  const bPart = parts.value.find((p) => p.id === secondPartId.value);
+  applyChange((g) => fillWithTiles(g, partToClip(a), bPart ? partToClip(bPart) : null, tileLayout.value));
+  return true;
 }

@@ -91,6 +91,11 @@
     "spacing": "Spacing",
     "nothing": "Select an area first.",
     "registered": "Part registered.",
+    "setB": "Use as tile B (checker layout)",
+    "tileTitle": "Fill canvas with tiles",
+    "layout": { "repeat": "Repeat", "mirror": "Mirror", "checker": "A / B" },
+    "fill": "Fill canvas with active part",
+    "tileHint": "Tile A is the part used as stamp. Mirror flips every other tile; A / B alternates with the part marked B (or A mirrored). Undo restores the canvas.",
     "hint": "Stamps follow the symmetry mode, so a part can be mirrored into a large symmetric design."
   },
   "selection": {

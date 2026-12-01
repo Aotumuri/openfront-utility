@@ -10,6 +10,7 @@
             <PartThumb :part="part" :primary="editor.primary" :secondary="editor.secondary" :size="56" />
           </button>
           <input class="name" :value="part.name" :aria-label="t('parts.rename')" @change="renamePart(part.id, ($event.target as HTMLInputElement).value)" />
+          <button class="btn icon" :class="{ on: part.id === secondPartId }" :title="t('parts.setB')" @click="toggleSecondPart(part.id)">B</button>
           <span class="dim">{{ part.width }}×{{ part.height }}</span>
           <button class="btn icon" :title="t('parts.delete')" @click="removePart(part.id)"><Trash2 :size="14" /></button>
         </li>
@@ -29,6 +30,15 @@
       >
       <p class="hint">{{ t("parts.hint") }}</p>
     </section>
+
+    <section>
+      <h3>{{ t("parts.tileTitle") }}</h3>
+      <div class="row buttons">
+        <button v-for="l in LAYOUTS" :key="l" class="btn" :class="{ on: tileLayout === l }" @click="tileLayout = l">{{ t("parts.layout." + l) }}</button>
+      </div>
+      <button class="btn" :disabled="!activePartId" @click="fill"><Grid3x3 :size="14" /> {{ t("parts.fill") }}</button>
+      <p class="hint">{{ t("parts.tileHint") }}</p>
+    </section>
   </div>
 </template>
 
@@ -38,14 +48,19 @@ export default { name: "PartsPanel" };
 
 <script setup lang="ts">
 // Responsibility: side panel for the parts shelf and the stamp brush options.
-import { FlipHorizontal2, Plus, RotateCw, Trash2 } from "lucide-vue-next";
+import { FlipHorizontal2, Grid3x3, Plus, RotateCw, Trash2 } from "lucide-vue-next";
 import { useI18n } from "vue-i18n";
 import PartThumb from "./PartThumb.vue";
-import { activePartId, parts, registerPart, removePart, renamePart, usePart } from "@/Composables/UseParts";
+import { activePartId, fillCanvasWithParts, parts, registerPart, removePart, renamePart, secondPartId, tileLayout, toggleSecondPart, usePart } from "@/Composables/UseParts";
 import { clipboard, editor, flipClipboard, rotateClipboard } from "@/Composables/UseEditor";
 import { showToast } from "@/Composables/UseToast";
 
 const { t } = useI18n();
+const LAYOUTS = ["repeat", "mirror", "checker"] as const;
+
+function fill(): void {
+  fillCanvasWithParts();
+}
 
 function register(): void {
   showToast(t(registerPart() ? "parts.registered" : "parts.nothing"));
@@ -53,6 +68,11 @@ function register(): void {
 </script>
 
 <style scoped>
+.btn.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
 .parts {
   display: flex;
   flex-direction: column;
@@ -73,7 +93,7 @@ section {
 }
 .shelf li {
   display: grid;
-  grid-template-columns: 60px 1fr auto auto;
+  grid-template-columns: 60px 1fr auto auto auto;
   align-items: center;
   gap: 8px;
   padding: 4px;
