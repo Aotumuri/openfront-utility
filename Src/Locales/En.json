@@ -8,13 +8,17 @@
     "parts": "Parts",
     "preview": "Preview",
     "gallery": "Gallery",
+    "projects": "Projects",
     "output": "Output"
   },
   "common": {
     "close": "Close",
     "copy": "Copy",
     "copied": "Copied!",
-    "copyFailed": "Copy failed"
+    "copyFailed": "Copy failed",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete"
   },
   "pwa": {
     "offlineReady": "Ready to use offline",
@@ -256,5 +260,33 @@
     "view.zoomOut": "Zoom out",
     "view.reset": "Fit view",
     "ui.help": "Shortcut help"
+  },
+  "projects": {
+    "saveNew": "Save as new project",
+    "saveVersion": "Save version",
+    "empty": "Nothing saved yet. Save the current pattern as a project, then add versions as you go.",
+    "select": "Show versions",
+    "rename": "Rename",
+    "name": "Name",
+    "namePlaceholder": "Name",
+    "versionCount": "{n} versions",
+    "versionsOf": "Versions of {name}",
+    "restore": "Restore this version",
+    "restoreTitle": "Restore version",
+    "restoreUnsaved": "The current pattern is not saved in any project. Restoring will replace it.",
+    "restoreAnyway": "Restore anyway",
+    "deleteVersion": "Delete version",
+    "deleteProject": "Delete project",
+    "confirmDeleteVersion": "Delete this version? This cannot be undone.",
+    "confirmDeleteProject": "Delete this project and all its versions? This cannot be undone.",
+    "saved": "Saved project “{name}”",
+    "versionSaved": "Version saved",
+    "restored": "Restored from “{name}”",
+    "backup": "Backup",
+    "export": "Export JSON",
+    "import": "Import JSON",
+    "backupHint": "Projects live in this browser only. Export a file to back them up or move them to another device.",
+    "imported": "Imported {n} project(s)",
+    "importFailed": "No valid projects found in that file."
   }
 }

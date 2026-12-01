@@ -8,13 +8,17 @@
     "parts": "パーツ",
     "preview": "プレビュー",
     "gallery": "ギャラリー",
+    "projects": "プロジェクト",
     "output": "出力"
   },
   "common": {
     "close": "閉じる",
     "copy": "コピー",
     "copied": "コピーしました",
-    "copyFailed": "コピーに失敗しました"
+    "copyFailed": "コピーに失敗しました",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "delete": "削除"
   },
   "pwa": {
     "offlineReady": "オフラインで使えます",
@@ -256,5 +260,33 @@
     "view.zoomOut": "縮小",
     "view.reset": "表示リセット",
     "ui.help": "ショートカット一覧"
+  },
+  "projects": {
+    "saveNew": "新規プロジェクトとして保存",
+    "saveVersion": "バージョンを保存",
+    "empty": "まだ何も保存されていません。今のパターンをプロジェクトとして保存し、節目ごとにバージョンを追加しましょう。",
+    "select": "バージョンを表示",
+    "rename": "名前を変更",
+    "name": "名前",
+    "namePlaceholder": "名前",
+    "versionCount": "{n} バージョン",
+    "versionsOf": "{name} のバージョン",
+    "restore": "このバージョンに戻す",
+    "restoreTitle": "バージョンを復元",
+    "restoreUnsaved": "現在のパターンはどのプロジェクトにも保存されていません。復元すると上書きされます。",
+    "restoreAnyway": "そのまま復元",
+    "deleteVersion": "バージョンを削除",
+    "deleteProject": "プロジェクトを削除",
+    "confirmDeleteVersion": "このバージョンを削除しますか？元に戻せません。",
+    "confirmDeleteProject": "このプロジェクトと全バージョンを削除しますか？元に戻せません。",
+    "saved": "プロジェクト「{name}」を保存しました",
+    "versionSaved": "バージョンを保存しました",
+    "restored": "「{name}」から復元しました",
+    "backup": "バックアップ",
+    "export": "JSON を書き出し",
+    "import": "JSON を読み込み",
+    "backupHint": "プロジェクトはこのブラウザ内にのみ保存されます。ファイルに書き出してバックアップや他の端末への移行ができます。",
+    "imported": "{n} 件のプロジェクトを読み込みました",
+    "importFailed": "このファイルに有効なプロジェクトが見つかりません。"
   }
 }

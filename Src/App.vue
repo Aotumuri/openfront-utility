@@ -22,6 +22,7 @@
           <PartsPanel v-show="editor.sideTab === 'parts'" />
           <PreviewPanel v-show="editor.sideTab === 'preview'" />
           <GalleryPanel v-show="editor.sideTab === 'gallery'" />
+          <ProjectsPanel v-show="editor.sideTab === 'projects'" />
           <OutputPanel v-show="editor.sideTab === 'output'" />
         </div>
       </aside>
@@ -49,6 +50,7 @@ import DrawPanel from "./Components/DrawPanel.vue";
 import PartsPanel from "./Components/PartsPanel.vue";
 import PreviewPanel from "./Components/PreviewPanel.vue";
 import GalleryPanel from "./Components/GalleryPanel.vue";
+import ProjectsPanel from "./Components/ProjectsPanel.vue";
 import OutputPanel from "./Components/OutputPanel.vue";
 import ShortcutDialog from "./Components/ShortcutDialog.vue";
 import MigrationDialog from "./Components/MigrationDialog.vue";
@@ -61,7 +63,7 @@ import { toastMessage } from "./Composables/UseToast";
 import { useGlobalShortcuts } from "./Composables/UseActions";
 
 const { t, locale } = useI18n();
-const TABS = ["draw", "parts", "preview", "gallery", "output"] as const;
+const TABS = ["draw", "parts", "preview", "gallery", "projects", "output"] as const;
 
 useGlobalShortcuts();
 watch(

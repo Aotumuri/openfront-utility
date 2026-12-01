@@ -32,7 +32,7 @@ export const editor = reactive({
   zoom: 16,
   panX: 0,
   panY: 0,
-  sideTab: "draw" as "draw" | "parts" | "preview" | "gallery" | "output",
+  sideTab: "draw" as "draw" | "parts" | "preview" | "gallery" | "projects" | "output",
   /** Increments to ask the canvas to re-fit the view. */
   fitTick: 0,
   selection: null as Rect | null,
