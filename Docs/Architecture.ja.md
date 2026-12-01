@@ -97,3 +97,23 @@ URL ハッシュ（旧バージョンと互換）: `#<code>?primary=#rrggbb&seco
 ## デプロイ
 
 `pnpm build` は `dist/` に静的サイトを出力します（相対 `base`）。`.github/workflows/pages-deploy.yml` が pnpm でビルドし `gh-pages` ブランチへ公開します（`main` → ルート、`dev` → `/dev`）。
+
+## オフラインモード
+
+`vite-plugin-pwa`（Workbox `generateSW`、`registerType: "prompt"`）が、初回訪問時にハッシュ付きのマップ `.bin` を含む `dist/` 全体をプリキャッシュします。古いまま表示される問題は 3 層で防ぎます。
+
+- ハッシュ付きアセットは cache-first で配信します。ファイル名が内容で変わるため、古い内容が返ることはありません。
+- エントリの HTML（ナビゲーション要求）は network-first（3 秒でタイムアウト）で、オフライン時のみキャッシュを使います。オンラインなら常に最新ビルドを取得できます。
+- `Src/Composables/UsePwaUpdate.ts` が Service Worker を登録し、1 時間ごと・タブが前面に戻るたびに新ビルドを確認します。取得が済むと `Src/Components/UpdateBanner.vue` が **更新** ボタンを表示します。自動リロードはしないため、編集中の内容は失われません。
+
+```mermaid
+sequenceDiagram
+  participant Page
+  participant SW as Service worker
+  participant Net as Network
+  Page->>SW: 登録（初回訪問）→ dist/ をプリキャッシュ
+  Page->>Net: 次回訪問: index.html を取得（network-first）
+  Net-->>SW: 新しい sw.js を検知 → install + プリキャッシュ
+  SW-->>Page: needRefresh → UpdateBanner
+  Page->>SW: 更新ボタン → skipWaiting → リロード
+```

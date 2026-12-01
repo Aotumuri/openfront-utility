@@ -15,6 +15,7 @@ A browser-based pattern editor for [OpenFront.io](https://openfront.io) cosmetic
 - **Import / export** — Base64 code, share link, Discord text, dev-console snippet, PNG, image → pattern conversion.
 - **Mobile friendly** — pointer-event drawing, two-finger pan, pinch zoom.
 - **Shortcuts** — new layout plus the classic layout (P L F H S C T …); returning users get a one-time prompt; every key can be rebound.
+- **Offline mode** — after the first visit the app works without a connection; new versions are detected automatically and applied when you press **Update**.
 - **English / 日本語** UI.
 
 The preview feature was inspired by <https://brayflex.github.io/openfront-utility/>.

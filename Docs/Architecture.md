@@ -97,3 +97,23 @@ URL hash format (compatible with the previous version): `#<code>?primary=#rrggbb
 ## Deployment
 
 `pnpm build` outputs a static site to `dist/` (relative `base`). `.github/workflows/pages-deploy.yml` builds with pnpm and publishes to the `gh-pages` branch (`main` → root, `dev` → `/dev`).
+
+## Offline mode
+
+`vite-plugin-pwa` (Workbox `generateSW`, `registerType: "prompt"`) precaches the whole `dist/` output on the first visit, including the hashed map `.bin` files. Staleness is handled in three layers:
+
+- Hashed assets are served cache-first; their file names change with their content, so they can never be outdated.
+- The entry document (navigation requests) is served network-first with a 3 s timeout and falls back to the cache offline, so online visits always get the newest build.
+- `Src/Composables/UsePwaUpdate.ts` registers the service worker, re-checks for a new build hourly and whenever the tab becomes visible, and `Src/Components/UpdateBanner.vue` asks the user to press **Update** once the new build is downloaded. The page is never reloaded automatically, so unsaved editing is not lost.
+
+```mermaid
+sequenceDiagram
+  participant Page
+  participant SW as Service worker
+  participant Net as Network
+  Page->>SW: register (first visit) → precache dist/
+  Page->>Net: later visit: fetch index.html (network-first)
+  Net-->>SW: new sw.js detected → install + precache
+  SW-->>Page: needRefresh → UpdateBanner
+  Page->>SW: Update pressed → skipWaiting → reload
+```
