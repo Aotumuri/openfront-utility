@@ -1,0 +1,74 @@
+<template>
+  <div class="app">
+    <header class="top">
+      <h1>{{ t("app.title") }}</h1>
+      <div class="spacer" />
+      <button class="btn icon" :title="t('shortcuts.title')" @click="settings.showHelp = true"><Keyboard :size="16" /></button>
+      <button class="btn icon" :title="t('about.title')" @click="settings.showAbout = true"><Info :size="16" /></button>
+      <select v-model="settings.locale" class="lang" :aria-label="t('app.language')"><option value="en">English</option><option value="ja">日本語</option></select>
+    </header>
+    <main class="main">
+      <aside class="tools"><ToolPanel /></aside>
+      <section class="stage-wrap"><CanvasStage /></section>
+      <aside class="side">
+        <div class="tabs" role="tablist">
+          <button v-for="tab in TABS" :key="tab" role="tab" :aria-selected="editor.sideTab === tab" :class="{ active: editor.sideTab === tab }" @click="editor.sideTab = tab">{{ t("tabs." + tab) }}</button>
+        </div>
+        <div class="side-body">
+          <DrawPanel v-show="editor.sideTab === 'draw'" />
+          <PreviewPanel v-show="editor.sideTab === 'preview'" />
+          <GalleryPanel v-show="editor.sideTab === 'gallery'" />
+          <OutputPanel v-show="editor.sideTab === 'output'" />
+        </div>
+      </aside>
+    </main>
+    <div v-if="toastMessage" class="toast" role="status">{{ toastMessage }}</div>
+    <ShortcutDialog />
+    <MigrationDialog />
+    <AboutDialog />
+  </div>
+</template>
+
+<script lang="ts">
+export default { name: "App" };
+</script>
+
+<script setup lang="ts">
+// Responsibility: application shell — header, tool rail, canvas, tabbed side panel and global dialogs.
+import { onMounted, watch } from "vue";
+import { useI18n } from "vue-i18n";
+import { Info, Keyboard } from "lucide-vue-next";
+import ToolPanel from "./Components/ToolPanel.vue";
+import CanvasStage from "./Components/CanvasStage.vue";
+import DrawPanel from "./Components/DrawPanel.vue";
+import PreviewPanel from "./Components/PreviewPanel.vue";
+import GalleryPanel from "./Components/GalleryPanel.vue";
+import OutputPanel from "./Components/OutputPanel.vue";
+import ShortcutDialog from "./Components/ShortcutDialog.vue";
+import MigrationDialog from "./Components/MigrationDialog.vue";
+import AboutDialog from "./Components/AboutDialog.vue";
+import { editor, loadFromHash, startHashSync } from "./Composables/UseEditor";
+import { readRememberedTool, rememberTool, settings } from "./Composables/UseSettings";
+import { restoreCatalog } from "./Composables/UseCatalog";
+import { toastMessage } from "./Composables/UseToast";
+import { useGlobalShortcuts } from "./Composables/UseActions";
+
+const { t, locale } = useI18n();
+const TABS = ["draw", "preview", "gallery", "output"] as const;
+
+useGlobalShortcuts();
+watch(() => settings.locale, (l) => {
+  locale.value = l;
+  document.documentElement.lang = l;
+}, { immediate: true });
+watch(() => editor.tool, (tool) => rememberTool(tool));
+
+onMounted(() => {
+  const saved = readRememberedTool();
+  if (saved && ["pen", "eraser", "line", "rect", "ellipse", "circle", "star", "fill", "shade", "stamp", "select", "pan"].includes(saved)) editor.tool = saved as typeof editor.tool;
+  loadFromHash(location.hash);
+  startHashSync();
+  restoreCatalog();
+  window.addEventListener("hashchange", () => loadFromHash(location.hash));
+});
+</script>

@@ -76,6 +76,9 @@ export function findAction(keymap: Keymap, combo: string): ActionId | null {
 export function findConflicts(keymap: Keymap): string[] {
   const seen = new Map<string, ActionId>();
   const conflicts: string[] = [];
-  for (const action of ACTIONS) for (const combo of keymap[action] ?? []) seen.has(combo) ? conflicts.push(combo) : seen.set(combo, action);
+  for (const action of ACTIONS) for (const combo of keymap[action] ?? []) {
+    if (seen.has(combo)) conflicts.push(combo);
+    else seen.set(combo, action);
+  }
   return conflicts;
 }
