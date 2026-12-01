@@ -1,0 +1,85 @@
+# アーキテクチャ
+
+[English](Architecture.md)
+
+Vue 3 + Vite + TypeScript のシングルページアプリです。描画ロジックはすべて UI 非依存の `Src/Core` にあり（Vitest でテスト）、Vue コンポーネントはポインタ/キー入力をそこへ橋渡しするだけです。
+
+## レイヤー構成
+
+```mermaid
+flowchart TD
+  subgraph UI["Src/Components (Vue SFC)"]
+    App --> ToolPanel
+    App --> CanvasStage
+    App --> DrawPanel
+    App --> PreviewPanel
+    App --> GalleryPanel
+    App --> OutputPanel
+    App --> Dialogs["Shortcut / Migration / About / ImageImport"]
+  end
+  subgraph State["Src/Composables"]
+    UseEditor["UseEditor (ストア・履歴・URLハッシュ)"]
+    UseSettings["UseSettings (言語・キー配置)"]
+    UseActions["UseActions (ショートカット→アクション)"]
+    UseCatalog["UseCatalog (cosmetics.json)"]
+  end
+  subgraph Core["Src/Core (純TS)"]
+    Grid
+    PatternCodec
+    Stroke["StrokeSession"]
+    Painter
+    Symmetry
+    Shapes
+    Transforms
+    History
+    Keymap
+    Cosmetics
+    ImageConversion
+  end
+  UI --> State --> Core
+  Stroke --> Painter --> Symmetry
+  Stroke --> Shapes
+```
+
+## 描画パイプライン
+
+すべてのツールは `Painter` 経由でセルを書き込み、タイル折返しと対称展開を一箇所で適用します。1回の操作は `StrokeSession` で、押下時にグリッドをスナップショットし、移動のたびにツール結果を再描画（別オーバーレイ不要のライブプレビュー）、離した時に1回分のUndoを記録します。
+
+```mermaid
+sequenceDiagram
+  participant U as ユーザー
+  participant C as CanvasStage
+  participant S as StrokeSession
+  participant P as Painter
+  participant Y as Symmetry
+  participant E as UseEditor
+  U->>C: pointerdown
+  C->>S: new StrokeSession(grid, options, cell)
+  loop pointermove
+    C->>S: update(cell)
+    S->>P: paint(cell, value)
+    P->>Y: expandSymmetry(mode, cell)
+    Y-->>P: 鏡像・回転したセル
+    P-->>S: グリッド更新
+  end
+  U->>C: pointerup
+  C->>E: recordStroke(before)
+```
+
+## データ形式
+
+`PatternCodec` は OpenFront のパターン文字列（`[version=0][scale:3 | (w-2)下位5bit][(w-2)上位2bit | (h-2):6]` に続く行優先・LSB先頭のビットマップを URL セーフ Base64 化）を読み書きします。幅 2–129、高さ 2–65、スケール 0–7。
+
+URL ハッシュ（旧バージョンと互換）: `#<code>?primary=#rrggbb&secondary=#rrggbb[&preview=1]`
+
+## ショートカット
+
+`Keymap.ts` がアクションと2つのプリセット（`classic` = v2以前の配置、`new`）を定義します。`UseSettings` がプリセットとアクション単位の上書きを保存します。旧 `localStorage` キー（`selected-tool`, `tool-density`）があり、プリセット未保存のユーザーには `MigrationDialog` を一度だけ表示します。
+
+## プレビュー
+
+`PreviewPanel` は 1セル `2^scale × ズーム` px でタイルを描画します（繰り返しタイル・Canvas パターン塗りによる疑似領土マップ・3×3 継ぎ目チェック）。参考元 <https://brayflex.github.io/openfront-utility/> は About ダイアログ・プレビューパネル・README に明記しています。
+
+## デプロイ
+
+`pnpm build` は `dist/` に静的サイトを出力します（相対 `base`）。`.github/workflows/pages-deploy.yml` が pnpm でビルドし `gh-pages` ブランチへ公開します（`main` → ルート、`dev` → `/dev`）。

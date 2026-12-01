@@ -1,0 +1,85 @@
+# Architecture
+
+[日本語](Architecture.ja.md)
+
+The app is a Vue 3 + Vite + TypeScript single-page application. All drawing logic lives in UI-independent modules under `Src/Core` (unit tested with Vitest); Vue components only translate pointer / keyboard events into calls.
+
+## Layers
+
+```mermaid
+flowchart TD
+  subgraph UI["Src/Components (Vue SFC)"]
+    App --> ToolPanel
+    App --> CanvasStage
+    App --> DrawPanel
+    App --> PreviewPanel
+    App --> GalleryPanel
+    App --> OutputPanel
+    App --> Dialogs["Shortcut / Migration / About / ImageImport"]
+  end
+  subgraph State["Src/Composables"]
+    UseEditor["UseEditor (store, history, URL hash)"]
+    UseSettings["UseSettings (locale, keymap)"]
+    UseActions["UseActions (shortcut → action)"]
+    UseCatalog["UseCatalog (cosmetics.json)"]
+  end
+  subgraph Core["Src/Core (pure TS)"]
+    Grid
+    PatternCodec
+    Stroke["StrokeSession"]
+    Painter
+    Symmetry
+    Shapes
+    Transforms
+    History
+    Keymap
+    Cosmetics
+    ImageConversion
+  end
+  UI --> State --> Core
+  Stroke --> Painter --> Symmetry
+  Stroke --> Shapes
+```
+
+## Drawing pipeline
+
+Every tool writes cells through `Painter`, which applies tile-wrap and symmetry in one place. A gesture is a `StrokeSession`: it snapshots the grid on pointer-down, re-renders the tool's result on every move (live preview, no separate overlay) and records one undo step on pointer-up.
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant C as CanvasStage
+  participant S as StrokeSession
+  participant P as Painter
+  participant Y as Symmetry
+  participant E as UseEditor
+  U->>C: pointerdown
+  C->>S: new StrokeSession(grid, options, cell)
+  loop pointermove
+    C->>S: update(cell)
+    S->>P: paint(cell, value)
+    P->>Y: expandSymmetry(mode, cell)
+    Y-->>P: mirrored / rotated cells
+    P-->>S: grid mutated
+  end
+  U->>C: pointerup
+  C->>E: recordStroke(before)
+```
+
+## Data format
+
+`PatternCodec` reads/writes OpenFront's pattern string: URL-safe Base64 of `[version=0][scale:3 | (w-2) low 5][(w-2) high 2 | (h-2):6]` followed by the row-major bitmap (LSB first). Width is 2–129, height 2–65, scale 0–7.
+
+URL hash format (compatible with the previous version): `#<code>?primary=#rrggbb&secondary=#rrggbb[&preview=1]`.
+
+## Shortcuts
+
+`Keymap.ts` defines actions and two presets (`classic` = the pre-v2 layout, `new`). `UseSettings` stores the preset and per-action overrides. Users with legacy `localStorage` keys (`selected-tool`, `tool-density`) and no stored preset see `MigrationDialog` once.
+
+## Preview
+
+`PreviewPanel` renders the tile at `2^scale × zoom` pixels per cell on a canvas: repeated tiles, a simulated territory map using a canvas pattern fill, or a 3×3 seam check. The preview idea is credited to <https://brayflex.github.io/openfront-utility/> in the About dialog, the preview panel and the READMEs.
+
+## Deployment
+
+`pnpm build` outputs a static site to `dist/` (relative `base`). `.github/workflows/pages-deploy.yml` builds with pnpm and publishes to the `gh-pages` branch (`main` → root, `dev` → `/dev`).

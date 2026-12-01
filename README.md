@@ -1,29 +1,54 @@
-# Pattern JSON Generator + Preview (TypeScript)
+# OpenFront Pattern Editor
 
-This project is a tool for generating and previewing Openfront.io patterns in Base64 format.
+A browser-based pattern editor for [OpenFront.io](https://openfront.io) cosmetics. Draw 1-bit tile patterns with symmetry tools, check seamless tiling, preview them on a simulated map, browse the official pattern catalogue and export the Base64 code.
 
-- Implemented in TypeScript  
-- GitHub Pages ready (build outputs to the `docs` directory)  
-- Use `npm run build` to build, `npm start` to launch a local server  
+[日本語版 README](README.ja.md)
 
-## Setup
+## Features
+
+- **Symmetry drawing** — left-right, up-down, 4-way, rotational (×2 / ×4), diagonal and 8-way; guides are drawn on the canvas and every tool respects them.
+- **Tile mode** — shows neighbouring tiles and wraps strokes across the edges for seamless patterns.
+- **Tools** — pen (pixel-perfect), eraser, line (Shift = 45° snap), rectangle, ellipse, circle, star, fill, shade, stamp, selection (copy / cut / paste / mirror brush), move view. Right-click or Alt erases.
+- **Transforms** — rotate, flip, invert, wrap-around shift (arrow keys), resize, scale.
+- **Preview** — repeating tiles, simulated territory map (with team-colour simulation) and 3×3 seam check.
+- **Gallery** — load `cosmetics.json` and open any pattern with its palettes.
+- **Import / export** — Base64 code, share link, Discord text, dev-console snippet, PNG, image → pattern conversion.
+- **Mobile friendly** — pointer-event drawing, two-finger pan, pinch zoom.
+- **Shortcuts** — new layout plus the classic layout (P L F H S C T …); returning users get a one-time prompt; every key can be rebound.
+- **English / 日本語** UI.
+
+The preview feature was inspired by <https://brayflex.github.io/openfront-utility/>.
+
+## Setup (from `git clone`)
 
 ```sh
-npm install
+git clone https://github.com/Aotumuri/openfront-utility.git
+cd openfront-utility
+pnpm install
+pnpm dev
 ```
 
-## Build
+## Running again later
 
 ```sh
-npm run build
+cd openfront-utility
+pnpm dev        # http://localhost:5173
 ```
 
-## Local Server
+## Important commands
 
-```sh
-npm start
-```
+| Command       | Purpose                                                             |
+| ------------- | ------------------------------------------------------------------- |
+| `pnpm dev`    | Start the dev server                                                |
+| `pnpm build`  | Type-check and build to `dist/` (relative base, GitHub Pages ready) |
+| `pnpm test`   | Run unit tests (Vitest)                                             |
+| `pnpm lint`   | ESLint                                                              |
+| `pnpm format` | Prettier                                                            |
 
-## Deployment
+## Loading the pattern gallery
 
-Publish the contents of the docs directory with GitHub Pages.
+`https://api.openfront.io/cosmetics.json` is protected by bot detection, so downloads from the page can fail. Open the URL in your browser, copy the JSON, then paste it (or choose the saved file) in the **Gallery** tab.
+
+## Documentation
+
+See [`Docs/Architecture.md`](Docs/Architecture.md).
