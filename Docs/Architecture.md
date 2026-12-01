@@ -93,4 +93,3 @@ URL hash format (compatible with the previous version): `#<code>?primary=#rrggbb
 ## Deployment
 
 `pnpm build` outputs a static site to `dist/` (relative `base`). `.github/workflows/pages-deploy.yml` builds with pnpm and publishes to the `gh-pages` branch (`main` → root, `dev` → `/dev`).
-```

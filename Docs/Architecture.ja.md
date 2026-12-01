@@ -93,4 +93,3 @@ URL ハッシュ（旧バージョンと互換）: `#<code>?primary=#rrggbb&seco
 ## デプロイ
 
 `pnpm build` は `dist/` に静的サイトを出力します（相対 `base`）。`.github/workflows/pages-deploy.yml` が pnpm でビルドし `gh-pages` ブランチへ公開します（`main` → ルート、`dev` → `/dev`）。
-```
