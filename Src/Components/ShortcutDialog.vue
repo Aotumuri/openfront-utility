@@ -56,13 +56,55 @@ function record(a: ActionId): void {
 </script>
 
 <style scoped>
-.presets { display: flex; gap: 8px; margin-bottom: 8px; }
-.chip { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); cursor: pointer; }
-.chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-td { padding: 4px 6px; border-bottom: 1px solid var(--border); }
-.keys { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-kbd { padding: 1px 6px; border: 1px solid var(--border); border-radius: 5px; background: var(--panel-2); font: 12px ui-monospace, monospace; }
-.small { padding: 2px 8px; font-size: 11px; }
-.recording { background: var(--accent); color: #fff; }
+.presets {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.chip {
+  flex: 1;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  cursor: pointer;
+}
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--border);
+}
+.keys {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--panel-2);
+  font:
+    12px ui-monospace,
+    monospace;
+}
+.small {
+  padding: 2px 8px;
+  font-size: 11px;
+}
+.recording {
+  background: var(--accent);
+  color: #fff;
+}
 </style>

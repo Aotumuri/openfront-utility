@@ -1,14 +1,6 @@
 <template>
   <div ref="stageEl" class="stage" :class="cursorClass" @contextmenu.prevent>
-    <canvas
-      ref="canvasEl"
-      @pointerdown="onPointerDown"
-      @pointermove="onPointerMove"
-      @pointerup="onPointerUp"
-      @pointercancel="onPointerUp"
-      @pointerleave="hover = null"
-      @wheel.prevent="onWheel"
-    />
+    <canvas ref="canvasEl" @pointerdown="onPointerDown" @pointermove="onPointerMove" @pointerup="onPointerUp" @pointercancel="onPointerUp" @pointerleave="hover = null" @wheel.prevent="onWheel" />
     <div class="hud">
       <span v-if="hover">{{ hover.x }}, {{ hover.y }}</span>
       <span>{{ grid.width }}×{{ grid.height }}</span>
@@ -343,9 +335,38 @@ watch(() => [grid.value.width, grid.value.height, editor.tileMode], fitView);
 </script>
 
 <style scoped>
-.stage { position: relative; width: 100%; height: 100%; min-height: 0; overflow: hidden; touch-action: none; background: #15161b; border-radius: 10px; }
-.stage.draw { cursor: crosshair; }
-.stage.pan { cursor: grab; }
-canvas { display: block; }
-.hud { position: absolute; left: 8px; bottom: 8px; display: flex; gap: 10px; font: 12px/1 ui-monospace, monospace; color: #c9cbd4; background: rgba(10, 10, 14, 0.65); padding: 5px 8px; border-radius: 6px; pointer-events: none; }
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  background: #15161b;
+  border-radius: 10px;
+}
+.stage.draw {
+  cursor: crosshair;
+}
+.stage.pan {
+  cursor: grab;
+}
+canvas {
+  display: block;
+}
+.hud {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: flex;
+  gap: 10px;
+  font:
+    12px/1 ui-monospace,
+    monospace;
+  color: #c9cbd4;
+  background: rgba(10, 10, 14, 0.65);
+  padding: 5px 8px;
+  border-radius: 6px;
+  pointer-events: none;
+}
 </style>

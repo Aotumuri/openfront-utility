@@ -39,7 +39,11 @@ describe("Shapes", () => {
     expect(cells[cells.length - 1]).toEqual({ x: 5, y: 2 });
   });
   it("pixel-perfect removes L corners", () => {
-    const path = [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }];
+    const path = [
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: 1, y: 1 },
+    ];
     expect(removePathCorners(path)).toHaveLength(2);
   });
   it("filled circle is larger than its outline", () => {

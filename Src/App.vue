@@ -5,7 +5,10 @@
       <div class="spacer" />
       <button class="btn icon" :title="t('shortcuts.title')" @click="settings.showHelp = true"><Keyboard :size="16" /></button>
       <button class="btn icon" :title="t('about.title')" @click="settings.showAbout = true"><Info :size="16" /></button>
-      <select v-model="settings.locale" class="lang" :aria-label="t('app.language')"><option value="en">English</option><option value="ja">日本語</option></select>
+      <select v-model="settings.locale" class="lang" :aria-label="t('app.language')">
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+      </select>
     </header>
     <main class="main">
       <aside class="tools"><ToolPanel /></aside>
@@ -57,11 +60,18 @@ const { t, locale } = useI18n();
 const TABS = ["draw", "preview", "gallery", "output"] as const;
 
 useGlobalShortcuts();
-watch(() => settings.locale, (l) => {
-  locale.value = l;
-  document.documentElement.lang = l;
-}, { immediate: true });
-watch(() => editor.tool, (tool) => rememberTool(tool));
+watch(
+  () => settings.locale,
+  (l) => {
+    locale.value = l;
+    document.documentElement.lang = l;
+  },
+  { immediate: true },
+);
+watch(
+  () => editor.tool,
+  (tool) => rememberTool(tool),
+);
 
 onMounted(() => {
   const saved = readRememberedTool();

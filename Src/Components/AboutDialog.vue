@@ -23,6 +23,11 @@ const { t } = useI18n();
 </script>
 
 <style scoped>
-a { color: var(--accent-2); }
-li { margin: 6px 0; font-size: 14px; }
+a {
+  color: var(--accent-2);
+}
+li {
+  margin: 6px 0;
+  font-size: 14px;
+}
 </style>

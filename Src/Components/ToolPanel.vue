@@ -5,8 +5,12 @@
       <span class="label">{{ t("tools." + tool.id) }}</span>
     </button>
     <span class="sep" />
-    <button class="tool" :disabled="!editor.canUndo" :title="`${t('edit.undo')} (${keyHint('edit.undo')})`" @click="undo"><Undo2 :size="20" /><span class="label">{{ t("edit.undo") }}</span></button>
-    <button class="tool" :disabled="!editor.canRedo" :title="`${t('edit.redo')} (${keyHint('edit.redo')})`" @click="redo"><Redo2 :size="20" /><span class="label">{{ t("edit.redo") }}</span></button>
+    <button class="tool" :disabled="!editor.canUndo" :title="`${t('edit.undo')} (${keyHint('edit.undo')})`" @click="undo">
+      <Undo2 :size="20" /><span class="label">{{ t("edit.undo") }}</span>
+    </button>
+    <button class="tool" :disabled="!editor.canRedo" :title="`${t('edit.redo')} (${keyHint('edit.redo')})`" @click="redo">
+      <Redo2 :size="20" /><span class="label">{{ t("edit.redo") }}</span>
+    </button>
   </nav>
 </template>
 
@@ -44,16 +48,67 @@ function keyHint(action: ActionId): string {
 </script>
 
 <style scoped>
-.tools { display: flex; flex-direction: column; gap: 4px; padding: 6px; overflow-y: auto; }
-.tool { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; min-width: 52px; padding: 7px 4px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--text); cursor: pointer; font: 10px/1.1 var(--font); }
-.tool:hover:not(:disabled) { background: var(--panel-2); }
-.tool.active { background: var(--accent); color: #fff; }
-.tool:disabled { opacity: 0.35; cursor: default; }
-.label { max-width: 56px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sep { height: 1px; background: var(--border); margin: 4px 0; }
+.tools {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  overflow-y: auto;
+}
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  min-width: 52px;
+  padding: 7px 4px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font: 10px/1.1 var(--font);
+}
+.tool:hover:not(:disabled) {
+  background: var(--panel-2);
+}
+.tool.active {
+  background: var(--accent);
+  color: #fff;
+}
+.tool:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.label {
+  max-width: 56px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sep {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 0;
+}
 @media (max-width: 900px) {
-  .tools { flex-direction: row; overflow-x: auto; overflow-y: hidden; padding: 4px; }
-  .tool { width: auto; min-width: 52px; flex: 0 0 auto; }
-  .sep { width: 1px; height: auto; margin: 0 4px; }
+  .tools {
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px;
+  }
+  .tool {
+    width: auto;
+    min-width: 52px;
+    flex: 0 0 auto;
+  }
+  .sep {
+    width: 1px;
+    height: auto;
+    margin: 0 4px;
+  }
 }
 </style>

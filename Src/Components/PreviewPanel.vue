@@ -4,7 +4,9 @@
       <button v-for="m in MODES" :key="m" class="chip" :class="{ active: mode === m }" @click="mode = m">{{ t("preview." + m) }}</button>
     </div>
     <canvas ref="el" class="surface" />
-    <label class="slider">{{ t("preview.zoom") }} <input v-model.number="mult" type="range" min="1" max="6" /><output>{{ cell }}px</output></label>
+    <label class="slider"
+      >{{ t("preview.zoom") }} <input v-model.number="mult" type="range" min="1" max="6" /><output>{{ cell }}px</output></label
+    >
     <label class="check"><input v-model="teamSim" type="checkbox" /> {{ t("preview.teamSim") }}</label>
     <div v-if="teamSim" class="teams">
       <button v-for="c in TEAM_COLORS" :key="c" class="team" :class="{ active: team === c }" :style="{ background: c }" @click="team = c" />
@@ -105,15 +107,32 @@ function render(): void {
   const sx = cssW / 340;
   const scaleCircles = (c: [number, number, number][]) => c.map(([x, y, r]) => [x * sx, y, r * sx] as [number, number, number]);
   const rivals: [string, [number, number, number][]][] = [
-    ["#9c3a3a", [[270, 70, 40], [300, 110, 34]]],
-    ["#35609c", [[250, 200, 42], [205, 225, 30]]],
+    [
+      "#9c3a3a",
+      [
+        [270, 70, 40],
+        [300, 110, 34],
+      ],
+    ],
+    [
+      "#35609c",
+      [
+        [250, 200, 42],
+        [205, 225, 30],
+      ],
+    ],
   ];
   for (const [color, circles] of rivals) {
     blob(ctx, scaleCircles(circles));
     ctx.fillStyle = color;
     ctx.fill();
   }
-  const mine = scaleCircles([[120, 120, 70], [70, 165, 50], [170, 175, 55], [150, 70, 40]]);
+  const mine = scaleCircles([
+    [120, 120, 70],
+    [70, 165, 50],
+    [170, 175, 55],
+    [150, 70, 40],
+  ]);
   blob(ctx, mine);
   ctx.fillStyle = pattern;
   ctx.fill();
@@ -127,19 +146,89 @@ onMounted(render);
 </script>
 
 <style scoped>
-.preview { display: flex; flex-direction: column; gap: 10px; }
-.modes { display: flex; gap: 6px; }
-.chip { flex: 1; padding: 6px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); cursor: pointer; font-size: 12px; }
-.chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-.surface { width: 100%; height: 260px; border-radius: 10px; background: #000; image-rendering: pixelated; }
-.slider { display: grid; grid-template-columns: 70px 1fr 44px; align-items: center; gap: 8px; font-size: 13px; }
-.check { display: flex; gap: 8px; align-items: center; font-size: 13px; }
-.teams { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.team { width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
-.team.active { border-color: #fff; }
-.warn { flex-basis: 100%; color: #f0b429; }
-.palettes { display: grid; grid-template-columns: repeat(auto-fill, minmax(26px, 1fr)); gap: 6px; max-height: 120px; overflow-y: auto; }
-.swatch { aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--border); cursor: pointer; padding: 0; }
-.credit { font-size: 11px; color: var(--muted); }
-.credit a { color: var(--accent-2); }
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.modes {
+  display: flex;
+  gap: 6px;
+}
+.chip {
+  flex: 1;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 12px;
+}
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.surface {
+  width: 100%;
+  height: 260px;
+  border-radius: 10px;
+  background: #000;
+  image-rendering: pixelated;
+}
+.slider {
+  display: grid;
+  grid-template-columns: 70px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+}
+.teams {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.team {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.team.active {
+  border-color: #fff;
+}
+.warn {
+  flex-basis: 100%;
+  color: #f0b429;
+}
+.palettes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(26px, 1fr));
+  gap: 6px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+.swatch {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  padding: 0;
+}
+.credit {
+  font-size: 11px;
+  color: var(--muted);
+}
+.credit a {
+  color: var(--accent-2);
+}
 </style>

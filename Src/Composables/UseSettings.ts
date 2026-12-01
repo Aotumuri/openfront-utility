@@ -41,8 +41,15 @@ export function chooseKeymapPreset(preset: KeymapPresetId): void {
   localStorage.setItem(KEY.overrides, "{}");
 }
 
-watch(() => settings.locale, (v) => localStorage.setItem(KEY.locale, v));
-watch(() => settings.keymapOverrides, (v) => localStorage.setItem(KEY.overrides, JSON.stringify(v)), { deep: true });
+watch(
+  () => settings.locale,
+  (v) => localStorage.setItem(KEY.locale, v),
+);
+watch(
+  () => settings.keymapOverrides,
+  (v) => localStorage.setItem(KEY.overrides, JSON.stringify(v)),
+  { deep: true },
+);
 /** Persists the selected tool under the legacy key so the "returning user" heuristic stays valid. */
 export function rememberTool(tool: string): void {
   localStorage.setItem(KEY.legacyTool, tool);

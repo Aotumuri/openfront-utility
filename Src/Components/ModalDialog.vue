@@ -34,9 +34,32 @@ onMounted(sync);
 </script>
 
 <style scoped>
-.modal { width: min(640px, 94vw); max-height: 88vh; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); color: var(--text); padding: 0; }
-.modal::backdrop { background: rgba(0, 0, 0, 0.6); }
-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--border); }
-h2 { margin: 0; font-size: 17px; }
-.body { padding: 16px 18px; overflow-y: auto; max-height: calc(88vh - 64px); }
+.modal {
+  width: min(640px, 94vw);
+  max-height: 88vh;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--text);
+  padding: 0;
+}
+.modal::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+h2 {
+  margin: 0;
+  font-size: 17px;
+}
+.body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  max-height: calc(88vh - 64px);
+}
 </style>

@@ -5,8 +5,18 @@ import { clipboard, copySelection, cutSelection, cycleSymmetry, deleteSelection,
 import { getKeymap, settings } from "./UseSettings";
 
 const TOOL_ACTIONS: Record<string, ToolId> = {
-  "tool.pen": "pen", "tool.eraser": "eraser", "tool.line": "line", "tool.rect": "rect", "tool.ellipse": "ellipse", "tool.circle": "circle",
-  "tool.star": "star", "tool.fill": "fill", "tool.shade": "shade", "tool.stamp": "stamp", "tool.select": "select", "tool.pan": "pan",
+  "tool.pen": "pen",
+  "tool.eraser": "eraser",
+  "tool.line": "line",
+  "tool.rect": "rect",
+  "tool.ellipse": "ellipse",
+  "tool.circle": "circle",
+  "tool.star": "star",
+  "tool.fill": "fill",
+  "tool.shade": "shade",
+  "tool.stamp": "stamp",
+  "tool.select": "select",
+  "tool.pan": "pan",
 };
 
 /** Executes an action (used by both shortcuts and toolbar buttons). */
@@ -17,28 +27,54 @@ export function runAction(action: ActionId): void {
     return;
   }
   switch (action) {
-    case "edit.undo": return undo();
-    case "edit.redo": return redo();
-    case "edit.copy": if (copySelection()) pasteClipboard(); return;
-    case "edit.cut": return cutSelection();
-    case "edit.paste": return pasteClipboard();
-    case "edit.delete": return deleteSelection();
+    case "edit.undo":
+      return undo();
+    case "edit.redo":
+      return redo();
+    case "edit.copy":
+      if (copySelection()) pasteClipboard();
+      return;
+    case "edit.cut":
+      return cutSelection();
+    case "edit.paste":
+      return pasteClipboard();
+    case "edit.delete":
+      return deleteSelection();
     case "edit.cancel":
       editor.selection = null;
       if (editor.tool === "stamp" && !clipboard.value) editor.tool = "pen";
       return;
-    case "transform.rotateCw": return rotateSelectionOrAll(true);
-    case "transform.flipH": return flip(true);
-    case "transform.flipV": return flip(false);
-    case "transform.invert": return invert();
-    case "symmetry.cycle": return cycleSymmetry();
-    case "symmetry.off": editor.symmetry = "none"; return;
-    case "view.tile": editor.tileMode = !editor.tileMode; return;
-    case "view.grid": editor.showGrid = !editor.showGrid; return;
-    case "view.zoomIn": editor.zoom = Math.min(80, editor.zoom * 1.25); return;
-    case "view.zoomOut": editor.zoom = Math.max(2, editor.zoom / 1.25); return;
-    case "view.reset": editor.fitTick++; return;
-    case "ui.help": settings.showHelp = !settings.showHelp; return;
+    case "transform.rotateCw":
+      return rotateSelectionOrAll(true);
+    case "transform.flipH":
+      return flip(true);
+    case "transform.flipV":
+      return flip(false);
+    case "transform.invert":
+      return invert();
+    case "symmetry.cycle":
+      return cycleSymmetry();
+    case "symmetry.off":
+      editor.symmetry = "none";
+      return;
+    case "view.tile":
+      editor.tileMode = !editor.tileMode;
+      return;
+    case "view.grid":
+      editor.showGrid = !editor.showGrid;
+      return;
+    case "view.zoomIn":
+      editor.zoom = Math.min(80, editor.zoom * 1.25);
+      return;
+    case "view.zoomOut":
+      editor.zoom = Math.max(2, editor.zoom / 1.25);
+      return;
+    case "view.reset":
+      editor.fitTick++;
+      return;
+    case "ui.help":
+      settings.showHelp = !settings.showHelp;
+      return;
   }
 }
 

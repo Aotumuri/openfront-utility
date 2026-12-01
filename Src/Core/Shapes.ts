@@ -94,7 +94,17 @@ export function getCircleCells(center: Point, radius: number, fill: boolean): Po
   let y = 0;
   let error = 1 - radius;
   while (x >= y) {
-    for (const [px, py] of [[x, y], [y, x], [-y, x], [-x, y], [-x, -y], [-y, -x], [y, -x], [x, -y]]) add(center.x + px, center.y + py);
+    for (const [px, py] of [
+      [x, y],
+      [y, x],
+      [-y, x],
+      [-x, y],
+      [-x, -y],
+      [-y, -x],
+      [y, -x],
+      [x, -y],
+    ])
+      add(center.x + px, center.y + py);
     y += 1;
     if (error < 0) error += 2 * y + 1;
     else {

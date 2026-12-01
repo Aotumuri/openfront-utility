@@ -15,7 +15,10 @@
     <template v-if="catalog">
       <div class="filters">
         <input v-model="query" type="search" :placeholder="t('gallery.search')" />
-        <select v-model="rarity"><option value="">{{ t("gallery.allRarities") }}</option><option v-for="r in RARITIES" :key="r" :value="r">{{ r }}</option></select>
+        <select v-model="rarity">
+          <option value="">{{ t("gallery.allRarities") }}</option>
+          <option v-for="r in RARITIES" :key="r" :value="r">{{ r }}</option>
+        </select>
       </div>
       <p class="hint">{{ t("gallery.count", { n: filtered.length }) }}</p>
       <div class="cards">
@@ -23,7 +26,10 @@
           <button class="thumb-btn" :title="t('gallery.open')" @click="open(p, firstPalette(p))">
             <PatternThumb :code="p.pattern" :primary="firstPalette(p)?.primaryColor ?? '#ffffff'" :secondary="firstPalette(p)?.secondaryColor ?? '#000000'" :size="96" />
           </button>
-          <div class="meta"><strong>{{ p.name }}</strong><span>{{ p.artist }}</span></div>
+          <div class="meta">
+            <strong>{{ p.name }}</strong
+            ><span>{{ p.artist }}</span>
+          </div>
           <div class="pal">
             <button v-for="pal in getPatternPalettes(p, catalog).slice(0, 5)" :key="pal.name" class="swatch" :title="pal.name" :style="{ background: `linear-gradient(135deg, ${pal.primaryColor} 50%, ${pal.secondaryColor} 50%)` }" @click="open(p, pal)" />
           </div>
@@ -82,19 +88,85 @@ async function tryFetch(): Promise<void> {
 </script>
 
 <style scoped>
-.gallery { display: flex; flex-direction: column; gap: 10px; }
-textarea { width: 100%; font: 11px ui-monospace, monospace; }
-.row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.file input { display: none; }
-.file { cursor: pointer; }
-.filters { display: flex; gap: 6px; }
-.filters input { flex: 1; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
-.card { display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--border); }
-.thumb-btn { padding: 0; border: 0; background: none; cursor: pointer; align-self: center; border-radius: 6px; overflow: hidden; line-height: 0; }
-.meta { display: flex; flex-direction: column; font-size: 11px; min-height: 28px; }
-.meta span { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pal { display: flex; gap: 4px; }
-.swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--border); padding: 0; cursor: pointer; }
-.warn { color: #f0b429; }
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+textarea {
+  width: 100%;
+  font:
+    11px ui-monospace,
+    monospace;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.file input {
+  display: none;
+}
+.file {
+  cursor: pointer;
+}
+.filters {
+  display: flex;
+  gap: 6px;
+}
+.filters input {
+  flex: 1;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 10px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+}
+.thumb-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  align-self: center;
+  border-radius: 6px;
+  overflow: hidden;
+  line-height: 0;
+}
+.meta {
+  display: flex;
+  flex-direction: column;
+  font-size: 11px;
+  min-height: 28px;
+}
+.meta span {
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pal {
+  display: flex;
+  gap: 4px;
+}
+.swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  padding: 0;
+  cursor: pointer;
+}
+.warn {
+  color: #f0b429;
+}
 </style>

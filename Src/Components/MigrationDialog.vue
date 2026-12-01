@@ -29,9 +29,35 @@ const { t } = useI18n();
 </script>
 
 <style scoped>
-.choices { display: flex; gap: 12px; margin: 14px 0; }
-.choice { flex: 1; display: flex; flex-direction: column; gap: 6px; align-items: center; padding: 16px 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); cursor: pointer; font: 13px var(--font); }
-.choice span { font: 12px ui-monospace, monospace; color: var(--muted); }
-.choice.primary { border-color: var(--accent); }
-.choice:hover { outline: 2px solid var(--accent); }
+.choices {
+  display: flex;
+  gap: 12px;
+  margin: 14px 0;
+}
+.choice {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  padding: 16px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  cursor: pointer;
+  font: 13px var(--font);
+}
+.choice span {
+  font:
+    12px ui-monospace,
+    monospace;
+  color: var(--muted);
+}
+.choice.primary {
+  border-color: var(--accent);
+}
+.choice:hover {
+  outline: 2px solid var(--accent);
+}
 </style>

@@ -1,12 +1,7 @@
 // Responsibility: keyboard shortcut model — actions, presets (Classic / New), combo matching and overrides.
 
 /** Every action that can be bound to a key. */
-export const ACTIONS = [
-  "tool.pen", "tool.eraser", "tool.line", "tool.rect", "tool.ellipse", "tool.circle", "tool.star", "tool.fill", "tool.shade", "tool.stamp", "tool.select", "tool.pan",
-  "edit.undo", "edit.redo", "edit.copy", "edit.cut", "edit.paste", "edit.delete", "edit.cancel",
-  "transform.rotateCw", "transform.flipH", "transform.flipV", "transform.invert",
-  "symmetry.cycle", "symmetry.off", "view.tile", "view.grid", "view.zoomIn", "view.zoomOut", "view.reset", "ui.help",
-] as const;
+export const ACTIONS = ["tool.pen", "tool.eraser", "tool.line", "tool.rect", "tool.ellipse", "tool.circle", "tool.star", "tool.fill", "tool.shade", "tool.stamp", "tool.select", "tool.pan", "edit.undo", "edit.redo", "edit.copy", "edit.cut", "edit.paste", "edit.delete", "edit.cancel", "transform.rotateCw", "transform.flipH", "transform.flipV", "transform.invert", "symmetry.cycle", "symmetry.off", "view.tile", "view.grid", "view.zoomIn", "view.zoomOut", "view.reset", "ui.help"] as const;
 
 export type ActionId = (typeof ACTIONS)[number];
 export type Keymap = Record<ActionId, string[]>;
@@ -29,19 +24,51 @@ const COMMON: Partial<Keymap> = {
 /** The pre-v2 layout (P L F H S C T) so existing users keep their muscle memory. */
 const CLASSIC: Keymap = {
   ...COMMON,
-  "tool.pen": ["p"], "tool.line": ["l"], "tool.fill": ["f"], "tool.shade": ["h"], "tool.star": ["s"], "tool.circle": ["c"], "tool.stamp": ["t"],
-  "tool.eraser": ["e"], "tool.rect": ["r"], "tool.ellipse": ["o"], "tool.select": ["m"], "tool.pan": ["v"],
-  "transform.rotateCw": ["q"], "transform.flipH": ["["], "transform.flipV": ["]"], "transform.invert": ["i"],
-  "symmetry.cycle": ["x"], "symmetry.off": ["shift+x"], "view.tile": ["w"], "view.grid": ["g"],
+  "tool.pen": ["p"],
+  "tool.line": ["l"],
+  "tool.fill": ["f"],
+  "tool.shade": ["h"],
+  "tool.star": ["s"],
+  "tool.circle": ["c"],
+  "tool.stamp": ["t"],
+  "tool.eraser": ["e"],
+  "tool.rect": ["r"],
+  "tool.ellipse": ["o"],
+  "tool.select": ["m"],
+  "tool.pan": ["v"],
+  "transform.rotateCw": ["q"],
+  "transform.flipH": ["["],
+  "transform.flipV": ["]"],
+  "transform.invert": ["i"],
+  "symmetry.cycle": ["x"],
+  "symmetry.off": ["shift+x"],
+  "view.tile": ["w"],
+  "view.grid": ["g"],
 } as Keymap;
 
 /** New layout modelled on common pixel-art editors. */
 const NEW: Keymap = {
   ...COMMON,
-  "tool.pen": ["b"], "tool.eraser": ["e"], "tool.line": ["l"], "tool.rect": ["u"], "tool.ellipse": ["o"], "tool.circle": ["c"], "tool.star": ["y"],
-  "tool.fill": ["g"], "tool.shade": ["d"], "tool.stamp": ["t"], "tool.select": ["m"], "tool.pan": ["h"],
-  "transform.rotateCw": ["r"], "transform.flipH": ["shift+h"], "transform.flipV": ["shift+v"], "transform.invert": ["i"],
-  "symmetry.cycle": ["x"], "symmetry.off": ["shift+x"], "view.tile": ["w"], "view.grid": ["'"],
+  "tool.pen": ["b"],
+  "tool.eraser": ["e"],
+  "tool.line": ["l"],
+  "tool.rect": ["u"],
+  "tool.ellipse": ["o"],
+  "tool.circle": ["c"],
+  "tool.star": ["y"],
+  "tool.fill": ["g"],
+  "tool.shade": ["d"],
+  "tool.stamp": ["t"],
+  "tool.select": ["m"],
+  "tool.pan": ["h"],
+  "transform.rotateCw": ["r"],
+  "transform.flipH": ["shift+h"],
+  "transform.flipV": ["shift+v"],
+  "transform.invert": ["i"],
+  "symmetry.cycle": ["x"],
+  "symmetry.off": ["shift+x"],
+  "view.tile": ["w"],
+  "view.grid": ["'"],
 } as Keymap;
 
 /** Preset lookup. */
@@ -76,9 +103,10 @@ export function findAction(keymap: Keymap, combo: string): ActionId | null {
 export function findConflicts(keymap: Keymap): string[] {
   const seen = new Map<string, ActionId>();
   const conflicts: string[] = [];
-  for (const action of ACTIONS) for (const combo of keymap[action] ?? []) {
-    if (seen.has(combo)) conflicts.push(combo);
-    else seen.set(combo, action);
-  }
+  for (const action of ACTIONS)
+    for (const combo of keymap[action] ?? []) {
+      if (seen.has(combo)) conflicts.push(combo);
+      else seen.set(combo, action);
+    }
   return conflicts;
 }

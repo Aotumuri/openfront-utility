@@ -47,11 +47,47 @@ function swap(): void {
 </script>
 
 <style scoped>
-.colors { display: flex; flex-direction: column; gap: 8px; }
-.pair { display: flex; align-items: flex-end; gap: 8px; }
-.pair label { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--muted); flex: 1; }
-.pair input[type="color"] { width: 100%; height: 34px; padding: 0; border: 1px solid var(--border); border-radius: 6px; background: transparent; }
-.presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(28px, 1fr)); gap: 6px; max-height: 150px; overflow-y: auto; }
-.swatch { aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--border); cursor: pointer; padding: 0; }
-.swatch:hover { outline: 2px solid var(--accent); }
+.colors {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pair {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.pair label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--muted);
+  flex: 1;
+}
+.pair input[type="color"] {
+  width: 100%;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+}
+.presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(28px, 1fr));
+  gap: 6px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+.swatch {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  padding: 0;
+}
+.swatch:hover {
+  outline: 2px solid var(--accent);
+}
 </style>

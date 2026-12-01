@@ -87,11 +87,35 @@ function downloadPng(): void {
 </script>
 
 <style scoped>
-.output { display: flex; flex-direction: column; gap: 16px; }
-section { display: flex; flex-direction: column; gap: 6px; }
-textarea { width: 100%; font: 11px ui-monospace, monospace; word-break: break-all; }
-.row { display: flex; gap: 6px; }
-.row input { flex: 1; min-width: 0; }
-.buttons { flex-wrap: wrap; }
-.warn { color: #f0b429; }
+.output {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+textarea {
+  width: 100%;
+  font:
+    11px ui-monospace,
+    monospace;
+  word-break: break-all;
+}
+.row {
+  display: flex;
+  gap: 6px;
+}
+.row input {
+  flex: 1;
+  min-width: 0;
+}
+.buttons {
+  flex-wrap: wrap;
+}
+.warn {
+  color: #f0b429;
+}
 </style>

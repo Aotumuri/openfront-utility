@@ -25,9 +25,15 @@
 
     <section>
       <h3>{{ t("tools.sizes") }}</h3>
-      <label class="slider">{{ t("tools.penSize") }} <input v-model.number="editor.penSize" type="range" min="1" max="9" /><output>{{ editor.penSize }}</output></label>
-      <label class="slider">{{ t("tools.circleSize") }} <input v-model.number="editor.circleSize" type="range" min="1" max="30" /><output>{{ editor.circleSize }}</output></label>
-      <label class="slider">{{ t("tools.starSize") }} <input v-model.number="editor.starSize" type="range" min="2" max="30" /><output>{{ editor.starSize }}</output></label>
+      <label class="slider"
+        >{{ t("tools.penSize") }} <input v-model.number="editor.penSize" type="range" min="1" max="9" /><output>{{ editor.penSize }}</output></label
+      >
+      <label class="slider"
+        >{{ t("tools.circleSize") }} <input v-model.number="editor.circleSize" type="range" min="1" max="30" /><output>{{ editor.circleSize }}</output></label
+      >
+      <label class="slider"
+        >{{ t("tools.starSize") }} <input v-model.number="editor.starSize" type="range" min="2" max="30" /><output>{{ editor.starSize }}</output></label
+      >
     </section>
 
     <section>
@@ -35,8 +41,11 @@
       <div class="row">
         <label>{{ t("canvas.width") }} <input type="number" :min="LIMITS.minSize" :max="LIMITS.maxWidth" :value="grid.width" @change="resizeGrid(Number(($event.target as HTMLInputElement).value), grid.height)" /></label>
         <label>{{ t("canvas.height") }} <input type="number" :min="LIMITS.minSize" :max="LIMITS.maxHeight" :value="grid.height" @change="resizeGrid(grid.width, Number(($event.target as HTMLInputElement).value))" /></label>
-        <label>{{ t("canvas.scale") }}
-          <select v-model.number="editor.scale"><option v-for="s in 8" :key="s" :value="s - 1">{{ 2 ** (s - 1) }}×</option></select>
+        <label
+          >{{ t("canvas.scale") }}
+          <select v-model.number="editor.scale">
+            <option v-for="s in 8" :key="s" :value="s - 1">{{ 2 ** (s - 1) }}×</option>
+          </select>
         </label>
       </div>
       <div class="row buttons">
@@ -85,18 +94,81 @@ const GLYPH: Record<SymmetryMode, string> = { none: "∅", mirrorX: "↔", mirro
 </script>
 
 <style scoped>
-.draw { display: flex; flex-direction: column; gap: 14px; }
-.thumb { align-self: center; border-radius: 8px; }
-section { display: flex; flex-direction: column; gap: 6px; }
-.sym-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.chip { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; font-size: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); cursor: pointer; }
-.chip .glyph { font-size: 18px; line-height: 1; }
-.chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-.chip:disabled { opacity: 0.3; cursor: default; }
-.check { display: flex; align-items: center; gap: 8px; font-size: 13px; }
-.slider { display: grid; grid-template-columns: 90px 1fr 28px; align-items: center; gap: 8px; font-size: 13px; }
-.row { display: flex; flex-wrap: wrap; gap: 8px; }
-.row label { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--muted); }
-.row input, .row select { width: 70px; }
-.buttons .btn { flex: 1 1 45%; }
+.draw {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.thumb {
+  align-self: center;
+  border-radius: 8px;
+}
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sym-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 2px;
+  font-size: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  cursor: pointer;
+}
+.chip .glyph {
+  font-size: 18px;
+  line-height: 1;
+}
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.chip:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.slider {
+  display: grid;
+  grid-template-columns: 90px 1fr 28px;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.row label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.row input,
+.row select {
+  width: 70px;
+}
+.buttons .btn {
+  flex: 1 1 45%;
+}
 </style>
