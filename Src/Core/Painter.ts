@@ -1,0 +1,53 @@
+// Responsibility: single entry point for writing cells, applying symmetry and tile-wrap rules.
+import type { Grid, Point } from "./Grid";
+import { expandSymmetry, wrapPoint, type SymmetryMode } from "./Symmetry";
+import { getRegionCells } from "./Shapes";
+
+/** Settings that influence how a drawn cell is propagated. */
+export interface PainterSettings {
+  symmetry: SymmetryMode;
+  /** When true, cells beyond an edge reappear on the opposite edge. */
+  wrap: boolean;
+}
+
+/** Writes cells to a grid honouring symmetry and wrapping. All tools paint through this class. */
+export class Painter {
+  constructor(
+    readonly grid: Grid,
+    readonly settings: PainterSettings,
+  ) {}
+
+  /** Returns every grid cell that painting `p` would touch. */
+  resolve(p: Point): Point[] {
+    const { width, height } = this.grid;
+    const base = this.settings.wrap ? wrapPoint(p, width, height) : p;
+    return expandSymmetry(this.settings.symmetry, base, width, height).filter((q) => this.grid.isInside(q.x, q.y));
+  }
+
+  /** Paints one cell (and its symmetric copies). */
+  paint(p: Point, value: boolean): void {
+    for (const q of this.resolve(p)) this.grid.set(q.x, q.y, value);
+  }
+
+  /** Paints many cells. */
+  paintAll(points: Point[], value: boolean): void {
+    for (const p of points) this.paint(p, value);
+  }
+
+  /** Toggle-fills the connected region under `p` (and under each symmetric copy). */
+  fillRegion(p: Point, mode: "toggle" | "checker"): void {
+    const regions: Point[][] = [];
+    const handled = new Set<number>();
+    for (const seed of this.resolve(p)) {
+      if (handled.has(seed.y * this.grid.width + seed.x)) continue;
+      const region = getRegionCells(this.grid, seed.x, seed.y, this.settings.wrap);
+      for (const c of region) handled.add(c.y * this.grid.width + c.x);
+      regions.push(region);
+    }
+    for (const region of regions) {
+      if (region.length === 0) continue;
+      const original = this.grid.get(region[0].x, region[0].y);
+      for (const c of region) this.grid.set(c.x, c.y, mode === "toggle" ? !original : (c.x + c.y) % 2 === 0);
+    }
+  }
+}
