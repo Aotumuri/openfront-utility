@@ -2,6 +2,7 @@
 import { Grid, mod, type Point } from "./Grid";
 import { Painter, type PainterSettings } from "./Painter";
 import { getBrushCells, getCircleCells, getEllipseCells, getLineCells, getRadius, getRectCells, getStarCells, removePathCorners, snapLineEnd } from "./Shapes";
+import { orientClip, randomOrientation } from "./PartLibrary";
 import type { Clip } from "./Transforms";
 
 /** Tools that run through a StrokeSession. */
@@ -23,6 +24,10 @@ export interface StrokeOptions extends PainterSettings {
   snap: boolean;
   clip: Clip | null;
   clipOverwrite: boolean;
+  /** Minimum cell distance between repeated stamps while dragging (1 = every cell). */
+  stampSpacing: number;
+  /** Re-roll rotation and mirror for every stamp placement. */
+  randomOrient: boolean;
 }
 
 /** Draws `clip` (centred on `at`) through the painter so symmetry and wrap apply. */
@@ -44,6 +49,7 @@ export class StrokeSession {
   private readonly path: Point[] = [];
   private readonly value: boolean;
   private last: Point;
+  private lastStamp: Point | null = null;
 
   constructor(
     private readonly grid: Grid,
@@ -77,6 +83,14 @@ export class StrokeSession {
     this.painter.paintAll(getBrushCells(p, this.opts.penSize), this.value);
   }
 
+  /** Paints one stamp at `at`, honouring spacing and random orientation. */
+  private placeStamp(clip: Clip, at: Point): void {
+    const prev = this.lastStamp;
+    if (prev && Math.max(Math.abs(at.x - prev.x), Math.abs(at.y - prev.y)) < this.opts.stampSpacing) return;
+    this.lastStamp = at;
+    paintClip(this.painter, this.opts.randomOrient ? orientClip(clip, randomOrientation()) : clip, at, this.opts.clipOverwrite);
+  }
+
   /** Feeds the current pointer cell. */
   update(p: Point): void {
     const { tool, shapeFill } = this.opts;
@@ -96,7 +110,7 @@ export class StrokeSession {
     }
     if (tool === "stamp") {
       if (!this.opts.clip) return;
-      for (const c of getLineCells(this.last.x, this.last.y, p.x, p.y)) paintClip(this.painter, this.opts.clip, c, this.opts.clipOverwrite);
+      for (const c of getLineCells(this.last.x, this.last.y, p.x, p.y)) this.placeStamp(this.opts.clip, c);
       this.last = p;
       return;
     }

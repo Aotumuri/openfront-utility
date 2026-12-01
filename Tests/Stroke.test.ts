@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { Grid } from "../Src/Core/Grid";
+import { Clip } from "../Src/Core/Transforms";
 import { StrokeSession, type StrokeOptions } from "../Src/Core/Stroke";
 
-const base: StrokeOptions = { tool: "pen", erase: false, penSize: 1, starSize: 3, circleSize: 3, shapeFill: false, pixelPerfect: false, penToggle: true, snap: false, clip: null, clipOverwrite: false, symmetry: "none", wrap: false };
+const base: StrokeOptions = { tool: "pen", erase: false, penSize: 1, starSize: 3, circleSize: 3, shapeFill: false, pixelPerfect: false, penToggle: true, snap: false, clip: null, clipOverwrite: false, stampSpacing: 1, randomOrient: false, symmetry: "none", wrap: false };
 
 describe("StrokeSession", () => {
   it("pen draws a continuous line and mirrors", () => {
@@ -40,5 +41,19 @@ describe("StrokeSession", () => {
     s.update({ x: 3, y: 3 });
     s.cancel();
     expect(g.countSet()).toBe(0);
+  });
+  it("stamp spacing skips cells closer than the spacing", () => {
+    const g = new Grid(20, 5);
+    const clip = new Clip(1, 1, [1]);
+    const s = new StrokeSession(g, { ...base, tool: "stamp", clip, stampSpacing: 4 }, { x: 0, y: 2 });
+    s.update({ x: 9, y: 2 });
+    expect([0, 4, 8].every((x) => g.get(x, 2))).toBe(true);
+    expect(g.countSet()).toBe(3);
+  });
+  it("random orientation still stamps every cell of the clip", () => {
+    const g = new Grid(9, 9);
+    const clip = new Clip(2, 1, [1, 1]);
+    new StrokeSession(g, { ...base, tool: "stamp", clip, randomOrient: true }, { x: 4, y: 4 });
+    expect(g.countSet()).toBe(2);
   });
 });
