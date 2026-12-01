@@ -55,7 +55,7 @@ Every tool writes cells through `Painter`, which applies tile-wrap and symmetry 
 
 `UseParts` keeps named `Part`s (a `Clip` serialized as a 0/1 string by `PartLibrary`) in `localStorage` (`parts-shelf`). Using a part sets it as the clipboard brush and activates the stamp tool. The stamp honours symmetry and tile mode through `Painter`, and `StrokeSession` adds drag spacing (`stampSpacing`) and per-placement random rotation/mirror (`randomOrient`, via `orientClip`). `fillCanvasWithParts` fills the whole canvas through `TileFill` (`repeat`, alternately `mirror`ed, or an A/B `checker` using the part marked B) as one undo step.
 
-````mermaid
+```mermaid
 sequenceDiagram
   participant U as User
   participant C as CanvasStage
