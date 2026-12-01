@@ -333,7 +333,17 @@ onBeforeUnmount(() => {
 
 watch(() => [editor.revision, editor.zoom, editor.panX, editor.panY, editor.showGrid, editor.symmetry, editor.tileMode, editor.selection, editor.primary, editor.secondary, editor.tool, editor.penSize, hover.value, grid.value], scheduleDraw, { deep: false });
 watch(() => editor.fitTick, fitView);
-watch(() => [grid.value.width, grid.value.height, editor.tileMode], fitView);
+// only the tile-mode toggle re-fits the view; other operations keep zoom and pan
+watch(() => editor.tileMode, fitView);
+// a size change keeps the grid centre where it was instead of re-fitting
+watch(
+  () => [grid.value.width, grid.value.height] as const,
+  ([w, h], [oldW, oldH]) => {
+    if (w === oldW && h === oldH) return;
+    editor.panX += ((oldW - w) * editor.zoom) / 2;
+    editor.panY += ((oldH - h) * editor.zoom) / 2;
+  },
+);
 </script>
 
 <style scoped>
