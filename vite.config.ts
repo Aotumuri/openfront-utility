@@ -3,9 +3,24 @@ import { defineConfig } from "vitest/config";
 import vue from "@vitejs/plugin-vue";
 import { VitePWA } from "vite-plugin-pwa";
 import { fileURLToPath, URL } from "node:url";
+import { execSync } from "node:child_process";
+
+/** Short git commit of the build, or "unknown" outside a git checkout. */
+function readCommit(): string {
+  try {
+    return (
+      execSync("git rev-parse --short HEAD", { stdio: ["ignore", "pipe", "ignore"] })
+        .toString()
+        .trim() || "unknown"
+    );
+  } catch {
+    return "unknown";
+  }
+}
 
 export default defineConfig({
   base: "./",
+  define: { __BUILD_COMMIT__: JSON.stringify(readCommit()), __BUILD_TIME__: JSON.stringify(new Date().toISOString()) },
   plugins: [
     vue(),
     VitePWA({

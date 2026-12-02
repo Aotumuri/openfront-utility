@@ -375,5 +375,12 @@
     "hint": "A throw-away copy for test drawing. The main pattern is not changed.",
     "adopt": "Use as main pattern",
     "discard": "Discard and return"
+  },
+  "env": {
+    "dev": "Local · dev server",
+    "local": "Local build",
+    "online": "Online version",
+    "offline": "Offline",
+    "tooltip": "{host} · build {commit} · {time} (UTC)"
   }
 }

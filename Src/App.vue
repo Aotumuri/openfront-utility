@@ -2,6 +2,7 @@
   <div class="app">
     <header class="top">
       <h1>{{ t("app.title") }}</h1>
+      <EnvironmentBadge />
       <div class="spacer" />
       <button class="btn icon" :title="t('shortcuts.title')" @click="settings.showHelp = true"><Keyboard :size="16" /></button>
       <button class="btn icon" :title="t('about.title')" @click="settings.showAbout = true"><Info :size="16" /></button>
@@ -50,6 +51,7 @@ import { Info, Keyboard } from "lucide-vue-next";
 import ToolPanel from "./Components/ToolPanel.vue";
 import CanvasStage from "./Components/CanvasStage.vue";
 import DrawPanel from "./Components/DrawPanel.vue";
+import EnvironmentBadge from "./Components/EnvironmentBadge.vue";
 import ScratchBar from "./Components/ScratchBar.vue";
 import PartEditBar from "./Components/PartEditBar.vue";
 import PartsPanel from "./Components/PartsPanel.vue";
