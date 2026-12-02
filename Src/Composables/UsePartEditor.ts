@@ -19,7 +19,7 @@ export const partEdit = reactive({
 let stashed: EditorSession | null = null;
 
 function enter(initial: Grid, partId: string | null, name: string): void {
-  if (editor.partMode) return;
+  if (editor.partMode || editor.scratchMode) return;
   stashed = captureSession();
   partEdit.partId = partId;
   partEdit.name = name;
@@ -35,7 +35,7 @@ function enter(initial: Grid, partId: string | null, name: string): void {
  */
 export function editPart(id: string): boolean {
   const part = parts.value.find((p) => p.id === id);
-  if (!part || editor.partMode) return false;
+  if (!part || editor.partMode || editor.scratchMode) return false;
   enter(partToGrid(part), part.id, part.name);
   return true;
 }

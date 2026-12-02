@@ -57,6 +57,7 @@
         <button class="btn" @click="invert"><Contrast :size="14" /> {{ t("canvas.invert") }}</button>
         <button class="btn" @click="clearGrid"><Eraser :size="14" /> {{ t("canvas.clear") }}</button>
         <button class="btn" @click="editor.fitTick++"><Maximize :size="14" /> {{ t("canvas.fit") }}</button>
+        <button class="btn" :disabled="editor.partMode || editor.scratchMode" :title="t('scratch.hint')" @click="startScratch()"><NotebookPen :size="14" /> {{ t("scratch.start") }}</button>
       </div>
       <p class="hint">{{ t("canvas.shiftHint") }}</p>
     </section>
@@ -83,7 +84,8 @@ export default { name: "DrawPanel" };
 <script setup lang="ts">
 // Responsibility: right-hand "Draw" tab — symmetry, drawing aids and sizes for the active tool, canvas size/transform, colours.
 import { useI18n } from "vue-i18n";
-import { ClipboardPaste, Contrast, Copy, Eraser, FlipHorizontal2, FlipVertical2, Maximize, RotateCw, Scissors, Trash2 } from "lucide-vue-next";
+import { ClipboardPaste, Contrast, Copy, Eraser, FlipHorizontal2, FlipVertical2, Maximize, RotateCw, Scissors, Trash2, NotebookPen } from "lucide-vue-next";
+import { startScratch } from "@/Composables/UseScratch";
 import { isModeAvailable, SYMMETRY_MODES, type SymmetryMode } from "@/Core/Symmetry";
 import { LIMITS } from "@/Core/PatternCodec";
 import { hasRelevantSetting, isSettingRelevant, SIZE_SETTINGS, type ToolSetting } from "@/Core/ToolSettings";

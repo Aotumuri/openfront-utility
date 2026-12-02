@@ -11,6 +11,7 @@
       </select>
     </header>
     <PartEditBar />
+    <ScratchBar />
     <main class="main">
       <aside class="tools"><ToolPanel /></aside>
       <section class="stage-wrap"><CanvasStage /></section>
@@ -49,6 +50,7 @@ import { Info, Keyboard } from "lucide-vue-next";
 import ToolPanel from "./Components/ToolPanel.vue";
 import CanvasStage from "./Components/CanvasStage.vue";
 import DrawPanel from "./Components/DrawPanel.vue";
+import ScratchBar from "./Components/ScratchBar.vue";
 import PartEditBar from "./Components/PartEditBar.vue";
 import PartsPanel from "./Components/PartsPanel.vue";
 import PreviewPanel from "./Components/PreviewPanel.vue";
@@ -70,7 +72,11 @@ import { useGlobalShortcuts } from "./Composables/UseActions";
 const { t, locale } = useI18n();
 const TABS = ["draw", "parts", "preview", "gallery", "projects", "output"] as const;
 /** Tabs offered right now; pattern-only tabs are hidden while a part is edited. */
-const visibleTabs = computed(() => (editor.partMode ? TABS.filter((tab) => tab === "draw" || tab === "parts") : TABS));
+const visibleTabs = computed(() => {
+  if (editor.partMode) return TABS.filter((tab) => tab === "draw" || tab === "parts");
+  if (editor.scratchMode) return TABS.filter((tab) => tab === "draw" || tab === "parts" || tab === "preview");
+  return TABS;
+});
 
 useGlobalShortcuts();
 watch(
@@ -98,7 +104,7 @@ onMounted(() => {
 /** Loads a pattern from an edited URL hash, confirming first and restoring the URL if the user declines. */
 function onHashChange(): void {
   const hash = location.hash;
-  if (editor.partMode || !isLoadableHash(hash)) return;
+  if (editor.partMode || editor.scratchMode || !isLoadableHash(hash)) return;
   overwriteGuard.request(
     () => loadFromHash(hash),
     () => window.history.replaceState(null, "", buildShareLink().slice(location.origin.length)),

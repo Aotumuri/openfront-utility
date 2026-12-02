@@ -49,6 +49,8 @@ export const editor = reactive({
   canRedo: false,
   /** True while a part (not a pattern) is being edited; pattern-only features are unavailable. */
   partMode: false,
+  /** True while a throw-away scratch copy is edited; the main pattern is kept aside untouched. */
+  scratchMode: false,
 });
 
 const DITHER_KEY = "dither-pattern";
@@ -337,7 +339,7 @@ export function startHashSync(): void {
   let timer: number | undefined;
   watch([code, () => editor.primary, () => editor.secondary], () => {
     window.clearTimeout(timer);
-    if (editor.partMode) return;
+    if (editor.partMode || editor.scratchMode) return;
     timer = window.setTimeout(() => replaceUrl(buildShareLink().slice(location.origin.length)), 250);
   });
 }
