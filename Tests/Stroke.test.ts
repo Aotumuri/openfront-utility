@@ -56,4 +56,22 @@ describe("StrokeSession", () => {
     new StrokeSession(g, { ...base, tool: "stamp", clip, randomOrient: true }, { x: 4, y: 4 });
     expect(g.countSet()).toBe(2);
   });
+  it("dither paints only where the pattern is on, aligned to canvas coordinates", () => {
+    const g = new Grid(6, 2);
+    const dither = { width: 2, height: 2, cells: [1, 0, 0, 1] };
+    const s = new StrokeSession(g, { ...base, tool: "dither", dither, penToggle: false }, { x: 0, y: 0 });
+    s.update({ x: 5, y: 0 });
+    expect([0, 1, 2, 3, 4, 5].map((x) => g.get(x, 0))).toEqual([true, false, true, false, true, false]);
+    expect(g.get(1, 1)).toBe(false);
+  });
+  it("dither respects symmetry and tile wrap", () => {
+    const g = new Grid(4, 4);
+    const dither = { width: 2, height: 2, cells: [1, 0, 0, 1] };
+    new StrokeSession(g, { ...base, tool: "dither", dither, symmetry: "mirrorX" }, { x: 0, y: 0 });
+    expect(g.get(0, 0)).toBe(true);
+    expect(g.get(3, 0)).toBe(false);
+    const w = new Grid(4, 4);
+    new StrokeSession(w, { ...base, tool: "dither", dither, wrap: true }, { x: -1, y: -1 });
+    expect(w.get(3, 3)).toBe(true);
+  });
 });

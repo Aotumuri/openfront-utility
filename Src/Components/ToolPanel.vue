@@ -21,7 +21,7 @@ export default { name: "ToolPanel" };
 <script setup lang="ts">
 // Responsibility: vertical (desktop) / horizontal (mobile) tool selector with undo/redo.
 import { useI18n } from "vue-i18n";
-import { Eraser, Hand, Minus, PaintBucket, Pencil, Redo2, Square, SquareDashed, Circle, CircleDot, Stamp, Star, Grid3x3, Undo2 } from "lucide-vue-next";
+import { Eraser, Hand, Minus, PaintBucket, Pencil, Redo2, Square, SquareDashed, Circle, CircleDot, Stamp, Star, Grid3x3, Undo2, SprayCan } from "lucide-vue-next";
 import { editor, redo, undo, type ToolId } from "@/Composables/UseEditor";
 import { getKeymap } from "@/Composables/UseSettings";
 import type { ActionId } from "@/Core/Keymap";
@@ -37,6 +37,7 @@ const TOOLS: { id: ToolId; icon: unknown; action: ActionId }[] = [
   { id: "star", icon: Star, action: "tool.star" },
   { id: "fill", icon: PaintBucket, action: "tool.fill" },
   { id: "shade", icon: Grid3x3, action: "tool.shade" },
+  { id: "dither", icon: SprayCan, action: "tool.dither" },
   { id: "stamp", icon: Stamp, action: "tool.stamp" },
   { id: "select", icon: SquareDashed, action: "tool.select" },
   { id: "pan", icon: Hand, action: "tool.pan" },

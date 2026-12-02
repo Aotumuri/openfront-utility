@@ -1,7 +1,7 @@
 // Responsibility: keyboard shortcut model — actions, presets (Classic / New), combo matching and overrides.
 
 /** Every action that can be bound to a key. */
-export const ACTIONS = ["tool.pen", "tool.eraser", "tool.line", "tool.rect", "tool.ellipse", "tool.circle", "tool.star", "tool.fill", "tool.shade", "tool.stamp", "tool.select", "tool.pan", "edit.undo", "edit.redo", "edit.copy", "edit.cut", "edit.paste", "edit.delete", "edit.cancel", "transform.rotateCw", "transform.flipH", "transform.flipV", "transform.invert", "symmetry.cycle", "symmetry.off", "view.tile", "view.grid", "view.zoomIn", "view.zoomOut", "view.reset", "ui.help"] as const;
+export const ACTIONS = ["tool.pen", "tool.eraser", "tool.line", "tool.rect", "tool.ellipse", "tool.circle", "tool.star", "tool.fill", "tool.shade", "tool.dither", "tool.stamp", "tool.select", "tool.pan", "edit.undo", "edit.redo", "edit.copy", "edit.cut", "edit.paste", "edit.delete", "edit.cancel", "transform.rotateCw", "transform.flipH", "transform.flipV", "transform.invert", "symmetry.cycle", "symmetry.off", "view.tile", "view.grid", "view.zoomIn", "view.zoomOut", "view.reset", "ui.help"] as const;
 
 export type ActionId = (typeof ACTIONS)[number];
 export type Keymap = Record<ActionId, string[]>;
@@ -28,6 +28,7 @@ const CLASSIC: Keymap = {
   "tool.line": ["l"],
   "tool.fill": ["f"],
   "tool.shade": ["h"],
+  "tool.dither": ["n"],
   "tool.star": ["s"],
   "tool.circle": ["c"],
   "tool.stamp": ["t"],
@@ -58,6 +59,7 @@ const NEW: Keymap = {
   "tool.star": ["y"],
   "tool.fill": ["g"],
   "tool.shade": ["d"],
+  "tool.dither": ["n"],
   "tool.stamp": ["t"],
   "tool.select": ["m"],
   "tool.pan": ["h"],

@@ -4,9 +4,10 @@ import { Painter, type PainterSettings } from "./Painter";
 import { getBrushCells, getCircleCells, getEllipseCells, getLineCells, getRadius, getRectCells, getStarCells, removePathCorners, snapLineEnd } from "./Shapes";
 import { orientClip, randomOrientation } from "./PartLibrary";
 import type { Clip } from "./Transforms";
+import type { DitherPattern } from "./Dither";
 
 /** Tools that run through a StrokeSession. */
-export type StrokeTool = "pen" | "eraser" | "line" | "rect" | "ellipse" | "circle" | "star" | "fill" | "shade" | "stamp";
+export type StrokeTool = "pen" | "eraser" | "line" | "rect" | "ellipse" | "circle" | "star" | "fill" | "shade" | "stamp" | "dither";
 
 /** Tool parameters captured when the gesture starts. */
 export interface StrokeOptions extends PainterSettings {
@@ -28,6 +29,8 @@ export interface StrokeOptions extends PainterSettings {
   stampSpacing: number;
   /** Re-roll rotation and mirror for every stamp placement. */
   randomOrient: boolean;
+  /** Mask used by the dither tool; the tool paints nothing when absent. */
+  dither?: DitherPattern;
 }
 
 /** Draws `clip` (centred on `at`) through the painter so symmetry and wrap apply. */
@@ -80,7 +83,10 @@ export class StrokeSession {
   }
 
   private brush(p: Point): void {
-    this.painter.paintAll(getBrushCells(p, this.opts.penSize), this.value);
+    const cells = getBrushCells(p, this.opts.penSize);
+    if (this.opts.tool === "dither") {
+      if (this.opts.dither) this.painter.paintDithered(cells, this.value, this.opts.dither);
+    } else this.painter.paintAll(cells, this.value);
   }
 
   /** Paints one stamp at `at`, honouring spacing and random orientation. */
@@ -95,7 +101,7 @@ export class StrokeSession {
   update(p: Point): void {
     const { tool, shapeFill } = this.opts;
     if (tool === "fill" || tool === "shade") return;
-    if (tool === "pen" || tool === "eraser") {
+    if (tool === "pen" || tool === "eraser" || tool === "dither") {
       const segment = getLineCells(this.last.x, this.last.y, p.x, p.y);
       if (this.path.length === 1 && segment.length === 1) this.path.length = 0; // first update repeats start
       for (const c of segment.slice(this.path.length === 0 ? 0 : 1)) this.path.push(c);

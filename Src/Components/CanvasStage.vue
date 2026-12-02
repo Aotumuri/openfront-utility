@@ -165,7 +165,7 @@ function drawHover(ctx: CanvasRenderingContext2D): void {
     for (let y = 0; y < ghost.height; y++) for (let x = 0; x < ghost.width; x++) if (ghost.get(x, y) !== grid.value.get(x, y) && ghost.get(x, y)) ctx.fillRect(panX + x * zoom, panY + y * zoom, zoom, zoom);
     return;
   }
-  const cells = editor.tool === "pen" || editor.tool === "eraser" ? getBrushCells(hover.value, editor.penSize) : [hover.value];
+  const cells = editor.tool === "pen" || editor.tool === "eraser" || editor.tool === "dither" ? getBrushCells(hover.value, editor.penSize) : [hover.value];
   for (const c of cells) for (const q of painter.resolve(c)) ctx.fillRect(panX + q.x * zoom, panY + q.y * zoom, zoom, zoom);
 }
 
@@ -200,6 +200,7 @@ function buildOptions(e: PointerEvent): StrokeOptions {
     clipOverwrite: editor.clipOverwrite,
     stampSpacing: editor.stampSpacing,
     randomOrient: editor.randomOrient,
+    dither: editor.ditherPattern,
     symmetry: editor.symmetry,
     wrap: editor.tileMode,
   };
@@ -331,7 +332,7 @@ onBeforeUnmount(() => {
   cancelAnimationFrame(frame);
 });
 
-watch(() => [editor.revision, editor.zoom, editor.panX, editor.panY, editor.showGrid, editor.symmetry, editor.tileMode, editor.selection, editor.primary, editor.secondary, editor.tool, editor.penSize, hover.value, grid.value], scheduleDraw, { deep: false });
+watch(() => [editor.revision, editor.zoom, editor.panX, editor.panY, editor.showGrid, editor.symmetry, editor.tileMode, editor.selection, editor.primary, editor.secondary, editor.tool, editor.penSize, editor.ditherPattern, hover.value, grid.value], scheduleDraw, { deep: false });
 watch(() => editor.fitTick, fitView);
 // only the tile-mode toggle re-fits the view; other operations keep zoom and pan
 watch(() => editor.tileMode, fitView);

@@ -5,6 +5,7 @@ import { History } from "@/Core/History";
 import { LIMITS, decodePattern, encodePattern, tryDecodePattern } from "@/Core/PatternCodec";
 import { Clip, clearRect, extractClip, flipClip, flipGrid, invertGrid, makeRect, rotateClip, rotateGrid, shiftGrid, stampClip } from "@/Core/Transforms";
 import { isModeAvailable, SYMMETRY_MODES, type SymmetryMode } from "@/Core/Symmetry";
+import { DITHER_PRESETS, cloneDitherPattern, parseDitherPattern, type DitherPattern } from "@/Core/Dither";
 import type { StrokeTool } from "@/Core/Stroke";
 
 /** All tools selectable in the toolbar. */
@@ -39,11 +40,36 @@ export const editor = reactive({
   clipOverwrite: false,
   stampSpacing: 1,
   randomOrient: false,
+  /** Mask painted by the dither tool (persisted). */
+  ditherPattern: loadDitherPattern(),
   /** Increments whenever grid content changes so watchers/computed re-run. */
   revision: 0,
   canUndo: false,
   canRedo: false,
 });
+
+const DITHER_KEY = "dither-pattern";
+
+/** Reads the saved dither pattern, falling back to a checkerboard. */
+function loadDitherPattern(): DitherPattern {
+  try {
+    const parsed = parseDitherPattern(JSON.parse(localStorage.getItem(DITHER_KEY) ?? "null"));
+    if (parsed) return parsed;
+  } catch {
+    // unreadable storage: use the default
+  }
+  return cloneDitherPattern(DITHER_PRESETS.checker);
+}
+
+/** Replaces the dither pattern and persists it. */
+export function setDitherPattern(pattern: DitherPattern): void {
+  editor.ditherPattern = pattern;
+  try {
+    localStorage.setItem(DITHER_KEY, JSON.stringify(pattern));
+  } catch {
+    // storage unavailable: keep the in-memory pattern only
+  }
+}
 
 /** Current grid (replaced on resize / rotate; mutated in place while drawing). */
 export const grid = shallowRef<Grid>(createDefaultGrid());

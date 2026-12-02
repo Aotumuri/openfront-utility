@@ -14,6 +14,7 @@ const TOOL_ACTIONS: Record<string, ToolId> = {
   "tool.star": "star",
   "tool.fill": "fill",
   "tool.shade": "shade",
+  "tool.dither": "dither",
   "tool.stamp": "stamp",
   "tool.select": "select",
   "tool.pan": "pan",
