@@ -246,38 +246,50 @@
     "mapCredit": "Preview map terrain from"
   },
   "actions": {
-    "tool.pen": "Pen",
-    "tool.eraser": "Eraser",
-    "tool.line": "Line",
-    "tool.rect": "Rectangle",
-    "tool.ellipse": "Ellipse",
-    "tool.circle": "Circle",
-    "tool.star": "Star",
-    "tool.fill": "Fill",
-    "tool.shade": "Shade",
-    "tool.dither": "Dither",
-    "tool.stamp": "Stamp",
-    "tool.select": "Select",
-    "tool.pan": "Move view",
-    "edit.undo": "Undo",
-    "edit.redo": "Redo",
-    "edit.copy": "Copy",
-    "edit.cut": "Cut",
-    "edit.paste": "Paste (stamp)",
-    "edit.delete": "Delete selection",
-    "edit.cancel": "Cancel / deselect",
-    "transform.rotateCw": "Rotate 90°",
-    "transform.flipH": "Flip horizontally",
-    "transform.flipV": "Flip vertically",
-    "transform.invert": "Invert",
-    "symmetry.cycle": "Cycle symmetry",
-    "symmetry.off": "Symmetry off",
-    "view.tile": "Tile mode",
-    "view.grid": "Toggle grid",
-    "view.zoomIn": "Zoom in",
-    "view.zoomOut": "Zoom out",
-    "view.reset": "Fit view",
-    "ui.help": "Shortcut help"
+    "tool": {
+      "pen": "Pen",
+      "eraser": "Eraser",
+      "line": "Line",
+      "rect": "Rectangle",
+      "ellipse": "Ellipse",
+      "circle": "Circle",
+      "star": "Star",
+      "fill": "Fill",
+      "shade": "Shade",
+      "dither": "Dither",
+      "stamp": "Stamp",
+      "select": "Select",
+      "pan": "Move view"
+    },
+    "edit": {
+      "undo": "Undo",
+      "redo": "Redo",
+      "copy": "Copy",
+      "cut": "Cut",
+      "paste": "Paste (stamp)",
+      "delete": "Delete selection",
+      "cancel": "Cancel / deselect"
+    },
+    "transform": {
+      "rotateCw": "Rotate 90°",
+      "flipH": "Flip horizontally",
+      "flipV": "Flip vertically",
+      "invert": "Invert"
+    },
+    "symmetry": {
+      "cycle": "Cycle symmetry",
+      "off": "Symmetry off"
+    },
+    "view": {
+      "tile": "Tile mode",
+      "grid": "Toggle grid",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "reset": "Fit view"
+    },
+    "ui": {
+      "help": "Shortcut help"
+    }
   },
   "projects": {
     "saveNew": "Save as new project",
