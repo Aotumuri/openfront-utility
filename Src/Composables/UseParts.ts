@@ -2,7 +2,7 @@
 import { ref, watch } from "vue";
 import { createPart, parseParts, partToClip, type Part } from "@/Core/PartLibrary";
 import { applyChange, clipboard, editor, grid, useClipAsBrush } from "./UseEditor";
-import { extractClip } from "@/Core/Transforms";
+import { extractClip, type Clip } from "@/Core/Transforms";
 import { fillWithTiles, type TileLayout } from "@/Core/TileFill";
 
 const STORAGE_KEY = "parts-shelf";
@@ -48,10 +48,23 @@ function nextId(): string {
  */
 export function registerPart(name?: string): Part | null {
   const clip = editor.selection ? extractClip(grid.value, editor.selection) : clipboard.value;
-  if (!clip) return null;
+  return clip ? addPart(clip, name) : null;
+}
+
+/** Adds a clip to the shelf as a new part and returns it. */
+export function addPart(clip: Clip, name?: string): Part {
   const part = createPart(nextId(), name?.trim() || `#${parts.value.length + 1}`, clip);
   parts.value.push(part);
   return part;
+}
+
+/** Replaces the cells (and size) of an existing part, keeping its id and shelf position. */
+export function updatePartCells(id: string, clip: Clip, name?: string): Part | null {
+  const index = parts.value.findIndex((p) => p.id === id);
+  if (index < 0) return null;
+  const next = createPart(id, name?.trim() || parts.value[index].name, clip);
+  parts.value[index] = next;
+  return next;
 }
 
 /** Uses a part as the stamp brush. */

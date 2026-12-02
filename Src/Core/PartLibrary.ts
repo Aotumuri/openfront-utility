@@ -1,4 +1,5 @@
 // Responsibility: reusable small pattern parts (named clips) with serialization and brush orientation helpers.
+import { Grid } from "./Grid";
 import { Clip, flipClip, rotateClip } from "./Transforms";
 
 /** A named, persistable clip kept on the parts shelf. */
@@ -26,6 +27,20 @@ export function partToClip(part: Part): Clip {
     part.height,
     Array.from(part.bits, (c) => (c === "1" ? 1 : 0)),
   );
+}
+
+/** Builds an editable grid holding the cells of a part. */
+export function partToGrid(part: Part): Grid {
+  return new Grid(
+    part.width,
+    part.height,
+    Array.from(part.bits, (c) => (c === "1" ? 1 : 0)),
+  );
+}
+
+/** Converts a whole grid into a clip (every cell, no cropping). */
+export function gridToClip(grid: Grid): Clip {
+  return new Clip(grid.width, grid.height, Array.from(grid.cells));
 }
 
 /** Returns true when `value` has the shape of a valid stored part. */

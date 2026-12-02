@@ -2,7 +2,10 @@
   <div class="parts">
     <section>
       <h3>{{ t("parts.title") }}</h3>
-      <button class="btn" :disabled="!editor.selection && !clipboard" @click="register"><Plus :size="14" /> {{ t("parts.register") }}</button>
+      <div class="row buttons">
+        <button class="btn" :disabled="editor.partMode" @click="startNewPart()"><FilePlus2 :size="14" /> {{ t("partEdit.new") }}</button>
+        <button class="btn" :disabled="editor.partMode || (!editor.selection && !clipboard)" @click="register"><Plus :size="14" /> {{ t("parts.register") }}</button>
+      </div>
       <p v-if="!parts.length" class="hint">{{ t("parts.empty") }}</p>
       <ul class="shelf">
         <li v-for="part in parts" :key="part.id" :class="{ active: part.id === activePartId }">
@@ -12,6 +15,7 @@
           <input class="name" :value="part.name" :aria-label="t('parts.rename')" @change="renamePart(part.id, ($event.target as HTMLInputElement).value)" />
           <button class="btn icon" :class="{ on: part.id === secondPartId }" :title="t('parts.setB')" @click="toggleSecondPart(part.id)">B</button>
           <span class="dim">{{ part.width }}×{{ part.height }}</span>
+          <button class="btn icon" :disabled="editor.partMode" :title="t('partEdit.edit')" @click="editPart(part.id)"><Pencil :size="14" /></button>
           <button class="btn icon" :title="t('parts.delete')" @click="removePart(part.id)"><Trash2 :size="14" /></button>
         </li>
       </ul>
@@ -48,11 +52,12 @@ export default { name: "PartsPanel" };
 
 <script setup lang="ts">
 // Responsibility: side panel for the parts shelf and the stamp brush options.
-import { FlipHorizontal2, Grid3x3, Plus, RotateCw, Trash2 } from "lucide-vue-next";
+import { FilePlus2, FlipHorizontal2, Grid3x3, Pencil, Plus, RotateCw, Trash2 } from "lucide-vue-next";
 import { useI18n } from "vue-i18n";
 import PartThumb from "./PartThumb.vue";
 import { activePartId, fillCanvasWithParts, parts, registerPart, removePart, renamePart, secondPartId, tileLayout, toggleSecondPart, usePart } from "@/Composables/UseParts";
 import { clipboard, editor, flipClipboard, rotateClipboard } from "@/Composables/UseEditor";
+import { editPart, startNewPart } from "@/Composables/UsePartEditor";
 import { showToast } from "@/Composables/UseToast";
 
 const { t } = useI18n();
@@ -93,7 +98,7 @@ section {
 }
 .shelf li {
   display: grid;
-  grid-template-columns: 60px 1fr auto auto auto;
+  grid-template-columns: 60px 1fr auto auto auto auto;
   align-items: center;
   gap: 8px;
   padding: 4px;

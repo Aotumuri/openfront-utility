@@ -6,6 +6,7 @@ import { LIMITS, decodePattern, encodePattern, tryDecodePattern } from "@/Core/P
 import { Clip, clearRect, extractClip, flipClip, flipGrid, invertGrid, makeRect, rotateClip, rotateGrid, shiftGrid, stampClip } from "@/Core/Transforms";
 import { isModeAvailable, SYMMETRY_MODES, type SymmetryMode } from "@/Core/Symmetry";
 import { DITHER_PRESETS, cloneDitherPattern, parseDitherPattern, type DitherPattern } from "@/Core/Dither";
+import { MAX_PART_EDGE } from "@/Core/PartLibrary";
 import type { StrokeTool } from "@/Core/Stroke";
 
 /** All tools selectable in the toolbar. */
@@ -46,6 +47,8 @@ export const editor = reactive({
   revision: 0,
   canUndo: false,
   canRedo: false,
+  /** True while a part (not a pattern) is being edited; pattern-only features are unavailable. */
+  partMode: false,
 });
 
 const DITHER_KEY = "dither-pattern";
@@ -75,7 +78,7 @@ export function setDitherPattern(pattern: DitherPattern): void {
 export const grid = shallowRef<Grid>(createDefaultGrid());
 /** Copied/selected cells used by the stamp tool and paste. */
 export const clipboard = shallowRef<Clip | null>(null);
-const history = new History();
+let history = new History();
 
 function createDefaultGrid(): Grid {
   return new Grid(66, 10);
@@ -130,10 +133,48 @@ export function redo(): void {
   }
 }
 
-/** Resizes the grid, clamped to the format limits. */
+/** Everything a part-editing session replaces and later gives back. */
+export interface EditorSession {
+  grid: Grid;
+  history: History;
+  clipboard: Clip | null;
+  scale: number;
+  selection: Rect | null;
+}
+
+/** Captures the current document state so another document can be edited meanwhile. */
+export function captureSession(): EditorSession {
+  return { grid: grid.value, history: history, clipboard: clipboard.value, scale: editor.scale, selection: editor.selection };
+}
+
+/** Puts a captured document state back, including its undo history. */
+export function restoreSession(session: EditorSession): void {
+  grid.value = session.grid;
+  history = session.history;
+  clipboard.value = session.clipboard;
+  editor.scale = session.scale;
+  editor.selection = session.selection;
+  touch();
+}
+
+/** Starts a fresh document (own undo history) holding `next`. */
+export function startDocument(next: Grid): void {
+  history = new History();
+  grid.value = next;
+  editor.selection = null;
+  touch();
+}
+
+/** Largest canvas edges allowed in the current mode (parts may be larger than a pattern's height limit). */
+export function getSizeLimits(): { maxWidth: number; maxHeight: number } {
+  return editor.partMode ? { maxWidth: MAX_PART_EDGE, maxHeight: MAX_PART_EDGE } : { maxWidth: LIMITS.maxWidth, maxHeight: LIMITS.maxHeight };
+}
+
+/** Resizes the grid, clamped to the limits of the current mode. */
 export function resizeGrid(width: number, height: number): void {
-  const w = Math.min(LIMITS.maxWidth, Math.max(LIMITS.minSize, Math.round(width) || LIMITS.minSize));
-  const h = Math.min(LIMITS.maxHeight, Math.max(LIMITS.minSize, Math.round(height) || LIMITS.minSize));
+  const limits = getSizeLimits();
+  const w = Math.min(limits.maxWidth, Math.max(LIMITS.minSize, Math.round(width) || LIMITS.minSize));
+  const h = Math.min(limits.maxHeight, Math.max(LIMITS.minSize, Math.round(height) || LIMITS.minSize));
   if (w === grid.value.width && h === grid.value.height) return;
   replaceGrid(grid.value.resized(w, h));
 }
@@ -146,7 +187,8 @@ export function clearGrid(): void {
 /** Rotates the whole grid 90 degrees (if the result stays within limits). */
 export function rotateAll(clockwise = true): void {
   const rotated = rotateGrid(grid.value, clockwise);
-  if (rotated.width <= LIMITS.maxWidth && rotated.height <= LIMITS.maxHeight) replaceGrid(rotated);
+  const limits = getSizeLimits();
+  if (rotated.width <= limits.maxWidth && rotated.height <= limits.maxHeight) replaceGrid(rotated);
 }
 
 /** Flips the grid or the active selection. */
@@ -239,6 +281,7 @@ export function cycleSymmetry(): void {
 /** Current pattern as an OpenFront Base64 string. */
 export const code = computed(() => {
   void editor.revision;
+  if (editor.partMode) return "";
   return encodePattern(grid.value, editor.scale);
 });
 
@@ -294,6 +337,7 @@ export function startHashSync(): void {
   let timer: number | undefined;
   watch([code, () => editor.primary, () => editor.secondary], () => {
     window.clearTimeout(timer);
+    if (editor.partMode) return;
     timer = window.setTimeout(() => replaceUrl(buildShareLink().slice(location.origin.length)), 250);
   });
 }

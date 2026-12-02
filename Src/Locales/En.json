@@ -104,6 +104,19 @@
     "fit": "Fit view",
     "shiftHint": "Arrow keys shift the whole pattern (wrapping) or the selection."
   },
+  "partEdit": {
+    "title": "Part editing",
+    "new": "New part",
+    "edit": "Edit part",
+    "editing": "Editing part",
+    "creating": "New part",
+    "namePlaceholder": "Part name",
+    "save": "Save and return",
+    "saveNew": "Save as new part",
+    "cancel": "Discard and return",
+    "saved": "Part saved.",
+    "empty": "Draw something first."
+  },
   "parts": {
     "title": "Parts shelf",
     "register": "Register selection as part",

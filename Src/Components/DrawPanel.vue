@@ -41,8 +41,8 @@
     <section>
       <h3>{{ t("canvas.title") }}</h3>
       <div class="row">
-        <label>{{ t("canvas.width") }} <input type="number" :min="LIMITS.minSize" :max="LIMITS.maxWidth" :value="grid.width" @change="resizeGrid(Number(($event.target as HTMLInputElement).value), grid.height)" /></label>
-        <label>{{ t("canvas.height") }} <input type="number" :min="LIMITS.minSize" :max="LIMITS.maxHeight" :value="grid.height" @change="resizeGrid(grid.width, Number(($event.target as HTMLInputElement).value))" /></label>
+        <label>{{ t("canvas.width") }} <input type="number" :min="LIMITS.minSize" :max="getSizeLimits().maxWidth" :value="grid.width" @change="resizeGrid(Number(($event.target as HTMLInputElement).value), grid.height)" /></label>
+        <label>{{ t("canvas.height") }} <input type="number" :min="LIMITS.minSize" :max="getSizeLimits().maxHeight" :value="grid.height" @change="resizeGrid(grid.width, Number(($event.target as HTMLInputElement).value))" /></label>
         <label
           >{{ t("canvas.scale") }}
           <select v-model.number="editor.scale">
@@ -87,7 +87,7 @@ import { ClipboardPaste, Contrast, Copy, Eraser, FlipHorizontal2, FlipVertical2,
 import { isModeAvailable, SYMMETRY_MODES, type SymmetryMode } from "@/Core/Symmetry";
 import { LIMITS } from "@/Core/PatternCodec";
 import { hasRelevantSetting, isSettingRelevant, SIZE_SETTINGS, type ToolSetting } from "@/Core/ToolSettings";
-import { clearGrid, clipboard, code, editor, flip, flipClipboard, grid, invert, resizeGrid, rotateSelectionOrAll } from "@/Composables/UseEditor";
+import { clearGrid, clipboard, code, editor, flip, flipClipboard, getSizeLimits, grid, invert, resizeGrid, rotateSelectionOrAll } from "@/Composables/UseEditor";
 import { runAction } from "@/Composables/UseActions";
 import PatternThumb from "./PatternThumb.vue";
 import ColorPanel from "./ColorPanel.vue";
