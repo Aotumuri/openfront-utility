@@ -31,6 +31,8 @@ import { clipboard, editor, grid, recordStroke, touch } from "@/Composables/UseE
 const { t } = useI18n();
 const stageEl = ref<HTMLElement>();
 const canvasEl = ref<HTMLCanvasElement>();
+const OWN_FILL = "rgba(80,200,255,0.5)";
+const COPY_FILL = "rgba(255,170,60,0.32)";
 const hover = ref<Point | null>(null);
 const spaceHeld = ref(false);
 const pixelCount = computed(() => {
@@ -162,14 +164,30 @@ function drawHover(ctx: CanvasRenderingContext2D): void {
   ctx.lineWidth = 1;
   if (editor.tool === "stamp" && clipboard.value) {
     const clip = clipboard.value;
-    ctx.fillStyle = "rgba(80,200,255,0.55)";
     const ghost = grid.value.clone();
     paintClip(new Painter(ghost, { symmetry: editor.symmetry, wrap: editor.tileMode }), clip, hover.value, true);
-    for (let y = 0; y < ghost.height; y++) for (let x = 0; x < ghost.width; x++) if (ghost.get(x, y) !== grid.value.get(x, y) && ghost.get(x, y)) ctx.fillRect(panX + x * zoom, panY + y * zoom, zoom, zoom);
+    // the footprint under the cursor is drawn strongly, mirrored / wrapped copies lightly
+    const own = grid.value.clone();
+    paintClip(new Painter(own, { symmetry: "none", wrap: false }), clip, hover.value, true);
+    for (let y = 0; y < ghost.height; y++) {
+      for (let x = 0; x < ghost.width; x++) {
+        if (ghost.get(x, y) === grid.value.get(x, y) || !ghost.get(x, y)) continue;
+        ctx.fillStyle = own.get(x, y) !== grid.value.get(x, y) ? OWN_FILL : COPY_FILL;
+        ctx.fillRect(panX + x * zoom, panY + y * zoom, zoom, zoom);
+      }
+    }
     return;
   }
   const cells = editor.tool === "pen" || editor.tool === "eraser" || editor.tool === "dither" ? getBrushCells(hover.value, editor.penSize) : [hover.value];
-  for (const c of cells) for (const q of painter.resolve(c)) ctx.fillRect(panX + q.x * zoom, panY + q.y * zoom, zoom, zoom);
+  for (const c of cells) {
+    const { own, copies } = painter.splitTargets(c);
+    ctx.fillStyle = COPY_FILL;
+    for (const q of copies) ctx.fillRect(panX + q.x * zoom, panY + q.y * zoom, zoom, zoom);
+    if (own) {
+      ctx.fillStyle = OWN_FILL;
+      ctx.fillRect(panX + own.x * zoom, panY + own.y * zoom, zoom, zoom);
+    }
+  }
 }
 
 function drawSelection(ctx: CanvasRenderingContext2D): void {

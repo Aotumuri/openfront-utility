@@ -25,6 +25,17 @@ export class Painter {
     return expandSymmetry(this.settings.symmetry, base, width, height).filter((q) => this.grid.isInside(q.x, q.y));
   }
 
+  /**
+   * Splits the cells painting `p` would touch into the cell under the cursor and its mirrored / wrapped copies.
+   * @returns `own` is the cell at `p` itself (after wrapping) or null when it falls outside the grid; `copies` are the rest.
+   */
+  splitTargets(p: Point): { own: Point | null; copies: Point[] } {
+    const base = this.settings.wrap ? wrapPoint(p, this.grid.width, this.grid.height) : p;
+    const all = this.resolve(p);
+    const isOwn = (q: Point) => q.x === base.x && q.y === base.y;
+    return { own: all.find(isOwn) ?? null, copies: all.filter((q) => !isOwn(q)) };
+  }
+
   /** Paints one cell (and its symmetric copies). */
   paint(p: Point, value: boolean): void {
     for (const q of this.resolve(p)) this.grid.set(q.x, q.y, value);
