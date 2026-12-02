@@ -65,6 +65,8 @@ The Draw tab shows only the settings the active tool reads (e.g. pixel-perfect f
 
 `UseParts` keeps named `Part`s (a `Clip` serialized as a 0/1 string by `PartLibrary`) in `localStorage` (`parts-shelf`). Using a part sets it as the clipboard brush and activates the stamp tool. The stamp honours symmetry and tile mode through `Painter`, and `StrokeSession` adds drag spacing (`stampSpacing`) and per-placement random rotation/mirror (`randomOrient`, via `orientClip`). `fillCanvasWithParts` fills the whole canvas through `TileFill` (`repeat`, alternately `mirror`ed, or an A/B `checker` using the part marked B) as one undo step.
 
+Pressing "Place on canvas" on a shelf part arms the stamp tool; `StampHintBar` over the canvas explains how to place it (click / drag), offers rotate, mirror and done, and Esc (`edit.cancel`) calls `stopPlacing`. An empty shelf shows a three-step guide.
+
 ### Part editing mode
 
 `UsePartEditor` swaps the editor document for a part: `captureSession` stashes the pattern grid, undo history, clipboard and scale, `startDocument` loads the part (or an empty canvas) with a fresh history, and `editor.partMode` hides the pattern-only tabs, disables the share-code and URL sync, and raises the height limit to the part limit. `finishPartEdit` writes the canvas back to the shared shelf (updating the part in place, or adding a new one) and `restoreSession` brings the pattern back untouched. Parts live in the shelf, not in a project, so they are available from every project. Patterns already stamped with a part are not changed by later edits to it.

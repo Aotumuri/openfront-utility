@@ -65,6 +65,8 @@ Drawタブには選択中のツールが参照する設定だけを表示しま�
 
 `UseParts` は名前付きの `Part`（`PartLibrary` が `Clip` を 0/1 文字列にシリアライズ）を `localStorage`（`parts-shelf`）に保存します。パーツを使うとクリップボードブラシに設定されスタンプツールが有効になります。スタンプは `Painter` 経由で対称モード・タイルモードに従い、`StrokeSession` がドラッグ間隔（`stampSpacing`）と貼付ごとのランダム回転/反転（`randomOrient`、`orientClip`）を担当します。 `fillCanvasWithParts` は `TileFill` でキャンバス全体を敷き詰め（`repeat`・1つおきの `mirror`・Bに指定したパーツとの A/B `checker`）、Undo 1回分として記録します。
 
+パーツの「キャンバスに配置」でスタンプツールが有効になり、キャンバス上の `StampHintBar` が置き方（クリック/ドラッグ）を案内し、回転・反転・終了を提供します。Esc（`edit.cancel`）は `stopPlacing` を呼びます。棚が空のときは3ステップの案内を表示します。
+
 ### パーツ編集モード
 
 `UsePartEditor` はエディタのドキュメントをパーツに差し替えます。`captureSession` が柄のグリッド・Undo 履歴・クリップボード・スケールを退避し、`startDocument` がパーツ（または空のキャンバス）を新しい履歴で読み込みます。`editor.partMode` の間は柄専用タブを隠し、共有コードと URL 同期を止め、高さの上限をパーツの上限に引き上げます。`finishPartEdit` はキャンバスを共有のパーツ棚へ書き戻し（既存パーツの上書き、または新規追加）、`restoreSession` が柄をそのまま戻します。パーツはプロジェクトではなく棚に属するため、どのプロジェクトからも使えます。すでにパーツでスタンプした柄は、後でパーツを編集しても変わりません。
