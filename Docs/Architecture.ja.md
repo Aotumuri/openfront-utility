@@ -42,6 +42,7 @@ flowchart TD
     Keymap
     Cosmetics
     ImageConversion
+    ToolSettings
   end
   UI --> State --> Core
   Stroke --> Painter --> Symmetry
@@ -54,6 +55,8 @@ flowchart TD
 ## 描画パイプライン
 
 すべてのツールは `Painter` 経由でセルを書き込み、タイル折返しと対称展開を一箇所で適用します。1回の操作は `StrokeSession` で、押下時にグリッドをスナップショットし、移動のたびにツール結果を再描画（別オーバーレイ不要のライブプレビュー）、離した時に1回分のUndoを記録します。
+
+Drawタブには選択中のツールが参照する設定だけを表示します（例: ペンのピクセルパーフェクト、矩形・楕円・円の塗りつぶし、スタンプ・選択の上書き、ペン・消しゴム・直線のブラシサイズ）。ツールと設定の対応は `Core/ToolSettings.ts` にまとめ、`StrokeSession` と整合するようユニットテストしています。
 
 ### パーツ棚とスタンプ
 
