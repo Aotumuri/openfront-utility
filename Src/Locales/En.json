@@ -162,7 +162,14 @@
     "secondary": "Secondary",
     "swap": "Swap colours",
     "search": "Search presets…",
-    "presetsHint": "{n} presets"
+    "presetsHint": "{n} presets",
+    "savePair": "Favorite pair",
+    "addPrimary": "Add primary",
+    "addSecondary": "Add secondary",
+    "addColorHint": "Add to my palette",
+    "favorites": "Favorite pairs",
+    "custom": "My palette",
+    "customHint": "Click = primary, Shift-click = secondary."
   },
   "preview": {
     "tile": "Tiles",

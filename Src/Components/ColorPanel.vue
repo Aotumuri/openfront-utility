@@ -6,6 +6,30 @@
       <button class="btn" :title="t('colors.swap')" @click="swap"><ArrowLeftRight :size="14" /></button>
       <label>{{ t("colors.secondary") }}<input v-model="editor.secondary" type="color" /></label>
     </div>
+    <div class="row">
+      <button class="btn" @click="saveCurrentPair()"><Star :size="14" /> {{ t("colors.savePair") }}</button>
+      <button class="btn" :title="t('colors.addColorHint')" @click="saveColor(editor.primary)"><Plus :size="14" /> {{ t("colors.addPrimary") }}</button>
+      <button class="btn" :title="t('colors.addColorHint')" @click="saveColor(editor.secondary)"><Plus :size="14" /> {{ t("colors.addSecondary") }}</button>
+    </div>
+    <template v-if="favoritePairs.length">
+      <p class="hint">{{ t("colors.favorites") }}</p>
+      <div class="presets mine">
+        <span v-for="(p, i) in favoritePairs" :key="p.primary + p.secondary" class="chipwrap">
+          <button class="swatch" :title="p.primary + ' / ' + p.secondary" :style="{ background: `linear-gradient(135deg, ${p.primary} 50%, ${p.secondary} 50%)` }" @click="applyPair(p)" />
+          <button class="x" :title="t('common.delete')" @click="removePair(i)"><X :size="10" /></button>
+        </span>
+      </div>
+    </template>
+    <template v-if="paletteColors.length">
+      <p class="hint">{{ t("colors.custom") }}</p>
+      <div class="presets mine">
+        <span v-for="c in paletteColors" :key="c" class="chipwrap">
+          <button class="swatch" :title="c" :style="{ background: c }" @click="applyColor(c, $event.shiftKey || $event.altKey ? 'secondary' : 'primary')" />
+          <button class="x" :title="t('common.delete')" @click="removeColor(c)"><X :size="10" /></button>
+        </span>
+      </div>
+      <p class="hint">{{ t("colors.customHint") }}</p>
+    </template>
     <input v-model="query" class="search" type="search" :placeholder="t('colors.search')" />
     <div class="presets">
       <button v-for="p in shown" :key="p.name" class="swatch" :title="p.name" :style="{ background: `linear-gradient(135deg, ${p.primaryColor} 50%, ${p.secondaryColor} 50%)` }" @click="apply(p)" />
@@ -22,9 +46,10 @@ export default { name: "ColorPanel" };
 // Responsibility: primary/secondary colour pickers and the colour-preset swatch list.
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
-import { ArrowLeftRight } from "lucide-vue-next";
+import { ArrowLeftRight, Plus, Star, X } from "lucide-vue-next";
 import presetData from "@/Data/ColorPresets.json";
 import { editor } from "@/Composables/UseEditor";
+import { applyColor, applyPair, favoritePairs, paletteColors, removeColor, removePair, saveColor, saveCurrentPair } from "@/Composables/UseColorFavorites";
 
 interface Preset {
   name: string;
@@ -47,6 +72,40 @@ function swap(): void {
 </script>
 
 <style scoped>
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mine {
+  max-height: none;
+}
+.chipwrap {
+  position: relative;
+  display: block;
+}
+.chipwrap .swatch {
+  width: 100%;
+}
+.x {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: none;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+.chipwrap:hover .x {
+  display: flex;
+}
 .colors {
   display: flex;
   flex-direction: column;

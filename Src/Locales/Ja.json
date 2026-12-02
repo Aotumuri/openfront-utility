@@ -162,7 +162,14 @@
     "secondary": "サブ",
     "swap": "色を入れ替え",
     "search": "プリセット検索…",
-    "presetsHint": "{n} 件のプリセット"
+    "presetsHint": "{n} 件のプリセット",
+    "savePair": "ペアをお気に入り",
+    "addPrimary": "主色を追加",
+    "addSecondary": "副色を追加",
+    "addColorHint": "マイパレットに追加",
+    "favorites": "お気に入りのペア",
+    "custom": "マイパレット",
+    "customHint": "クリックで主色、Shift+クリックで副色。"
   },
   "preview": {
     "tile": "タイル",
