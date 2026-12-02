@@ -32,6 +32,7 @@
     <ShortcutDialog />
     <MigrationDialog />
     <AboutDialog />
+    <OverwriteDialog />
   </div>
 </template>
 
@@ -56,7 +57,9 @@ import ShortcutDialog from "./Components/ShortcutDialog.vue";
 import MigrationDialog from "./Components/MigrationDialog.vue";
 import AboutDialog from "./Components/AboutDialog.vue";
 import UpdateBanner from "./Components/UpdateBanner.vue";
-import { editor, loadFromHash, startHashSync } from "./Composables/UseEditor";
+import OverwriteDialog from "./Components/OverwriteDialog.vue";
+import { buildShareLink, editor, isLoadableHash, loadFromHash, startHashSync } from "./Composables/UseEditor";
+import { overwriteGuard } from "./Composables/UseProjects";
 import { readRememberedTool, rememberTool, settings } from "./Composables/UseSettings";
 import { restoreCatalog } from "./Composables/UseCatalog";
 import { toastMessage } from "./Composables/UseToast";
@@ -85,6 +88,16 @@ onMounted(() => {
   loadFromHash(location.hash);
   startHashSync();
   restoreCatalog();
-  window.addEventListener("hashchange", () => loadFromHash(location.hash));
+  window.addEventListener("hashchange", onHashChange);
 });
+
+/** Loads a pattern from an edited URL hash, confirming first and restoring the URL if the user declines. */
+function onHashChange(): void {
+  const hash = location.hash;
+  if (!isLoadableHash(hash)) return;
+  overwriteGuard.request(
+    () => loadFromHash(hash),
+    () => window.history.replaceState(null, "", buildShareLink().slice(location.origin.length)),
+  );
+}
 </script>

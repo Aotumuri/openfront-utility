@@ -1,7 +1,8 @@
 // Responsibility: reactive store of saved projects (named patterns with version snapshots) persisted to localStorage.
 import { ref, watch } from "vue";
-import { addVersion, createProject, createVersion, deleteVersion, getLatestVersion, mergeProjects, parseProjects, renameProject, renameVersion, serializeProjects, type Project, type Version } from "@/Core/ProjectLibrary";
-import { code, editor, loadCode } from "./UseEditor";
+import { addVersion, createProject, createVersion, deleteVersion, getLatestVersion, isSnapshotSaved, mergeProjects, parseProjects, renameProject, renameVersion, serializeProjects, type Project, type Version } from "@/Core/ProjectLibrary";
+import { code, editor, grid, loadCode } from "./UseEditor";
+import { createOverwriteGuard } from "./UseOverwriteGuard";
 
 const STORAGE_KEY = "projects";
 
@@ -74,10 +75,14 @@ export function saveVersion(projectId: string, name?: string): Version | null {
   return version;
 }
 
-/** Returns true when the current pattern and colours match no saved version. */
+/** Returns true when the canvas has drawn cells and the current pattern and colours match no saved version. */
 export function hasUnsavedChanges(): boolean {
-  return !projects.value.some((p) => p.versions.some((v) => v.code === code.value && v.primary === editor.primary && v.secondary === editor.secondary));
+  if (grid.value.countSet() === 0) return false;
+  return !isSnapshotSaved(projects.value, code.value, editor.primary, editor.secondary);
 }
+
+/** Shared confirmation for every action that replaces the current pattern (gallery, code import, URL, restore). */
+export const overwriteGuard = createOverwriteGuard(hasUnsavedChanges);
 
 /**
  * Loads a saved version into the editor and opens its project.
