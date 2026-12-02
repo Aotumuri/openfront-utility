@@ -54,6 +54,8 @@ flowchart TD
 
 ## 描画パイプライン
 
+`dither` ツールはペンと同様に描きますが、`Painter.paintDithered` を通し、ユーザー定義の `DitherPattern`（`Core/Dither.ts`、`DitherEditor.vue` で編集、`localStorage` の `dither-pattern` に保存）がオンのセルだけを、対称・折返し適用後のキャンバス座標で判定して描きます。
+
 すべてのツールは `Painter` 経由でセルを書き込み、タイル折返しと対称展開を一箇所で適用します。1回の操作は `StrokeSession` で、押下時にグリッドをスナップショットし、移動のたびにツール結果を再描画（別オーバーレイ不要のライブプレビュー）、離した時に1回分のUndoを記録します。
 
 Drawタブには選択中のツールが参照する設定だけを表示します（例: ペンのピクセルパーフェクト、矩形・楕円・円の塗りつぶし、スタンプ・選択の上書き、ペン・消しゴム・直線のブラシサイズ）。ツールと設定の対応は `Core/ToolSettings.ts` にまとめ、`StrokeSession` と整合するようユニットテストしています。
