@@ -37,6 +37,7 @@
     "star": "星",
     "fill": "塗り",
     "shade": "網掛け",
+    "dither": "ディザ",
     "stamp": "スタンプ",
     "select": "選択",
     "pan": "移動",
@@ -44,6 +45,22 @@
     "penSize": "ペンサイズ",
     "circleSize": "円の半径",
     "starSize": "星の半径"
+  },
+  "dither": {
+    "title": "ディザブラシ",
+    "width": "幅",
+    "height": "高さ",
+    "invert": "パターン反転",
+    "hint": "マスをクリックしてパターンを作ります。ブラシはパターンがオンの場所だけを描き、キャンバス座標に揃うので線が重なってもきれいに繋がります。",
+    "preset": {
+      "checker": "市松",
+      "quarter": "25%",
+      "threeQuarter": "75%",
+      "hLines": "横線",
+      "vLines": "縦線",
+      "diagonal": "斜線",
+      "bayer4": "まばら"
+    }
   },
   "edit": {
     "undo": "戻す",
@@ -238,6 +255,7 @@
     "tool.star": "星",
     "tool.fill": "塗りつぶし",
     "tool.shade": "網掛け",
+    "tool.dither": "ディザ",
     "tool.stamp": "スタンプ",
     "tool.select": "選択",
     "tool.pan": "移動",

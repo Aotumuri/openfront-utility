@@ -37,6 +37,7 @@
     "star": "Star",
     "fill": "Fill",
     "shade": "Shade",
+    "dither": "Dither",
     "stamp": "Stamp",
     "select": "Select",
     "pan": "Move",
@@ -44,6 +45,22 @@
     "penSize": "Pen size",
     "circleSize": "Circle radius",
     "starSize": "Star radius"
+  },
+  "dither": {
+    "title": "Dither brush",
+    "width": "Width",
+    "height": "Height",
+    "invert": "Invert pattern",
+    "hint": "Click cells to design the pattern. The brush paints only where the pattern is on, aligned to the canvas, so strokes line up.",
+    "preset": {
+      "checker": "Checker",
+      "quarter": "25%",
+      "threeQuarter": "75%",
+      "hLines": "H-lines",
+      "vLines": "V-lines",
+      "diagonal": "Diagonal",
+      "bayer4": "Sparse"
+    }
   },
   "edit": {
     "undo": "Undo",
@@ -238,6 +255,7 @@
     "tool.star": "Star",
     "tool.fill": "Fill",
     "tool.shade": "Shade",
+    "tool.dither": "Dither",
     "tool.stamp": "Stamp",
     "tool.select": "Select",
     "tool.pan": "Move view",

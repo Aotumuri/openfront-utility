@@ -13,7 +13,7 @@ const SETTING_TOOLS: Record<ToolSetting, readonly ToolSettingsTool[]> = {
   penToggle: ["pen"],
   shapeFill: ["rect", "ellipse", "circle"],
   clipOverwrite: ["stamp", "select"],
-  penSize: ["pen", "eraser", "line"],
+  penSize: ["pen", "eraser", "line", "dither"],
   circleSize: ["circle"],
   starSize: ["star"],
 };

@@ -23,6 +23,8 @@
       <p class="hint">{{ t("aids.shiftHint") }}</p>
     </section>
 
+    <DitherEditor v-if="editor.tool === 'dither'" />
+
     <section v-if="hasRelevantSetting(SIZE_SETTINGS, editor.tool)">
       <h3>{{ t("tools.sizes") }}</h3>
       <label v-if="isShown('penSize')" class="slider"
@@ -89,6 +91,7 @@ import { clearGrid, clipboard, code, editor, flip, flipClipboard, grid, invert, 
 import { runAction } from "@/Composables/UseActions";
 import PatternThumb from "./PatternThumb.vue";
 import ColorPanel from "./ColorPanel.vue";
+import DitherEditor from "./DitherEditor.vue";
 
 const { t } = useI18n();
 const GLYPH: Record<SymmetryMode, string> = { none: "∅", mirrorX: "↔", mirrorY: "↕", mirrorXY: "✛", rot2: "↻2", rot4: "↻4", diag: "⤡", dihedral8: "✱" };
