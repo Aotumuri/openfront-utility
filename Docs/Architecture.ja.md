@@ -137,3 +137,12 @@ sequenceDiagram
   SW-->>Page: needRefresh → UpdateBanner
   Page->>SW: 更新ボタン → skipWaiting → リロード
 ```
+
+### brayflex さんの機能を参考に追加した編集補助
+
+- `UseScratch` はドキュメントを使い捨てのコピーに差し替えます（パーツ編集と同じ `captureSession` / `startDocument` の仕組み）。`editor.scratchMode` の間は柄専用タブを隠し、URL 同期を止めます。採用すると本来のグリッドが置き換わり、Undo 1回分になります。
+- `Core/Selection` はなげなわ選択（`MaskedSelection` = 外接矩形 + 任意のマスク）と、マスク対応の取り出し・消去・反転・切り抜きを実装します。`UseEditor` の選択操作はすべてこれを経由します。
+- `Core/SelectionMove` は `getSymmetryMaps`（モードの対称群すべて）から対称移動を計画し、反対側の領域も選択範囲と一緒に動かします。
+- `Painter.splitTargets` はブラシプレビューでカーソル位置のセルと、ミラー/ループ先のコピーを区別します。
+- `Core/ColorFavorites` と `UseColorFavorites` はお気に入りのペアとマイパレットを localStorage に保存します。
+- `Core/DevSnippet` が開発用コンソールのスニペットを作り、`Core/ImageConversion` は明るさ変換に `none` / `floyd-steinberg` / `ordered` のディザを提供します。

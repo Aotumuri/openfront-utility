@@ -137,3 +137,12 @@ sequenceDiagram
   SW-->>Page: needRefresh → UpdateBanner
   Page->>SW: Update pressed → skipWaiting → reload
 ```
+
+### Editing aids added from the brayflex-inspired feature set
+
+- `UseScratch` swaps the document for a throw-away copy (same `captureSession` / `startDocument` mechanism as part editing); `editor.scratchMode` hides the pattern-only tabs and pauses URL sync. Adopting the scratch replaces the main grid as one undo step.
+- `Core/Selection` implements lasso selections (`MaskedSelection` = bounding rect + optional mask) with mask-aware extract / clear / flip / crop; `UseEditor` selection operations all go through it.
+- `Core/SelectionMove` plans symmetric moves from `getSymmetryMaps` (the full symmetry group of a mode), moving mirrored counterparts together with the selection.
+- `Painter.splitTargets` separates the cursor cell from mirrored / wrapped copies for the brush preview.
+- `Core/ColorFavorites` + `UseColorFavorites` keep favourite colour pairs and a custom palette in localStorage.
+- `Core/DevSnippet` builds the dev-console snippet; `Core/ImageConversion` offers `none` / `floyd-steinberg` / `ordered` dithering for brightness conversion.

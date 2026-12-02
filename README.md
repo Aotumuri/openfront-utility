@@ -8,18 +8,21 @@ A browser-based pattern editor for [OpenFront.io](https://openfront.io) cosmetic
 
 - **Symmetry drawing** — left-right, up-down, 4-way, rotational (×2 / ×4), diagonal and 8-way; guides are drawn on the canvas and every tool respects them.
 - **Tile mode** — shows neighbouring tiles and wraps strokes across the edges for seamless patterns.
-- **Tools** — pen (pixel-perfect), eraser, line (Shift = 45° snap), rectangle, ellipse, circle, star, fill, shade, dither (custom editable dither brush aligned to canvas coordinates), stamp, parts shelf (save selections as reusable parts shared by every project, or create / edit parts in a dedicated part editing mode with the full editor; rotate / mirror / random orientation / spacing; follows symmetry; tile-fill the canvas with repeat / mirror / A-B layouts), selection (copy / cut / paste / mirror brush), move view. Right-click or Alt erases.
+- **Tools** — pen (pixel-perfect), eraser, line (Shift = 45° snap), rectangle, ellipse, circle, star, fill, shade, dither (custom editable dither brush aligned to canvas coordinates), stamp, parts shelf (save selections as reusable parts shared by every project, or create / edit parts in a dedicated part editing mode with the full editor; rotate / mirror / random orientation / spacing; follows symmetry; tile-fill the canvas with repeat / mirror / A-B layouts), selection (rectangle or lasso; copy / cut / paste / mirror brush / crop; moves mirrored counterparts under symmetry), scratch canvas for test drawing, move view. Right-click or Alt erases.
 - **Transforms** — rotate, flip, invert, wrap-around shift (arrow keys), resize, scale.
-- **Preview** — repeating tiles, territory map on real OpenFront terrain (with team-colour simulation) and 3×3 seam check.
+- **Colours** — swap primary / secondary, favourite colour pairs and a custom palette.
+- **Preview** — in-game scale (1× / 2× / 4×), repeating tiles, territory map on real OpenFront terrain (with team-colour simulation) and 3×3 seam check.
 - **Gallery** — load `cosmetics.json` and open any pattern with its palettes.
 - **Projects** — save the current pattern as a named project, add versions as you go, and restore any earlier version with a thumbnail preview; back up or move projects as a JSON file.
-- **Import / export** — Base64 code, share link, Discord text, dev-console snippet, PNG, image → pattern conversion.
+- **Import / export** — Base64 code, share link, Discord text, dev-console snippet, PNG, image → pattern conversion (threshold, Floyd–Steinberg or ordered dithering) with a step-by-step guide for testing in the OpenFront dev build.
 - **Mobile friendly** — pointer-event drawing, two-finger pan, pinch zoom.
 - **Shortcuts** — new layout plus the classic layout (P L F H S C T …); returning users get a one-time prompt; every key can be rebound.
 - **Offline mode** — after the first visit the app works without a connection; new versions are detected automatically and applied when you press **Update**.
 - **English / 日本語** UI.
 
-The preview feature was inspired by <https://brayflex.github.io/openfront-utility/>.
+## Credits
+
+Many ideas in this editor — the in-game preview, the dev-console test snippet, favourite colours and palettes, the scratch canvas, the cursor preview of mirrored / wrapped targets, symmetric selection moves, lasso select / crop and dithered image import — were inspired by **brayflex**'s OpenFront pattern editor: <https://brayflex.github.io/openfront-utility/>. Thank you!
 
 Map terrain in the preview comes from [OpenFront](https://github.com/openfrontio/OpenFrontIO/tree/main/resources/maps) (© OpenFront Inc. and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)); refresh it with `node Scripts/FetchMaps.mjs`.
 

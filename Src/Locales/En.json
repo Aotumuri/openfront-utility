@@ -282,7 +282,7 @@
   "about": {
     "title": "About",
     "body": "A pattern editor for OpenFront.io with symmetry drawing, tile-wrap mode and a live preview.",
-    "previewCredit": "The preview feature is based on / inspired by",
+    "previewCredit": "Many features (in-game preview, dev snippet, favourite colours, scratch canvas, lasso, dithered import…) are inspired by brayflex's OpenFront pattern editor:",
     "source": "Source code:",
     "data": "Pattern gallery data:",
     "mapCredit": "Preview map terrain from"
