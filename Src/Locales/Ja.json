@@ -215,9 +215,12 @@
     "discord": "Discord用",
     "dev": "開発用スニペット",
     "png": "PNG",
-    "devHint": "開発用スニペットは main.openfront.dev のコンソールに貼り付けます。",
     "import": "インポート",
-    "importImage": "画像からパターン…"
+    "importImage": "画像からパターン…",
+    "devTitle": "OpenFront（開発版）で試す",
+    "devStep1": "「Dev snippet」を押してコピーします。",
+    "devStep2": "main.openfront.dev を開き、F12 でコンソールに貼り付けて Enter を押します。",
+    "devStep3": "ページを再読み込みすると、柄が開発用パターンとして使えます（localStorage の dev-pattern）。"
   },
   "image": {
     "title": "画像からパターン",

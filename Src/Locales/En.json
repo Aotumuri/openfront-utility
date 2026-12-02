@@ -215,9 +215,12 @@
     "discord": "Discord",
     "dev": "Dev snippet",
     "png": "PNG",
-    "devHint": "The dev snippet pastes into the browser console of main.openfront.dev.",
     "import": "Import",
-    "importImage": "Image to pattern…"
+    "importImage": "Image to pattern…",
+    "devTitle": "Test it in OpenFront (dev build)",
+    "devStep1": "Press “Dev snippet” to copy it.",
+    "devStep2": "Open main.openfront.dev, press F12 and paste the snippet into the Console, then Enter.",
+    "devStep3": "Reload the page; the pattern is available as your dev pattern (localStorage dev-pattern)."
   },
   "image": {
     "title": "Image to pattern",

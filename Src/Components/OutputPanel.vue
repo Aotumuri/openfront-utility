@@ -24,7 +24,14 @@
         <button class="btn" @click="copy(devSnippet)"><Terminal :size="14" /> {{ t("output.dev") }}</button>
         <button class="btn" @click="downloadPng"><Download :size="14" /> {{ t("output.png") }}</button>
       </div>
-      <p class="hint">{{ t("output.devHint") }}</p>
+      <div class="hint">
+        <strong>{{ t("output.devTitle") }}</strong>
+        <ol>
+          <li>{{ t("output.devStep1") }}</li>
+          <li>{{ t("output.devStep2") }}</li>
+          <li>{{ t("output.devStep3") }}</li>
+        </ol>
+      </div>
     </section>
 
     <section>
@@ -47,6 +54,7 @@ import { Copy, Download, Eye, Image as ImageIcon, Link, MessageSquare, Terminal 
 import { buildShareLink, code, editor, grid, loadCode } from "@/Composables/UseEditor";
 import { overwriteGuard } from "@/Composables/UseProjects";
 import { copyText, showToast } from "@/Composables/UseToast";
+import { buildDevSnippet } from "@/Core/DevSnippet";
 import { tryDecodePattern } from "@/Core/PatternCodec";
 import ImageImportDialog from "./ImageImportDialog.vue";
 
@@ -56,7 +64,7 @@ const error = ref(false);
 const imageOpen = ref(false);
 
 const discord = computed(() => `\`\`\`\n${code.value}\n\`\`\`\nPrimary ${editor.primary}\nSecondary ${editor.secondary}`);
-const devSnippet = computed(() => `localStorage.setItem("dev-pattern", "${code.value}");\nlocalStorage.setItem("dev-primary", "${editor.primary}");\nlocalStorage.setItem("dev-secondary", "${editor.secondary}");`);
+const devSnippet = computed(() => buildDevSnippet(code.value, editor.primary, editor.secondary));
 
 async function copy(text: string): Promise<void> {
   showToast((await copyText(text)) ? t("common.copied") : t("common.copyFailed"));
@@ -93,6 +101,10 @@ function downloadPng(): void {
 </script>
 
 <style scoped>
+.hint ol {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
 .output {
   display: flex;
   flex-direction: column;
