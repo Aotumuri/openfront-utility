@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { Grid } from "@/Core/Grid";
 import { encodePattern } from "@/Core/PatternCodec";
-import { addVersion, createProject, createVersion, deleteVersion, getLatestVersion, isProject, mergeProjects, parseProjects, renameProject, renameVersion, serializeProjects } from "@/Core/ProjectLibrary";
+import { addVersion, createProject, createVersion, deleteVersion, getLatestVersion, isProject, isSnapshotSaved, mergeProjects, parseProjects, renameProject, renameVersion, serializeProjects } from "@/Core/ProjectLibrary";
 
 const code = encodePattern(new Grid(8, 8), 0);
 const v1 = createVersion("v1", "first", code, "#ffffff", "#000000", 100);
@@ -51,5 +51,12 @@ describe("ProjectLibrary", () => {
     const merged = mergeProjects([a], [a, b]);
     expect(merged.added).toBe(1);
     expect(merged.projects.map((p) => p.id)).toEqual(["a", "b"]);
+  });
+
+  it("detects whether a code and colour pair is stored in any version", () => {
+    const projects = [addVersion(createProject("p", "Skin", v1), v2)];
+    expect(isSnapshotSaved(projects, code, "#ff0000", "#00ff00")).toBe(true);
+    expect(isSnapshotSaved(projects, code, "#ff0000", "#000000")).toBe(false);
+    expect(isSnapshotSaved([], code, "#ffffff", "#000000")).toBe(false);
   });
 });

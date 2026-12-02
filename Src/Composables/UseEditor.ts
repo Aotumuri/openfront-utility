@@ -232,6 +232,12 @@ export function loadCode(text: string, palette?: { primary: string; secondary: s
   return true;
 }
 
+/** Returns true when the URL hash holds a decodable pattern code. */
+export function isLoadableHash(hash: string): boolean {
+  const codePart = hash.replace(/^#/, "").split("?")[0];
+  return codePart !== "" && tryDecodePattern(codePart) !== null;
+}
+
 /** Applies URL hash `#<code>?primary=&secondary=&preview=1` (legacy-compatible). Returns true when something was loaded. */
 export function loadFromHash(hash: string): boolean {
   const raw = hash.replace(/^#/, "");

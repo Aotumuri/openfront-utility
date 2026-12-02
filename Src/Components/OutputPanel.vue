@@ -45,7 +45,9 @@ import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { Copy, Download, Eye, Image as ImageIcon, Link, MessageSquare, Terminal } from "lucide-vue-next";
 import { buildShareLink, code, editor, grid, loadCode } from "@/Composables/UseEditor";
+import { overwriteGuard } from "@/Composables/UseProjects";
 import { copyText, showToast } from "@/Composables/UseToast";
+import { tryDecodePattern } from "@/Core/PatternCodec";
 import ImageImportDialog from "./ImageImportDialog.vue";
 
 const { t } = useI18n();
@@ -62,11 +64,15 @@ async function copy(text: string): Promise<void> {
 function load(): void {
   const raw = incoming.value.trim();
   const fromLink = raw.includes("#") ? raw.slice(raw.indexOf("#")) : raw;
-  error.value = !loadCode(fromLink.replace(/^#/, "").split("?")[0]);
-  if (!error.value) {
+  const text = fromLink.replace(/^#/, "").split("?")[0];
+  // invalid input is reported without asking to overwrite
+  error.value = !tryDecodePattern(text);
+  if (error.value) return;
+  overwriteGuard.request(() => {
+    if (!loadCode(text)) return;
     incoming.value = "";
     editor.sideTab = "draw";
-  }
+  });
 }
 function downloadPng(): void {
   const g = grid.value;

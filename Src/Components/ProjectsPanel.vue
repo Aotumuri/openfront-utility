@@ -59,11 +59,11 @@ import { Download, Plus, RotateCcw, Save, Trash2, Upload } from "lucide-vue-next
 import PatternThumb from "./PatternThumb.vue";
 import SaveDialog from "./SaveDialog.vue";
 import { editor } from "@/Composables/UseEditor";
-import { activeProjectId, exportProjects, findProject, hasUnsavedChanges, importProjects, projects, removeProject, removeVersion, renameProjectById, renameVersionById, restoreVersion, saveAsProject, saveVersion } from "@/Composables/UseProjects";
+import { activeProjectId, exportProjects, findProject, importProjects, overwriteGuard, projects, removeProject, removeVersion, renameProjectById, renameVersionById, restoreVersion, saveAsProject, saveVersion } from "@/Composables/UseProjects";
 import { showToast } from "@/Composables/UseToast";
 import { getLatestVersion, type Project, type Version } from "@/Core/ProjectLibrary";
 
-type DialogState = { kind: "newProject" } | { kind: "newVersion"; projectId: string } | { kind: "restore"; projectId: string; versionId: string } | { kind: "deleteVersion"; projectId: string; versionId: string } | { kind: "deleteProject"; projectId: string };
+type DialogState = { kind: "newProject" } | { kind: "newVersion"; projectId: string } | { kind: "deleteVersion"; projectId: string; versionId: string } | { kind: "deleteProject"; projectId: string };
 
 const { t } = useI18n();
 const dialog = ref<DialogState | null>(null);
@@ -76,8 +76,6 @@ const dialogTitle = computed(() => {
       return t("projects.saveNew");
     case "newVersion":
       return t("projects.saveVersion");
-    case "restore":
-      return t("projects.restoreTitle");
     case "deleteVersion":
       return t("projects.deleteVersion");
     case "deleteProject":
@@ -88,8 +86,6 @@ const dialogTitle = computed(() => {
 });
 const dialogMessage = computed(() => {
   switch (dialog.value?.kind) {
-    case "restore":
-      return t("projects.restoreUnsaved");
     case "deleteVersion":
       return t("projects.confirmDeleteVersion");
     case "deleteProject":
@@ -100,8 +96,6 @@ const dialogMessage = computed(() => {
 });
 const dialogConfirm = computed(() => {
   switch (dialog.value?.kind) {
-    case "restore":
-      return t("projects.restoreAnyway");
     case "deleteVersion":
     case "deleteProject":
       return t("common.delete");
@@ -136,8 +130,7 @@ function askNewVersion(): void {
   if (selected.value) dialog.value = { kind: "newVersion", projectId: selected.value.id };
 }
 function askRestore(projectId: string, versionId: string): void {
-  if (hasUnsavedChanges()) dialog.value = { kind: "restore", projectId, versionId };
-  else doRestore(projectId, versionId);
+  overwriteGuard.request(() => doRestore(projectId, versionId));
 }
 function askDeleteVersion(projectId: string, versionId: string): void {
   dialog.value = { kind: "deleteVersion", projectId, versionId };
@@ -165,9 +158,6 @@ function confirmDialog(name: string): void {
     }
     case "newVersion":
       if (saveVersion(d.projectId, name)) showToast(t("projects.versionSaved"));
-      break;
-    case "restore":
-      doRestore(d.projectId, d.versionId);
       break;
     case "deleteVersion":
       removeVersion(d.projectId, d.versionId);

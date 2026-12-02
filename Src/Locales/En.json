@@ -272,9 +272,6 @@
     "versionCount": "{n} version | {n} versions",
     "versionsOf": "Versions of {name}",
     "restore": "Restore this version",
-    "restoreTitle": "Restore version",
-    "restoreUnsaved": "The current pattern is not saved in any project. Restoring will replace it.",
-    "restoreAnyway": "Restore anyway",
     "deleteVersion": "Delete version",
     "deleteProject": "Delete project",
     "confirmDeleteVersion": "Delete this version? This cannot be undone.",
@@ -288,5 +285,10 @@
     "backupHint": "Projects live in this browser only. Export a file to back them up or move them to another device.",
     "imported": "Imported {n} project(s)",
     "importFailed": "No valid projects found in that file."
+  },
+  "overwrite": {
+    "title": "Replace current pattern?",
+    "message": "The current pattern is not saved in any project. Loading another pattern will replace it and clear the undo history.",
+    "confirm": "Replace"
   }
 }

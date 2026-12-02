@@ -107,3 +107,8 @@ export function mergeProjects(existing: Project[], imported: Project[]): { proje
   const fresh = imported.filter((p) => !known.has(p.id));
   return { projects: [...existing, ...fresh], added: fresh.length };
 }
+
+/** Returns true when some version of `projects` stores exactly this code and colour pair. */
+export function isSnapshotSaved(projects: Project[], code: string, primary: string, secondary: string): boolean {
+  return projects.some((p) => p.versions.some((v) => v.code === code && v.primary === primary && v.secondary === secondary));
+}

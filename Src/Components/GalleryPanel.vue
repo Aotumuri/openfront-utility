@@ -49,6 +49,7 @@ import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { catalog, catalogError, fetchCatalog, loadCatalogText } from "@/Composables/UseCatalog";
 import { editor, loadCode } from "@/Composables/UseEditor";
+import { overwriteGuard } from "@/Composables/UseProjects";
 import { showToast } from "@/Composables/UseToast";
 import { getPatternPalettes, type CosmeticPattern, type PaletteEntry } from "@/Core/Cosmetics";
 import PatternThumb from "./PatternThumb.vue";
@@ -70,9 +71,11 @@ function firstPalette(p: CosmeticPattern): PaletteEntry | undefined {
   return catalog.value ? getPatternPalettes(p, catalog.value)[0] : undefined;
 }
 function open(p: CosmeticPattern, palette?: PaletteEntry): void {
-  loadCode(p.pattern, palette ? { primary: palette.primaryColor.toLowerCase(), secondary: palette.secondaryColor.toLowerCase() } : undefined);
-  editor.sideTab = "draw";
-  showToast(t("gallery.opened", { name: p.name }));
+  overwriteGuard.request(() => {
+    loadCode(p.pattern, palette ? { primary: palette.primaryColor.toLowerCase(), secondary: palette.secondaryColor.toLowerCase() } : undefined);
+    editor.sideTab = "draw";
+    showToast(t("gallery.opened", { name: p.name }));
+  });
 }
 function loadPasted(): void {
   if (loadCatalogText(pasted.value)) showToast(t("gallery.loaded", { n: catalog.value?.patterns.length ?? 0 }));

@@ -85,7 +85,7 @@ sequenceDiagram
 
 ### プロジェクトとバージョン
 
-`UseProjects` は `Project` を `localStorage`（`projects`）に保存します。プロジェクトは名前と、古い順で空にならない `Version` スナップショットの一覧 `{ id, name, code, primary, secondary, createdAt }` で構成されます。`code` は URL ハッシュと同じ Base64 パターン文字列なので、サムネイルは `PatternThumb` を再利用でき、画像は保存しません。`ProjectLibrary` が純粋な操作（作成・バージョンの追加/名前変更/削除・検証・パース・マージ）を担い、コードや色が不正なエントリは破棄します。プロジェクトの最後の1バージョンは削除できません。復元は `loadCode` を呼ぶため Undo 履歴がリセットされます。そのため `ProjectsPanel` は、現在のパターンがどの保存済みバージョンとも一致しない場合（`hasUnsavedChanges`）に先に警告します。対称モード・タイルモード・表示状態は保存しません。プロジェクトは JSON ファイルで書き出し/読み込みでき、読み込みでは既存の id をスキップします。
+`UseProjects` は `Project` を `localStorage`（`projects`）に保存します。プロジェクトは名前と、古い順で空にならない `Version` スナップショットの一覧 `{ id, name, code, primary, secondary, createdAt }` で構成されます。`code` は URL ハッシュと同じ Base64 パターン文字列なので、サムネイルは `PatternThumb` を再利用でき、画像は保存しません。`ProjectLibrary` が純粋な操作（作成・バージョンの追加/名前変更/削除・検証・パース・マージ）を担い、コードや色が不正なエントリは破棄します。プロジェクトの最後の1バージョンは削除できません。`loadCode` はキャンバスを置き換えて Undo 履歴をリセットするため、エディタ外から呼ぶ操作（バージョンの復元、ギャラリーのパターンを開く、Output タブでのコード読み込み、URL ハッシュの編集）はすべて共通の `overwriteGuard`（`UseOverwriteGuard`、`UseProjects` で生成）を通ります。`hasUnsavedChanges` が真、つまりキャンバスに描画済みのセルがあり、現在のパターンと色がどの保存済みバージョンとも一致しない場合は、グローバルな `OverwriteDialog` で確認します。URL ハッシュからの読み込みを取り消すと、URL は現在のパターンに戻ります。対称モード・タイルモード・表示状態は保存しません。プロジェクトは JSON ファイルで書き出し/読み込みでき、読み込みでは既存の id をスキップします。
 
 ## データ形式
 
