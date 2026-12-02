@@ -15,23 +15,23 @@
 
     <section>
       <h3>{{ t("aids.title") }}</h3>
-      <label class="check"><input v-model="editor.pixelPerfect" type="checkbox" /> {{ t("aids.pixelPerfect") }}</label>
-      <label class="check"><input v-model="editor.penToggle" type="checkbox" /> {{ t("aids.penToggle") }}</label>
+      <label v-if="isShown('pixelPerfect')" class="check"><input v-model="editor.pixelPerfect" type="checkbox" /> {{ t("aids.pixelPerfect") }}</label>
+      <label v-if="isShown('penToggle')" class="check"><input v-model="editor.penToggle" type="checkbox" /> {{ t("aids.penToggle") }}</label>
       <label class="check"><input v-model="editor.showGrid" type="checkbox" /> {{ t("aids.showGrid") }}</label>
-      <label class="check"><input v-model="editor.shapeFill" type="checkbox" /> {{ t("aids.fillShapes") }}</label>
-      <label class="check"><input v-model="editor.clipOverwrite" type="checkbox" /> {{ t("aids.overwrite") }}</label>
+      <label v-if="isShown('shapeFill')" class="check"><input v-model="editor.shapeFill" type="checkbox" /> {{ t("aids.fillShapes") }}</label>
+      <label v-if="isShown('clipOverwrite')" class="check"><input v-model="editor.clipOverwrite" type="checkbox" /> {{ t("aids.overwrite") }}</label>
       <p class="hint">{{ t("aids.shiftHint") }}</p>
     </section>
 
-    <section>
+    <section v-if="hasRelevantSetting(SIZE_SETTINGS, editor.tool)">
       <h3>{{ t("tools.sizes") }}</h3>
-      <label class="slider"
+      <label v-if="isShown('penSize')" class="slider"
         >{{ t("tools.penSize") }} <input v-model.number="editor.penSize" type="range" min="1" max="9" /><output>{{ editor.penSize }}</output></label
       >
-      <label class="slider"
+      <label v-if="isShown('circleSize')" class="slider"
         >{{ t("tools.circleSize") }} <input v-model.number="editor.circleSize" type="range" min="1" max="30" /><output>{{ editor.circleSize }}</output></label
       >
-      <label class="slider"
+      <label v-if="isShown('starSize')" class="slider"
         >{{ t("tools.starSize") }} <input v-model.number="editor.starSize" type="range" min="2" max="30" /><output>{{ editor.starSize }}</output></label
       >
     </section>
@@ -79,11 +79,12 @@ export default { name: "DrawPanel" };
 </script>
 
 <script setup lang="ts">
-// Responsibility: right-hand "Draw" tab — symmetry, drawing aids, tool sizes, canvas size/transform, colours.
+// Responsibility: right-hand "Draw" tab — symmetry, drawing aids and sizes for the active tool, canvas size/transform, colours.
 import { useI18n } from "vue-i18n";
 import { ClipboardPaste, Contrast, Copy, Eraser, FlipHorizontal2, FlipVertical2, Maximize, RotateCw, Scissors, Trash2 } from "lucide-vue-next";
 import { isModeAvailable, SYMMETRY_MODES, type SymmetryMode } from "@/Core/Symmetry";
 import { LIMITS } from "@/Core/PatternCodec";
+import { hasRelevantSetting, isSettingRelevant, SIZE_SETTINGS, type ToolSetting } from "@/Core/ToolSettings";
 import { clearGrid, clipboard, code, editor, flip, flipClipboard, grid, invert, resizeGrid, rotateSelectionOrAll } from "@/Composables/UseEditor";
 import { runAction } from "@/Composables/UseActions";
 import PatternThumb from "./PatternThumb.vue";
@@ -91,6 +92,11 @@ import ColorPanel from "./ColorPanel.vue";
 
 const { t } = useI18n();
 const GLYPH: Record<SymmetryMode, string> = { none: "∅", mirrorX: "↔", mirrorY: "↕", mirrorXY: "✛", rot2: "↻2", rot4: "↻4", diag: "⤡", dihedral8: "✱" };
+
+/** Tells whether a tool-specific setting applies to the active tool. */
+function isShown(setting: ToolSetting): boolean {
+  return isSettingRelevant(setting, editor.tool);
+}
 </script>
 
 <style scoped>

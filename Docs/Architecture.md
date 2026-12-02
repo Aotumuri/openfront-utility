@@ -42,6 +42,7 @@ flowchart TD
     Keymap
     Cosmetics
     ImageConversion
+    ToolSettings
   end
   UI --> State --> Core
   Stroke --> Painter --> Symmetry
@@ -54,6 +55,8 @@ flowchart TD
 ## Drawing pipeline
 
 Every tool writes cells through `Painter`, which applies tile-wrap and symmetry in one place. A gesture is a `StrokeSession`: it snapshots the grid on pointer-down, re-renders the tool's result on every move (live preview, no separate overlay) and records one undo step on pointer-up.
+
+The Draw tab shows only the settings the active tool reads (e.g. pixel-perfect for the pen, fill for rect/ellipse/circle, overwrite for stamp/select, brush size for pen/eraser/line). `Core/ToolSettings.ts` holds that tool-to-setting map so it stays in sync with `StrokeSession` and is unit tested.
 
 ### Parts shelf and stamping
 
