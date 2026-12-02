@@ -1,8 +1,8 @@
 // Responsibility: reactive parts shelf (named reusable clips) persisted to localStorage.
 import { ref, watch } from "vue";
 import { createPart, parseParts, partToClip, type Part } from "@/Core/PartLibrary";
-import { applyChange, clipboard, editor, grid, useClipAsBrush } from "./UseEditor";
-import { extractClip, type Clip } from "@/Core/Transforms";
+import { applyChange, clipboard, editor, getSelectionClip, useClipAsBrush } from "./UseEditor";
+import type { Clip } from "@/Core/Transforms";
 import { fillWithTiles, type TileLayout } from "@/Core/TileFill";
 
 const STORAGE_KEY = "parts-shelf";
@@ -47,7 +47,7 @@ function nextId(): string {
  * @returns The new part, or null when there was nothing to register.
  */
 export function registerPart(name?: string): Part | null {
-  const clip = editor.selection ? extractClip(grid.value, editor.selection) : clipboard.value;
+  const clip = getSelectionClip() ?? clipboard.value;
   return clip ? addPart(clip, name) : null;
 }
 

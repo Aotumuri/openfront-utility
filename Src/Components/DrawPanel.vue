@@ -62,14 +62,18 @@
       <p class="hint">{{ t("canvas.shiftHint") }}</p>
     </section>
 
-    <section v-if="editor.selection || clipboard">
+    <section v-if="editor.selection || clipboard || editor.tool === 'select'">
       <h3>{{ t("selection.title") }}</h3>
+      <div class="row buttons">
+        <button v-for="shape in SHAPES" :key="shape" class="chip" :class="{ active: editor.selectShape === shape }" @click="editor.selectShape = shape">{{ t("selection." + shape) }}</button>
+      </div>
       <div class="row buttons">
         <button class="btn" :disabled="!editor.selection" @click="runAction('edit.copy')"><Copy :size="14" /> {{ t("selection.copy") }}</button>
         <button class="btn" :disabled="!editor.selection" @click="runAction('edit.cut')"><Scissors :size="14" /> {{ t("selection.cut") }}</button>
         <button class="btn" :disabled="!clipboard" @click="runAction('edit.paste')"><ClipboardPaste :size="14" /> {{ t("selection.paste") }}</button>
         <button class="btn" :disabled="!clipboard" @click="flipClipboard(true)"><FlipHorizontal2 :size="14" /> {{ t("selection.mirrorBrush") }}</button>
         <button class="btn" :disabled="!editor.selection" @click="runAction('edit.delete')"><Trash2 :size="14" /> {{ t("selection.delete") }}</button>
+        <button class="btn" :disabled="!editor.selection || editor.partMode" :title="t('selection.cropHint')" @click="cropToSelection()"><Crop :size="14" /> {{ t("selection.crop") }}</button>
       </div>
     </section>
 
@@ -84,18 +88,19 @@ export default { name: "DrawPanel" };
 <script setup lang="ts">
 // Responsibility: right-hand "Draw" tab — symmetry, drawing aids and sizes for the active tool, canvas size/transform, colours.
 import { useI18n } from "vue-i18n";
-import { ClipboardPaste, Contrast, Copy, Eraser, FlipHorizontal2, FlipVertical2, Maximize, RotateCw, Scissors, Trash2, NotebookPen } from "lucide-vue-next";
+import { Crop, ClipboardPaste, Contrast, Copy, Eraser, FlipHorizontal2, FlipVertical2, Maximize, RotateCw, Scissors, Trash2, NotebookPen } from "lucide-vue-next";
 import { startScratch } from "@/Composables/UseScratch";
 import { isModeAvailable, SYMMETRY_MODES, type SymmetryMode } from "@/Core/Symmetry";
 import { LIMITS } from "@/Core/PatternCodec";
 import { hasRelevantSetting, isSettingRelevant, SIZE_SETTINGS, type ToolSetting } from "@/Core/ToolSettings";
-import { clearGrid, clipboard, code, editor, flip, flipClipboard, getSizeLimits, grid, invert, resizeGrid, rotateSelectionOrAll } from "@/Composables/UseEditor";
+import { clearGrid, clipboard, code, editor, flip, cropToSelection, flipClipboard, getSizeLimits, grid, invert, resizeGrid, rotateSelectionOrAll } from "@/Composables/UseEditor";
 import { runAction } from "@/Composables/UseActions";
 import PatternThumb from "./PatternThumb.vue";
 import ColorPanel from "./ColorPanel.vue";
 import DitherEditor from "./DitherEditor.vue";
 
 const { t } = useI18n();
+const SHAPES = ["rect", "lasso"] as const;
 const GLYPH: Record<SymmetryMode, string> = { none: "∅", mirrorX: "↔", mirrorY: "↕", mirrorXY: "✛", rot2: "↻2", rot4: "↻4", diag: "⤡", dihedral8: "✱" };
 
 /** Tells whether a tool-specific setting applies to the active tool. */

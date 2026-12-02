@@ -26,7 +26,7 @@ import { getBrushCells } from "@/Core/Shapes";
 import { getSymmetryAxes } from "@/Core/Symmetry";
 import { makeRect } from "@/Core/Transforms";
 import type { Point } from "@/Core/Grid";
-import { clipboard, editor, grid, recordStroke, touch } from "@/Composables/UseEditor";
+import { clipboard, editor, getSelection, grid, recordStroke, selectLasso, touch } from "@/Composables/UseEditor";
 
 const { t } = useI18n();
 const stageEl = ref<HTMLElement>();
@@ -47,6 +47,8 @@ let stageH = 0;
 let frame = 0;
 let session: StrokeSession | null = null;
 let selectAnchor: Point | null = null;
+/** Cells visited by the lasso drag in progress (empty when none). */
+let lassoPath: Point[] = [];
 const isPanning = ref(false);
 const pointers = new Map<number, { x: number; y: number }>();
 let panStart: { px: number; py: number; ox: number; oy: number } | null = null;
@@ -192,13 +194,33 @@ function drawHover(ctx: CanvasRenderingContext2D): void {
 
 function drawSelection(ctx: CanvasRenderingContext2D): void {
   const s = editor.selection;
-  if (!s) return;
+  if (!s) {
+    drawLassoPath(ctx);
+    return;
+  }
   const { zoom, panX, panY } = editor;
+  const mask = getSelection()?.mask;
+  if (mask) {
+    ctx.fillStyle = "rgba(255,255,255,0.22)";
+    for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) if (mask[y * s.w + x]) ctx.fillRect(panX + (s.x + x) * zoom, panY + (s.y + y) * zoom, zoom, zoom);
+  }
   ctx.setLineDash([6, 4]);
   ctx.strokeStyle = "#ffffff";
   ctx.lineWidth = 2;
   ctx.strokeRect(panX + s.x * zoom, panY + s.y * zoom, s.w * zoom, s.h * zoom);
   ctx.setLineDash([]);
+  drawLassoPath(ctx);
+}
+
+/** Draws the lasso path while it is being dragged. */
+function drawLassoPath(ctx: CanvasRenderingContext2D): void {
+  if (lassoPath.length < 2) return;
+  const { zoom, panX, panY } = editor;
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  lassoPath.forEach((p, i) => (i === 0 ? ctx.moveTo : ctx.lineTo).call(ctx, panX + (p.x + 0.5) * zoom, panY + (p.y + 0.5) * zoom));
+  ctx.stroke();
 }
 
 function cellAt(e: PointerEvent | WheelEvent): Point {
@@ -234,6 +256,7 @@ function onPointerDown(e: PointerEvent): void {
     session?.cancel();
     session = null;
     selectAnchor = null;
+    lassoPath = [];
     const [a, b] = [...pointers.values()];
     pinchStart = { dist: Math.hypot(a.x - b.x, a.y - b.y), zoom: editor.zoom, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, panX: editor.panX, panY: editor.panY };
     touch();
@@ -247,8 +270,10 @@ function onPointerDown(e: PointerEvent): void {
   }
   const cell = cellAt(e);
   if (editor.tool === "select") {
-    selectAnchor = cell;
     editor.selection = null;
+    editor.selectionMask = null;
+    if (editor.selectShape === "lasso") lassoPath = [cell];
+    else selectAnchor = cell;
     return;
   }
   session = new StrokeSession(grid.value, buildOptions(e), cell);
@@ -282,6 +307,14 @@ function onPointerMove(e: PointerEvent): void {
     editor.selection = makeRect(selectAnchor.x, selectAnchor.y, cell.x, cell.y, grid.value);
     return;
   }
+  if (lassoPath.length) {
+    const last = lassoPath[lassoPath.length - 1];
+    if (last.x !== cell.x || last.y !== cell.y) {
+      lassoPath.push(cell);
+      touch();
+    }
+    return;
+  }
   if (session && pointers.has(e.pointerId)) {
     session.update(cell);
     touch();
@@ -298,6 +331,11 @@ function onPointerUp(e: PointerEvent): void {
   if (selectAnchor) {
     selectAnchor = null;
     if (editor.selection && editor.selection.w * editor.selection.h <= 1) editor.selection = null;
+  }
+  if (lassoPath.length) {
+    selectLasso(lassoPath);
+    lassoPath = [];
+    touch();
   }
   if (session) {
     if (session.finish()) recordStroke(session.before);

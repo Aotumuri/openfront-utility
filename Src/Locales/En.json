@@ -154,7 +154,11 @@
     "cut": "Cut",
     "paste": "Paste",
     "mirrorBrush": "Mirror brush",
-    "delete": "Delete"
+    "delete": "Delete",
+    "rect": "Rectangle",
+    "lasso": "Lasso",
+    "crop": "Crop to selection",
+    "cropHint": "Shrinks the canvas to the selection (cells outside a lasso are cleared)."
   },
   "colors": {
     "title": "Colours",

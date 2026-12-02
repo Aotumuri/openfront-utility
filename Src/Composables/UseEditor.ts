@@ -1,6 +1,7 @@
 // Responsibility: global reactive editor store (grid, tool settings, view state, history, URL hash sync).
 import { computed, reactive, shallowRef, watch } from "vue";
-import { Grid, type Rect } from "@/Core/Grid";
+import { Grid, type Point, type Rect } from "@/Core/Grid";
+import { clearSelection, cropGrid, extractSelection, flipMask, isSelected, lassoToSelection, type MaskedSelection } from "@/Core/Selection";
 import { History } from "@/Core/History";
 import { LIMITS, decodePattern, encodePattern, tryDecodePattern } from "@/Core/PatternCodec";
 import { Clip, clearRect, extractClip, flipClip, flipGrid, invertGrid, makeRect, rotateClip, rotateGrid, shiftGrid, stampClip } from "@/Core/Transforms";
@@ -39,6 +40,10 @@ export const editor = reactive({
   /** Increments to ask the canvas to re-fit the view. */
   fitTick: 0,
   selection: null as Rect | null,
+  /** Per-cell mask (row-major over `selection`) of a lasso selection; null for a plain rectangle. */
+  selectionMask: null as Uint8Array | null,
+  /** How the select tool draws a selection. */
+  selectShape: "rect" as "rect" | "lasso",
   clipOverwrite: false,
   stampSpacing: 1,
   randomOrient: false,
@@ -194,66 +199,106 @@ export function rotateAll(clockwise = true): void {
   if (rotated.width <= limits.maxWidth && rotated.height <= limits.maxHeight) replaceGrid(rotated);
 }
 
+/** The active selection with its lasso mask (when the mask still fits), or null without a selection. */
+export function getSelection(): MaskedSelection | null {
+  const rect = editor.selection;
+  if (!rect) return null;
+  const mask = editor.selectionMask && editor.selectionMask.length === rect.w * rect.h ? editor.selectionMask : null;
+  return { rect, mask };
+}
+
+/** Copies the active selection's cells (lasso-aware) into a clip, or null without a selection. */
+export function getSelectionClip(): Clip | null {
+  const sel = getSelection();
+  return sel ? extractSelection(grid.value, sel) : null;
+}
+
 /** Flips the grid or the active selection. */
 export function flip(horizontal: boolean): void {
-  const sel = editor.selection;
+  const sel = getSelection();
   if (!sel) return replaceGrid(flipGrid(grid.value, horizontal));
-  applyChange((g) => stampClip(g, flipClip(extractClip(g, sel), horizontal), sel.x, sel.y, true));
+  applyChange((g) => {
+    const flipped = flipClip(extractSelection(g, sel), horizontal);
+    clearSelection(g, sel);
+    stampClip(g, flipped, sel.rect.x, sel.rect.y, false);
+  });
+  if (sel.mask) editor.selectionMask = flipMask(sel.mask, sel.rect.w, sel.rect.h, horizontal);
 }
 
 /** Rotates the active selection (square-ish areas rotate in place) or the whole grid. */
 export function rotateSelectionOrAll(clockwise = true): void {
-  const sel = editor.selection;
+  const sel = getSelection();
   if (!sel) return rotateAll(clockwise);
+  const rect = sel.rect;
   applyChange((g) => {
-    const rotated = rotateClip(extractClip(g, sel), clockwise);
-    clearRect(g, sel);
-    stampClip(g, rotated, sel.x + Math.floor((sel.w - rotated.width) / 2), sel.y + Math.floor((sel.h - rotated.height) / 2), false);
+    const rotated = rotateClip(extractSelection(g, sel), clockwise);
+    clearSelection(g, sel);
+    stampClip(g, rotated, rect.x + Math.floor((rect.w - rotated.width) / 2), rect.y + Math.floor((rect.h - rotated.height) / 2), false);
   });
   editor.selection = null;
+  editor.selectionMask = null;
 }
 
 /** Inverts the grid or the active selection. */
 export function invert(): void {
-  const sel = editor.selection;
+  const sel = getSelection();
   if (!sel) return replaceGrid(invertGrid(grid.value));
   applyChange((g) => {
-    for (let y = 0; y < sel.h; y++) for (let x = 0; x < sel.w; x++) g.set(sel.x + x, sel.y + y, !g.get(sel.x + x, sel.y + y));
+    for (let y = 0; y < sel.rect.h; y++) for (let x = 0; x < sel.rect.w; x++) if (isSelected(sel, x, y)) g.set(sel.rect.x + x, sel.rect.y + y, !g.get(sel.rect.x + x, sel.rect.y + y));
   });
 }
 
-/** Shifts the grid (wrap-around) or moves the selection contents. */
+/** Shifts the grid (wrap-around) or moves the selection contents (with mirrored counterparts under symmetry). */
 export function shift(dx: number, dy: number): void {
-  const sel = editor.selection;
+  const sel = getSelection();
   if (!sel) return replaceGrid(shiftGrid(grid.value, dx, dy));
-  const steps = planSymmetricMove(editor.symmetry, sel, dx, dy, grid.value.width, grid.value.height);
+  const rect = sel.rect;
+  // a lasso moves alone: its counterparts' shapes are unknown
+  const steps = sel.mask ? [{ rect, dx, dy }] : planSymmetricMove(editor.symmetry, rect, dx, dy, grid.value.width, grid.value.height);
   applyChange((g) => {
     // extract and clear everything first so counterparts cannot overwrite each other's source cells
-    const clips = steps.map((s) => extractClip(g, s.rect));
-    for (const s of steps) clearRect(g, s.rect);
-    steps.forEach((s, i) => stampClip(g, clips[i], s.rect.x + s.dx, s.rect.y + s.dy, editor.clipOverwrite));
+    const clips = steps.map((s, i) => (i === 0 ? extractSelection(g, sel) : extractClip(g, s.rect)));
+    steps.forEach((s, i) => (i === 0 ? clearSelection(g, sel) : clearRect(g, s.rect)));
+    steps.forEach((s, i) => stampClip(g, clips[i], s.rect.x + s.dx, s.rect.y + s.dy, editor.clipOverwrite && !sel.mask));
   });
-  editor.selection = makeRect(sel.x + dx, sel.y + dy, sel.x + dx + sel.w - 1, sel.y + dy + sel.h - 1, grid.value);
+  editor.selection = makeRect(rect.x + dx, rect.y + dy, rect.x + dx + rect.w - 1, rect.y + dy + rect.h - 1, grid.value);
 }
 
 /** Copies the selection to the clipboard. */
 export function copySelection(): boolean {
-  if (!editor.selection) return false;
-  clipboard.value = extractClip(grid.value, editor.selection);
+  const clip = getSelectionClip();
+  if (!clip) return false;
+  clipboard.value = clip;
   return true;
 }
 
 /** Cuts the selection. */
 export function cutSelection(): void {
-  const sel = editor.selection;
+  const sel = getSelection();
   if (!sel || !copySelection()) return;
-  applyChange((g) => clearRect(g, sel));
+  applyChange((g) => clearSelection(g, sel));
 }
 
 /** Clears the selection contents. */
 export function deleteSelection(): void {
-  const sel = editor.selection;
-  if (sel) applyChange((g) => clearRect(g, sel));
+  const sel = getSelection();
+  if (sel) applyChange((g) => clearSelection(g, sel));
+}
+
+/** Crops the canvas to the active selection's bounds (cells outside a lasso are cleared). */
+export function cropToSelection(): boolean {
+  const sel = getSelection();
+  if (!sel) return false;
+  replaceGrid(cropGrid(grid.value, sel));
+  editor.selectionMask = null;
+  return true;
+}
+
+/** Selects the area enclosed by a lasso path. */
+export function selectLasso(path: Point[]): void {
+  const sel = lassoToSelection(path, grid.value);
+  editor.selection = sel ? sel.rect : null;
+  editor.selectionMask = sel ? sel.mask : null;
 }
 
 /** Activates the stamp tool with the clipboard as brush. */
