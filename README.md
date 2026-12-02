@@ -17,6 +17,7 @@ A browser-based pattern editor for [OpenFront.io](https://openfront.io) cosmetic
 - **Import / export** — Base64 code, share link, Discord text, dev-console snippet, PNG, image → pattern conversion (threshold, Floyd–Steinberg or ordered dithering) with a step-by-step guide for testing in the OpenFront dev build.
 - **Mobile friendly** — pointer-event drawing, two-finger pan, pinch zoom.
 - **Shortcuts** — new layout plus the classic layout (P L F H S C T …); returning users get a one-time prompt; every key can be rebound.
+- **Environment badge** — the header shows whether this copy is the online site, a local build or the dev server (also prefixed in the tab title), with the build commit and time in its tooltip and an "Offline" marker when the connection drops.
 - **Offline mode** — after the first visit the app works without a connection; new versions are detected automatically and applied when you press **Update**.
 - **English / 日本語** UI.
 

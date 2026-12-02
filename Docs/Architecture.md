@@ -146,3 +146,4 @@ sequenceDiagram
 - `Painter.splitTargets` separates the cursor cell from mirrored / wrapped copies for the brush preview.
 - `Core/ColorFavorites` + `UseColorFavorites` keep favourite colour pairs and a custom palette in localStorage.
 - `Core/DevSnippet` builds the dev-console snippet; `Core/ImageConversion` offers `none` / `floyd-steinberg` / `ordered` dithering for brightness conversion.
+- `Core/BuildEnvironment` classifies the running copy (`dev` from `import.meta.env.DEV`, `local` for a production build on localhost / LAN / file, otherwise `online`); `EnvironmentBadge` shows it in the header with the build commit and time injected through Vite `define` (`__BUILD_COMMIT__`, `__BUILD_TIME__`).

@@ -146,3 +146,4 @@ sequenceDiagram
 - `Painter.splitTargets` はブラシプレビューでカーソル位置のセルと、ミラー/ループ先のコピーを区別します。
 - `Core/ColorFavorites` と `UseColorFavorites` はお気に入りのペアとマイパレットを localStorage に保存します。
 - `Core/DevSnippet` が開発用コンソールのスニペットを作り、`Core/ImageConversion` は明るさ変換に `none` / `floyd-steinberg` / `ordered` のディザを提供します。
+- `Core/BuildEnvironment` は実行中のコピーを分類します（`import.meta.env.DEV` なら `dev`、localhost・LAN・file 上の本番ビルドなら `local`、それ以外は `online`）。`EnvironmentBadge` がヘッダーに表示し、ビルドのコミットと時刻は Vite の `define`（`__BUILD_COMMIT__`、`__BUILD_TIME__`）で埋め込みます。
