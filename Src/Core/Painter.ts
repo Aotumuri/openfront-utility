@@ -2,6 +2,7 @@
 import type { Grid, Point } from "./Grid";
 import { expandSymmetry, wrapPoint, type SymmetryMode } from "./Symmetry";
 import { getRegionCells } from "./Shapes";
+import { isDitherOn, type DitherPattern } from "./Dither";
 
 /** Settings that influence how a drawn cell is propagated. */
 export interface PainterSettings {
@@ -32,6 +33,13 @@ export class Painter {
   /** Paints many cells. */
   paintAll(points: Point[], value: boolean): void {
     for (const p of points) this.paint(p, value);
+  }
+
+  /** Paints many cells, but only where `pattern` is on at the final (post-symmetry, post-wrap) canvas cell. */
+  paintDithered(points: Point[], value: boolean, pattern: DitherPattern): void {
+    for (const p of points) {
+      for (const q of this.resolve(p)) if (isDitherOn(pattern, q.x, q.y)) this.grid.set(q.x, q.y, value);
+    }
   }
 
   /** Toggle-fills the connected region under `p` (and under each symmetric copy). */
