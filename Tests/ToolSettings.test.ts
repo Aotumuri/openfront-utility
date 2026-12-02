@@ -31,4 +31,20 @@ describe("ToolSettings", () => {
     expect(hasRelevantSetting(SIZE_SETTINGS, "fill")).toBe(false);
     expect(hasRelevantSetting(SIZE_SETTINGS, "pan")).toBe(false);
   });
+  it("dither shares the brush size and has no pen aids or fill option", () => {
+    expect(isSettingRelevant("penSize", "dither")).toBe(true);
+    expect(isSettingRelevant("pixelPerfect", "dither")).toBe(false);
+    expect(isSettingRelevant("shapeFill", "dither")).toBe(false);
+  });
+  it("every tool has a defined (possibly empty) set of settings and sizes map to one tool each except the brush", () => {
+    expect(isSettingRelevant("circleSize", "circle")).toBe(true);
+    expect(isSettingRelevant("starSize", "star")).toBe(true);
+    for (const tool of ["pen", "eraser", "line", "rect", "ellipse", "fill", "shade", "stamp", "dither", "select", "pan"] as const) {
+      expect(isSettingRelevant("circleSize", tool)).toBe(false);
+      expect(isSettingRelevant("starSize", tool)).toBe(false);
+    }
+  });
+  it("shade and fill expose no tool settings", () => {
+    for (const tool of ["fill", "shade", "pan"] as const) expect(hasRelevantSetting(["pixelPerfect", "penToggle", "shapeFill", "clipOverwrite", "penSize", "circleSize", "starSize"], tool)).toBe(false);
+  });
 });
