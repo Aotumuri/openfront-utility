@@ -4,6 +4,7 @@ import { Grid, type Rect } from "@/Core/Grid";
 import { History } from "@/Core/History";
 import { LIMITS, decodePattern, encodePattern, tryDecodePattern } from "@/Core/PatternCodec";
 import { Clip, clearRect, extractClip, flipClip, flipGrid, invertGrid, makeRect, rotateClip, rotateGrid, shiftGrid, stampClip } from "@/Core/Transforms";
+import { planSymmetricMove } from "@/Core/SelectionMove";
 import { isModeAvailable, SYMMETRY_MODES, type SymmetryMode } from "@/Core/Symmetry";
 import { DITHER_PRESETS, cloneDitherPattern, parseDitherPattern, type DitherPattern } from "@/Core/Dither";
 import { MAX_PART_EDGE } from "@/Core/PartLibrary";
@@ -225,10 +226,12 @@ export function invert(): void {
 export function shift(dx: number, dy: number): void {
   const sel = editor.selection;
   if (!sel) return replaceGrid(shiftGrid(grid.value, dx, dy));
+  const steps = planSymmetricMove(editor.symmetry, sel, dx, dy, grid.value.width, grid.value.height);
   applyChange((g) => {
-    const clip = extractClip(g, sel);
-    clearRect(g, sel);
-    stampClip(g, clip, sel.x + dx, sel.y + dy, editor.clipOverwrite);
+    // extract and clear everything first so counterparts cannot overwrite each other's source cells
+    const clips = steps.map((s) => extractClip(g, s.rect));
+    for (const s of steps) clearRect(g, s.rect);
+    steps.forEach((s, i) => stampClip(g, clips[i], s.rect.x + s.dx, s.rect.y + s.dy, editor.clipOverwrite));
   });
   editor.selection = makeRect(sel.x + dx, sel.y + dy, sel.x + dx + sel.w - 1, sel.y + dy + sel.h - 1, grid.value);
 }

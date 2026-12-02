@@ -58,6 +58,38 @@ export function expandSymmetry(mode: SymmetryMode, p: Point, width: number, heig
   return [...seen.values()];
 }
 
+/**
+ * Returns every point mapping of the symmetry group of `mode` (the identity first).
+ * Modes that are unavailable for the grid size yield only the identity.
+ */
+export function getSymmetryMaps(mode: SymmetryMode, width: number, height: number): ((p: Point) => Point)[] {
+  const identity = (p: Point): Point => ({ x: p.x, y: p.y });
+  const generators = isModeAvailable(mode, width, height) ? GENERATORS[mode] : [];
+  const probes: Point[] = [
+    { x: 0, y: 0 },
+    { x: 1, y: 0 },
+    { x: 0, y: 1 },
+  ];
+  const signature = (map: (p: Point) => Point) =>
+    probes
+      .map((q) => map(q))
+      .map((q) => `${q.x},${q.y}`)
+      .join(";");
+  const maps = [identity];
+  const seen = new Set([signature(identity)]);
+  for (let i = 0; i < maps.length; i++) {
+    for (const generate of generators) {
+      const composed = (p: Point): Point => generate(maps[i](p), width, height);
+      const key = signature(composed);
+      if (!seen.has(key)) {
+        seen.add(key);
+        maps.push(composed);
+      }
+    }
+  }
+  return maps;
+}
+
 /** Guide lines to draw for a mode: which axes the symmetry uses. */
 export function getSymmetryAxes(mode: SymmetryMode, width: number, height: number) {
   const active = isModeAvailable(mode, width, height);
