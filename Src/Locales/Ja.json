@@ -179,7 +179,12 @@
       "small": "小さい",
       "medium": "大きい",
       "all": "マップ全体"
-    }
+    },
+    "gameScale": "ゲーム内スケール",
+    "scalePattern": "柄の設定",
+    "scale1": "1×",
+    "scale2": "2×",
+    "scale4": "4×"
   },
   "gallery": {
     "load": "cosmetics.json を読み込む",

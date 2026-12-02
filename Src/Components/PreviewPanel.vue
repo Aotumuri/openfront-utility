@@ -16,6 +16,10 @@
     <label class="slider"
       >{{ t("preview.zoom") }} <input v-model.number="mult" type="range" min="1" max="6" /><output>{{ cell }}px</output></label
     >
+    <div class="modes" role="group" :aria-label="t('preview.gameScale')">
+      <span class="lbl">{{ t("preview.gameScale") }}</span>
+      <button v-for="s in SCALES" :key="s.label" class="chip" :class="{ active: scaleOverride === s.value }" @click="scaleOverride = s.value">{{ t(s.label) }}</button>
+    </div>
     <label class="check"><input v-model="teamSim" type="checkbox" /> {{ t("preview.teamSim") }}</label>
     <div v-if="teamSim" class="teams">
       <button v-for="c in TEAM_COLORS" :key="c" class="team" :class="{ active: team === c }" :style="{ background: c }" @click="team = c" />
@@ -57,7 +61,15 @@ const territorySize = ref<TerritorySize>("medium");
 const mapLayers = shallowRef<GameMapLayers>();
 /** Screen pixels per map tile in the map preview. */
 const MAP_ZOOM = 3;
-const cell = computed(() => 2 ** editor.scale * mult.value);
+/** In-game pixel scale choices; null follows the pattern's own scale. */
+const SCALES = [
+  { value: null, label: "preview.scalePattern" },
+  { value: 0, label: "preview.scale1" },
+  { value: 1, label: "preview.scale2" },
+  { value: 2, label: "preview.scale4" },
+] as const;
+const scaleOverride = ref<number | null>(null);
+const cell = computed(() => 2 ** (scaleOverride.value ?? editor.scale) * mult.value);
 const palettes = computed<PaletteEntry[]>(() => (catalog.value ? Object.values(catalog.value.palettes).slice(0, 60) : []));
 
 function usePalette(p: PaletteEntry): void {
@@ -153,7 +165,7 @@ watch(
   },
   { immediate: true },
 );
-watch([code, () => editor.primary, () => editor.secondary, mode, mult, teamSim, team, () => editor.scale], render);
+watch([code, () => editor.primary, () => editor.secondary, mode, mult, teamSim, team, scaleOverride, () => editor.scale], render);
 onMounted(render);
 </script>
 
@@ -166,6 +178,12 @@ onMounted(render);
 .modes {
   display: flex;
   gap: 6px;
+}
+.lbl {
+  align-self: center;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
 }
 .chip {
   flex: 1;

@@ -179,7 +179,12 @@
       "small": "Small",
       "medium": "Large",
       "all": "Whole map"
-    }
+    },
+    "gameScale": "In-game scale",
+    "scalePattern": "Pattern",
+    "scale1": "1×",
+    "scale2": "2×",
+    "scale4": "4×"
   },
   "gallery": {
     "load": "Load cosmetics.json",
