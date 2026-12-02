@@ -1,6 +1,7 @@
 <template>
   <div ref="stageEl" class="stage" :class="cursorClass" @contextmenu.prevent>
     <canvas ref="canvasEl" @pointerdown="onPointerDown" @pointermove="onPointerMove" @pointerup="onPointerUp" @pointercancel="onPointerUp" @pointerleave="hover = null" @wheel.prevent="onWheel" />
+    <StampHintBar />
     <div class="hud">
       <span v-if="hover">{{ hover.x }}, {{ hover.y }}</span>
       <span>{{ grid.width }}×{{ grid.height }}</span>
@@ -18,6 +19,7 @@ export default { name: "CanvasStage" };
 // Responsibility: draws the pattern grid on a canvas and turns pointer gestures into tool strokes.
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
+import StampHintBar from "./StampHintBar.vue";
 import { Painter } from "@/Core/Painter";
 import { StrokeSession, paintClip, type StrokeOptions, type StrokeTool } from "@/Core/Stroke";
 import { getBrushCells } from "@/Core/Shapes";
@@ -160,6 +162,7 @@ function drawHover(ctx: CanvasRenderingContext2D): void {
   ctx.lineWidth = 1;
   if (editor.tool === "stamp" && clipboard.value) {
     const clip = clipboard.value;
+    ctx.fillStyle = "rgba(80,200,255,0.55)";
     const ghost = grid.value.clone();
     paintClip(new Painter(ghost, { symmetry: editor.symmetry, wrap: editor.tileMode }), clip, hover.value, true);
     for (let y = 0; y < ghost.height; y++) for (let x = 0; x < ghost.width; x++) if (ghost.get(x, y) !== grid.value.get(x, y) && ghost.get(x, y)) ctx.fillRect(panX + x * zoom, panY + y * zoom, zoom, zoom);

@@ -73,6 +73,12 @@ export function usePart(part: Part): void {
   useClipAsBrush(partToClip(part));
 }
 
+/** Stops stamping: the active part is released and the pen is selected again. */
+export function stopPlacing(): void {
+  activePartId.value = null;
+  if (editor.tool === "stamp") editor.tool = "pen";
+}
+
 /** Renames a part. */
 export function renamePart(id: string, name: string): void {
   const part = parts.value.find((p) => p.id === id);

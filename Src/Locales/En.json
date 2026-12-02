@@ -120,7 +120,6 @@
   "parts": {
     "title": "Parts shelf",
     "register": "Register selection as part",
-    "empty": "No parts yet. Select an area with the Select tool, then register it here.",
     "use": "Use as stamp",
     "rename": "Rename",
     "delete": "Delete",
@@ -140,7 +139,14 @@
     },
     "fill": "Fill canvas with active part",
     "tileHint": "Tile A is the part used as stamp. Mirror flips every other tile; A / B alternates with the part marked B (or A mirrored). Undo restores the canvas.",
-    "hint": "Stamps follow the symmetry mode, so a part can be mirrored into a large symmetric design."
+    "hint": "Stamps follow the symmetry mode, so a part can be mirrored into a large symmetric design.",
+    "place": "Place on canvas",
+    "placing": "Placing…",
+    "placeHint": "Press “Place on canvas”, then click or drag on the canvas.",
+    "guideTitle": "How to use parts",
+    "guide1": "Make a part: select an area with the Select tool and register it, or press “New part”.",
+    "guide2": "Press “Place on canvas” on a part.",
+    "guide3": "Click or drag on the canvas to place it. Press Esc to stop."
   },
   "selection": {
     "title": "Selection / clipboard",
@@ -333,5 +339,11 @@
     "title": "Replace current pattern?",
     "message": "The current pattern is not saved in any project. Loading another pattern will replace it and clear the undo history.",
     "confirm": "Replace"
+  },
+  "placing": {
+    "part": "Placing “{name}”",
+    "clip": "Placing the copied area",
+    "how": "click or drag on the canvas to place (Esc to stop)",
+    "done": "Done"
   }
 }
