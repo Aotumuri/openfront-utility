@@ -257,7 +257,11 @@
     "combine": "Combine",
     "all": "all",
     "any": "any",
-    "apply": "Apply to canvas"
+    "apply": "Apply to canvas",
+    "dither": "Dithering",
+    "ditherNone": "None (threshold)",
+    "ditherFloyd": "Floyd–Steinberg",
+    "ditherOrdered": "Ordered (Bayer)"
   },
   "shortcuts": {
     "title": "Keyboard shortcuts",

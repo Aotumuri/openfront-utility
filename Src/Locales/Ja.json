@@ -257,7 +257,11 @@
     "combine": "条件の結合",
     "all": "すべて",
     "any": "いずれか",
-    "apply": "キャンバスに適用"
+    "apply": "キャンバスに適用",
+    "dither": "ディザリング",
+    "ditherNone": "なし（しきい値）",
+    "ditherFloyd": "Floyd–Steinberg",
+    "ditherOrdered": "規則的（Bayer）"
   },
   "shortcuts": {
     "title": "ショートカットキー",

@@ -31,6 +31,14 @@
             </select>
           </label>
           <label>{{ t("image.threshold") }} <input v-model.number="s.brightness.threshold" type="range" min="0" max="255" /></label>
+          <label
+            >{{ t("image.dither") }}
+            <select v-model="s.dither">
+              <option value="none">{{ t("image.ditherNone") }}</option>
+              <option value="floyd-steinberg">{{ t("image.ditherFloyd") }}</option>
+              <option value="ordered">{{ t("image.ditherOrdered") }}</option>
+            </select>
+          </label>
         </div>
         <div v-else-if="s.mode === 'target-color'" class="row">
           <label>{{ t("image.color") }} <input v-model="s.targetColor.hex" type="color" /></label>
