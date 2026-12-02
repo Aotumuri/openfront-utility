@@ -381,6 +381,11 @@
     "local": "ローカル版（ビルド）",
     "online": "オンライン版",
     "offline": "通信なし",
-    "tooltip": "{host} ・ ビルド {commit} ・ {time}（UTC）"
+    "tooltip": "{host} ・ ビルド {commit} ・ {time}（UTC）",
+    "short": {
+      "dev": "開発",
+      "local": "ローカル",
+      "online": "オンライン"
+    }
   }
 }

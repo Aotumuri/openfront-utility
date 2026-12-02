@@ -4,7 +4,7 @@
       <h1>{{ t("app.title") }}</h1>
       <EnvironmentBadge />
       <div class="spacer" />
-      <button class="btn icon" :title="t('shortcuts.title')" @click="settings.showHelp = true"><Keyboard :size="16" /></button>
+      <button class="btn icon kbd-btn" :title="t('shortcuts.title')" @click="settings.showHelp = true"><Keyboard :size="16" /></button>
       <button class="btn icon" :title="t('about.title')" @click="settings.showAbout = true"><Info :size="16" /></button>
       <select v-model="settings.locale" class="lang" :aria-label="t('app.language')">
         <option value="en">English</option>

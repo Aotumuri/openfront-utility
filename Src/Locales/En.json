@@ -381,6 +381,11 @@
     "local": "Local build",
     "online": "Online version",
     "offline": "Offline",
-    "tooltip": "{host} · build {commit} · {time} (UTC)"
+    "tooltip": "{host} · build {commit} · {time} (UTC)",
+    "short": {
+      "dev": "DEV",
+      "local": "LOCAL",
+      "online": "ONLINE"
+    }
   }
 }

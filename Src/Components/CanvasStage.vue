@@ -59,7 +59,11 @@ const parseHex = (hex: string): [number, number, number] => {
   return [parseInt(h.slice(0, 2), 16) || 0, parseInt(h.slice(2, 4), 16) || 0, parseInt(h.slice(4, 6), 16) || 0];
 };
 
+/** True once the user panned or zoomed by hand; until then a resized stage is re-fitted automatically. */
+let viewTouched = false;
+
 function fitView(): void {
+  viewTouched = false;
   const g = grid.value;
   const tiles = editor.tileMode ? 3 : 1;
   const margin = 24;
@@ -258,6 +262,7 @@ function onPointerDown(e: PointerEvent): void {
     selectAnchor = null;
     lassoPath = [];
     const [a, b] = [...pointers.values()];
+    viewTouched = true;
     pinchStart = { dist: Math.hypot(a.x - b.x, a.y - b.y), zoom: editor.zoom, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, panX: editor.panX, panY: editor.panY };
     touch();
     return;
@@ -265,6 +270,7 @@ function onPointerDown(e: PointerEvent): void {
   if (pointers.size > 2) return;
   if (e.button === 1 || editor.tool === "pan" || spaceHeld.value) {
     isPanning.value = true;
+    viewTouched = true;
     panStart = { px: e.clientX, py: e.clientY, ox: editor.panX, oy: editor.panY };
     return;
   }
@@ -345,6 +351,7 @@ function onPointerUp(e: PointerEvent): void {
 }
 
 function onWheel(e: WheelEvent): void {
+  viewTouched = true;
   const rect = canvasEl.value!.getBoundingClientRect();
   const factor = Math.exp(-e.deltaY * 0.0015);
   const zoom = Math.max(2, Math.min(80, editor.zoom * factor));
@@ -373,7 +380,7 @@ onMounted(() => {
     const dh = entry.contentRect.height - stageH;
     stageW = entry.contentRect.width;
     stageH = entry.contentRect.height;
-    if (first) fitView();
+    if (first || !viewTouched) fitView();
     else {
       editor.panX += dw / 2;
       editor.panY += dh / 2;

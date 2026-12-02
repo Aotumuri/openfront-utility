@@ -31,6 +31,7 @@ function save(asNew: boolean): void {
 <style scoped>
 .part-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   padding: 6px 14px;

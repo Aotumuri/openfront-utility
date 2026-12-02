@@ -172,9 +172,17 @@ h3 {
 }
 
 @media (max-width: 900px) {
+  #app {
+    height: auto;
+    min-height: 100%;
+  }
+  .app {
+    height: auto;
+    min-height: 100dvh;
+  }
   .main {
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(260px, 46vh) auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: clamp(240px, 42dvh, 440px) auto auto;
     gap: 8px;
     padding: 8px;
   }
@@ -186,5 +194,56 @@ h3 {
   }
   .side {
     order: 3;
+    overflow: visible;
+  }
+  .side-body {
+    overflow: visible;
+  }
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--panel);
+    border-radius: 12px 12px 0 0;
+  }
+  .tabs button {
+    flex: 1 0 auto;
+    padding: 12px 12px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .top {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+  .top h1 {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+  .kbd-btn {
+    display: none;
+  }
+  .lang {
+    max-width: 96px;
+  }
+  .side-body {
+    padding: 10px;
+  }
+}
+
+@media (pointer: coarse) {
+  .btn,
+  .chip,
+  select,
+  input[type="number"] {
+    min-height: 40px;
   }
 }

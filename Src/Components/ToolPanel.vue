@@ -97,19 +97,32 @@ function keyHint(action: ActionId): string {
 @media (max-width: 900px) {
   .tools {
     flex-direction: row;
-    overflow-x: auto;
-    overflow-y: hidden;
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow: visible;
     padding: 4px;
   }
   .tool {
     width: auto;
-    min-width: 52px;
-    flex: 0 0 auto;
+    min-width: 44px;
+    min-height: 44px;
+    flex: 1 0 44px;
+    max-width: 72px;
   }
   .sep {
-    width: 1px;
-    height: auto;
-    margin: 0 4px;
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .tool {
+    max-width: none;
+  }
+  .label {
+    display: none;
   }
 }
 </style>

@@ -1,7 +1,8 @@
 <template>
   <span class="env" :class="[kind, { offline: !isOnline }]" :title="tooltip" role="status">
     <span class="dot" />
-    <strong>{{ t("env." + kind) }}</strong>
+    <strong class="full">{{ t("env." + kind) }}</strong>
+    <strong class="short">{{ t("env.short." + kind) }}</strong>
     <span v-if="!isOnline" class="net">{{ t("env.offline") }}</span>
   </span>
 </template>
@@ -64,6 +65,21 @@ onBeforeUnmount(() => {
 .online {
   color: #5fd38d;
   background: rgba(95, 211, 141, 0.12);
+}
+.short {
+  display: none;
+}
+@media (max-width: 600px) {
+  .full {
+    display: none;
+  }
+  .short {
+    display: inline;
+  }
+  .env {
+    padding: 2px 8px;
+    font-size: 11px;
+  }
 }
 .net {
   color: #ff6b6b;
